@@ -90,14 +90,15 @@ div[class*="st-key-hist_"] .stButton > button:not([kind="primary"]) { width: 56p
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. MODEL LOADING (FIXED)
+# 2. MODEL LOADING (UPDATED TO FINAL MODEL)
 # ==========================================
 hf_token = st.secrets.get("HF_TOKEN", os.environ.get("HF_TOKEN", None))
 
 @st.cache_resource
 def load_model():
     device = torch.device("cpu")
-    repo_id = "samuel-nexus/nexus-nmt-checkpoint-90000"
+    # 🔥 UPDATED TO YOUR NEW FINAL REPO
+    repo_id = "samuel-nexus/nexus-nmt-en-am" 
     
     try:
         # 1. Load Tokenizer
@@ -108,8 +109,8 @@ def load_model():
         vocab_size = tokenizer.get_vocab_size()
         model = NexusNMT(src_vocab_size=vocab_size, tgt_vocab_size=vocab_size).to(device)
 
-        # 3. Load Weights (FIXED)
-        weights_path = hf_hub_download(repo_id=repo_id, filename="checkpoint_step_90000.pt", token=hf_token)
+        # 3. Load Weights (UPDATED FILENAME)
+        weights_path = hf_hub_download(repo_id=repo_id, filename="pytorch_model.bin", token=hf_token)
         checkpoint = torch.load(weights_path, map_location="cpu", weights_only=False)
 
         # Extract just the model weights from the checkpoint dictionary
