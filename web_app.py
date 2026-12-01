@@ -160,6 +160,10 @@ def translate(text, to_amharic):
                 logits[tag_2am] = -float('inf')
                 logits[tag_2en] = -float('inf')
 
+                # 🔥 THE FIX: Block EOS for the first 3 tokens to force full verbs
+                if len(tgt_ids) < 3:
+                    logits[eos_id] = -float('inf')
+
                 log_probs = F.log_softmax(logits, dim=-1)
                 topk_probs, topk_ids = torch.topk(log_probs, beam_width)
                 for i in range(beam_width):
