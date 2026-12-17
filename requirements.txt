@@ -1,6 +1,6 @@
 streamlit
 torch
-tokenizers==0.13.3
+tokenizers==0.23.0
 huggingface_hub
 numpy
 pandas
