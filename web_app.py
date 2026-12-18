@@ -163,10 +163,10 @@ div[data-testid="stTextArea"] textarea {
 /* History rows */
 .tr-row {
     display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px;
-    padding: 9px 12px; border-radius: 10px; margin-bottom: 6px;
+    padding: 10px 14px; border-radius: 10px; margin-bottom: 6px;
     background: rgba(15, 35, 75, 0.55);
     border: 1px solid rgba(0,212,255,0.14);
-    font-size: 0.84rem;
+    font-size: 0.88rem;
 }
 .tr-src { color: #93C5FD; }
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
@@ -178,19 +178,19 @@ div[class*="st-key-del_hist_"] button {
     border: 1px solid rgba(239,68,68,0.45) !important;
     color: #FCA5A5 !important;
     border-radius: 8px !important;
-    height: 32px !important; min-height: 32px !important;
-    padding: 0 !important; font-size: 0.82rem !important;
+    height: 34px !important; min-height: 34px !important;
+    padding: 0 !important; font-size: 0.85rem !important;
 }
 div[class*="st-key-del_hist_"] button:hover {
     background: rgba(239,68,68,0.30) !important;
     border-color: #EF4444 !important;
 }
 .st-key-clear_all_hist button {
-    margin-top: 6px;
+    margin-top: 8px;
     background: rgba(239,68,68,0.12) !important;
     border: 1px solid rgba(239,68,68,0.40) !important;
     color: #FCA5A5 !important;
-    border-radius: 10px !important; font-size: 0.78rem !important; font-weight: 700 !important;
+    border-radius: 10px !important; font-size: 0.82rem !important; font-weight: 700 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -460,9 +460,9 @@ with perf_col:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 9. DEMO + RECENT TRANSLATIONS + PROJECT INFO
+# 9. DEMO + RECENT TRANSLATIONS (2 CLEAN COLUMNS)
 # ============================================================
-demo_col, hist_col, info_col = st.columns([1.3, 1.35, 0.85], gap="medium")
+demo_col, hist_col = st.columns([1.15, 1.25], gap="large")
 
 with demo_col:
     st.markdown('<div class="card-title"><span class="dot"></span> Live Translation Demo</div>', unsafe_allow_html=True)
@@ -487,17 +487,13 @@ with demo_col:
     user_input = st.text_area(
         "Source Text",
         value=st.session_state.input_text,
-        height=95,
+        height=105,
         key="input_box",
         placeholder=placeholder_txt,
     )
     st.session_state.input_text = user_input
 
-    go_translate = st.button(
-        "🌐 Translate",
-        type="primary",
-        use_container_width=True,
-    )
+    go_translate = st.button("🌐 Translate", type="primary", use_container_width=True)
 
     if go_translate and user_input.strip():
         out, conf, dt = translate_with_confidence(user_input, to_amharic=src_is_en)
@@ -509,7 +505,7 @@ with demo_col:
 
     out_title = "Amharic Output" if src_is_en else "English Output"
     conf_html = (
-        f'<div style="font-size:0.75rem;color:#86EFAC;margin-top:6px;font-weight:700;">'
+        f'<div style="font-size:0.78rem;color:#86EFAC;margin-top:6px;font-weight:700;">'
         f'● Confidence: {st.session_state.confidence:.1f}%</div>'
         if st.session_state.confidence is not None else ""
     )
@@ -519,7 +515,7 @@ with demo_col:
         f'background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(139,92,246,0.18));'
         f'border:1px solid rgba(0,212,255,0.4);">'
         f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;">{out_title}</div>'
-        f'<div style="font-size:1.05rem;font-weight:700;color:#fff;margin-top:4px;">{html.escape(st.session_state.output_text or "Translation appears here...")}</div>'
+        f'<div style="font-size:1.08rem;font-weight:700;color:#fff;margin-top:4px;">{html.escape(st.session_state.output_text or "Translation appears here...")}</div>'
         f'{conf_html}'
         f'</div>',
         unsafe_allow_html=True,
@@ -532,13 +528,13 @@ with hist_col:
     hist = st.session_state.history
     if not hist:
         st.markdown(
-            '<div class="dark-card" style="text-align:center;color:#7CA0C8;font-size:0.88rem;">'
+            '<div class="dark-card" style="text-align:center;color:#7CA0C8;font-size:0.9rem;">'
             'No translations yet. Translate something to get started.'
             '</div>',
             unsafe_allow_html=True,
         )
     else:
-        for i, (src, tgt) in enumerate(hist[:6]):
+        for i, (src, tgt) in enumerate(hist[:7]):
             row_left, row_right = st.columns([11, 1], vertical_alignment="center")
             with row_left:
                 src_html = html.escape(str(src))
@@ -566,19 +562,3 @@ with hist_col:
             on_click=clear_history,
             use_container_width=True,
         )
-
-with info_col:
-    st.markdown('<div class="card-title"><span class="dot"></span> Project Info</div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="dark-card">
-        <div style="font-size:0.8rem;line-height:1.85;color:#CBD5E1;">
-            ✅ <b>Checkpoint:</b> Step 543,278<br>
-            ✅ <b>Final Epoch:</b> 5 / 5<br>
-            ✅ <b>Training:</b> ~8 hours (T4)<br>
-            ✅ <b>Core Params:</b> ~44M<br>
-            ✅ <b>Total Params:</b> 105.6M<br>
-            ✅ <b>Precision:</b> FP32<br>
-            ✅ <b>Test BLEU:</b> 10.29 / 19.43
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
