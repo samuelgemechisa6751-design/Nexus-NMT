@@ -136,28 +136,26 @@ div[data-testid="stTextArea"] textarea:focus {
     box-shadow: 0 0 14px rgba(0, 212, 255, 0.28) !important;
 }
 
-/* Direction pills */
-.dir-pill {
-    text-align: center; padding: 9px 12px; border-radius: 12px;
-    font-weight: 800; font-size: 0.88rem; color: #F0F9FF;
-    border: 1px solid rgba(0, 212, 255, 0.55);
-    background: linear-gradient(135deg, rgba(0, 180, 255, 0.22), rgba(14, 116, 144, 0.18));
-    box-shadow: 0 0 14px rgba(0, 212, 255, 0.12);
+/* FROM / TO selectboxes */
+div[data-testid="stSelectbox"] label {
+    color: #7CA0C8 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    margin-bottom: 4px !important;
 }
-.dir-pill.target {
-    border: 1px solid rgba(139, 92, 246, 0.60);
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(67, 56, 202, 0.20));
-    box-shadow: 0 0 14px rgba(139, 92, 246, 0.16);
+div[data-testid="stSelectbox"] > div > div {
+    background: #07132B !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.50) !important;
+    border-radius: 12px !important;
+    color: #F8FAFC !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    box-shadow: 0 0 14px rgba(0, 180, 255, 0.12) !important;
 }
-
-/* Swap button */
-.st-key-swap_btn button {
-    height: 40px !important; min-height: 40px !important;
-    border-radius: 50% !important;
-    background: linear-gradient(135deg, #00D4FF 0%, #6366F1 55%, #8B5CF6 100%) !important;
-    color: #021026 !important; font-weight: 900 !important; font-size: 1.05rem !important;
-    border: 2px solid rgba(255,255,255,0.22) !important;
-    box-shadow: 0 0 20px rgba(0,212,255,0.55) !important;
+div[data-testid="stSelectbox"] svg {
+    fill: #38BDF8 !important;
 }
 
 /* Primary buttons */
@@ -308,10 +306,14 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE + NORMALIZATION (FIXES TypeError ON OLD TUPLES)
+# 5. STATE + NORMALIZATION
 # ============================================================
 if "src_lang" not in st.session_state:
     st.session_state.src_lang = "en"
+if "from_sel" not in st.session_state:
+    st.session_state.from_sel = "🇬🇧 English"
+if "to_sel" not in st.session_state:
+    st.session_state.to_sel = "🇪🇹 Amharic"
 if "input_box" not in st.session_state:
     st.session_state.input_box = "Hello, how are you?"
 if "output_text" not in st.session_state:
@@ -321,7 +323,7 @@ if "confidence" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 
-# Normalize any old tuple-based history items to dicts safely
+# Normalize history safely (handles old tuples & dicts)
 _normalized = []
 for _item in st.session_state.history:
     if isinstance(_item, dict):
@@ -340,27 +342,52 @@ for _item in st.session_state.history:
         })
 st.session_state.history = _normalized
 
-def swap_languages():
-    """Swap language direction AND swap input/output text simultaneously."""
-    prev_in = st.session_state.get("input_box", "")
-    prev_out = st.session_state.get("output_text", "")
+def _apply_language_change(new_src_lang):
+    """Swap input/output simultaneously whenever FROM or TO changes."""
+    if new_src_lang != st.session_state.src_lang:
+        prev_in = st.session_state.get("input_box", "")
+        prev_out = st.session_state.get("output_text", "")
 
-    if st.session_state.src_lang == "en":
-        st.session_state.src_lang = "am"
-        st.session_state.input_box = prev_out if prev_out else "ሰላም እንዴት ነህ?"
-        st.session_state.output_text = prev_in
+        st.session_state.src_lang = new_src_lang
+
+        if new_src_lang == "am":
+            st.session_state.input_box = prev_out if prev_out else "ሰላም እንዴት ነህ?"
+            st.session_state.output_text = prev_in
+        else:
+            st.session_state.input_box = prev_out if prev_out else "Hello, how are you?"
+            st.session_state.output_text = prev_in
+
+        st.session_state.confidence = None
+
+def on_from_change():
+    val = st.session_state.from_sel
+    if "English" in val:
+        st.session_state.to_sel = "🇪🇹 Amharic"
+        _apply_language_change("en")
     else:
-        st.session_state.src_lang = "en"
-        st.session_state.input_box = prev_out if prev_out else "Hello, how are you?"
-        st.session_state.output_text = prev_in
+        st.session_state.to_sel = "🇬🇧 English"
+        _apply_language_change("am")
 
-    st.session_state.confidence = None
+def on_to_change():
+    val = st.session_state.to_sel
+    if "Amharic" in val:
+        st.session_state.from_sel = "🇬🇧 English"
+        _apply_language_change("en")
+    else:
+        st.session_state.from_sel = "🇪🇹 Amharic"
+        _apply_language_change("am")
 
 def reuse_history(idx):
-    """Load a past translation back into the demo box (including direction)."""
     if 0 <= idx < len(st.session_state.history):
         item = st.session_state.history[idx]
-        st.session_state.src_lang = item.get("lang", "en")
+        lang = item.get("lang", "en")
+        st.session_state.src_lang = lang
+        if lang == "en":
+            st.session_state.from_sel = "🇬🇧 English"
+            st.session_state.to_sel = "🇪🇹 Amharic"
+        else:
+            st.session_state.from_sel = "🇪🇹 Amharic"
+            st.session_state.to_sel = "🇬🇧 English"
         st.session_state.input_box = item["src"]
         st.session_state.output_text = item["tgt"]
         st.session_state.confidence = item.get("confidence")
@@ -519,21 +546,26 @@ with demo_col:
     st.markdown('<div class="card-title"><span class="dot"></span> Live Translation Demo</div>', unsafe_allow_html=True)
     st.markdown('<div class="dark-card">', unsafe_allow_html=True)
 
-    src_is_en = st.session_state.src_lang == "en"
-    src_lbl = "🇬🇧 English" if src_is_en else "🇪🇹 አማርኛ"
-    tgt_lbl = "🇪🇹 አማርኛ" if src_is_en else "🇬🇧 English"
-
-    d1, d2, d3 = st.columns([4, 1, 4], vertical_alignment="center")
-    with d1:
-        st.markdown(f'<div class="dir-pill">{src_lbl} (Source)</div>', unsafe_allow_html=True)
-    with d2:
-        with st.container(key="swap_btn"):
-            st.button("⇄", on_click=swap_languages, help="Swap English ⇄ Amharic")
-    with d3:
-        st.markdown(f'<div class="dir-pill target">{tgt_lbl} (Target)</div>', unsafe_allow_html=True)
+    # FROM and TO selectors (replaces swap button)
+    sel_from_col, sel_to_col = st.columns(2, gap="small")
+    with sel_from_col:
+        st.selectbox(
+            "FROM (Source)",
+            ["🇬🇧 English", "🇪🇹 Amharic"],
+            key="from_sel",
+            on_change=on_from_change,
+        )
+    with sel_to_col:
+        st.selectbox(
+            "TO (Target)",
+            ["🇪🇹 Amharic", "🇬🇧 English"],
+            key="to_sel",
+            on_change=on_to_change,
+        )
 
     st.write("")
 
+    src_is_en = st.session_state.src_lang == "en"
     placeholder_txt = "Type English sentence..." if src_is_en else "Type Amharic sentence..."
     user_input = st.text_area(
         "Source Text",
