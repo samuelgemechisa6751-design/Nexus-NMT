@@ -1,6 +1,5 @@
 import streamlit as st
 import torch
-import torch.nn.functional as F
 import os
 import html
 import re
@@ -27,7 +26,6 @@ st.markdown("""
     --grad-end: #023047;
 }
 
-/* ---------- Canvas ---------- */
 html, body, [class*="css"], .stApp, .stMarkdown, textarea, button {
     font-family: 'Sora', 'Noto Sans Ethiopic', sans-serif !important;
 }
@@ -42,21 +40,17 @@ header[data-testid="stHeader"] { background: transparent !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; }
 .block-container { max-width: 1300px; padding-top: 3rem; padding-bottom: 3rem; }
 
-/* ---------- Brand ---------- */
 .brand { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 3rem; flex-direction: column; }
 .brand-mark { width: 85px; height: 85px; border-radius: 28px; background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 50%, var(--grad-end) 100%) !important; box-shadow: 0 15px 40px -10px rgba(0, 119, 182, 0.4); position: relative; display: flex; align-items: center; justify-content: center; }
 .brand-mark::after { content: ""; width: 34px; height: 34px; border-radius: 50%; background: #ffffff !important; }
 .brand-name { font-weight: 800; font-size: 2.4rem; letter-spacing: -0.05em; color: #023047 !important; margin-top: 10px; }
 
-/* ---------- Language Pills ---------- */
 .lang-pill { display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; border-radius: 20px; font-weight: 700; font-size: 1.1rem; border: 3px solid transparent; background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(90deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%) border-box !important; color: var(--ink); box-shadow: 0 12px 30px -10px rgba(123, 97, 255, 0.30); }
 .lang-pill .dot { width: 14px; height: 14px; border-radius: 50%; background: #00B4D8 !important; }
 .lang-pill.target .dot { background: #7B61FF !important; }
 
-/* ---------- Swap Button ---------- */
 .st-key-swap button { width: 64px !important; height: 64px !important; min-height: 64px !important; padding: 0 !important; margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; font-size: 1.6rem !important; color: #ffffff !important; background: linear-gradient(135deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%) !important; border: 3px solid #ffffff !important; box-shadow: 0 15px 30px -5px rgba(123, 97, 255, 0.45) !important; }
 
-/* ---------- Text Area ---------- */
 .stTextArea label { display: none; }
 div[data-testid="stTextArea"] textarea {
     background: linear-gradient(135deg, #DDF6FB 0%, #E4EBFF 50%, #F4E6FF 100%) padding-box, linear-gradient(135deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%) border-box !important;
@@ -64,15 +58,12 @@ div[data-testid="stTextArea"] textarea {
     font-size: 1.2rem !important; color: #1B1F5E !important; padding: 26px !important;
 }
 
-/* ---------- Output Panel ---------- */
 .out-panel { min-height: 240px; padding: 28px; border-radius: 24px; background: linear-gradient(135deg, #00B4D8 0%, #4361EE 50%, #7B2FF7 100%) !important; border: 3px solid rgba(255, 255, 255, 0.35); color: #FFFFFF !important; box-shadow: 0 18px 40px -10px rgba(67, 97, 238, 0.55); font-size: 1.2rem; line-height: 1.7; font-weight: 500; }
 .out-panel.empty { background: linear-gradient(135deg, #DDF6FB 0%, #E4EBFF 50%, #F4E6FF 100%) !important; color: #7C86C4 !important; border: 3px dashed #A99BFF !important; box-shadow: none !important; }
 
-/* ---------- Main Buttons ---------- */
 .stButton > button[kind="primary"] { height: 64px; border-radius: 32px !important; border: none !important; font-weight: 700; color: #ffffff !important; background: linear-gradient(90deg, var(--grad-start) 0%, var(--grad-end) 100%) !important; box-shadow: 0 15px 30px -5px rgba(2, 48, 71, 0.3) !important; }
 .panel-label { font-size: 0.9rem; color: var(--muted); margin: 0 0 10px 6px; font-weight: 600; text-transform: uppercase; }
 
-/* ---------- History ---------- */
 .hist-title { display: inline-block; margin: 2.5rem 0 1rem 6px; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; background: linear-gradient(90deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .hist-card { padding: 16px 22px; border-radius: 20px; border: 3px solid transparent; background: linear-gradient(135deg, #DDF6FB 0%, #E4EBFF 50%, #F4E6FF 100%) padding-box, linear-gradient(135deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%) border-box; box-shadow: 0 12px 28px -12px rgba(123, 97, 255, 0.40); margin-bottom: 8px; }
 .hist-src { font-size: 0.95rem; color: #6A74B8; margin-bottom: 6px; overflow-wrap: anywhere; }
@@ -80,7 +71,6 @@ div[data-testid="stTextArea"] textarea {
 .hist-empty { text-align: center; padding: 28px; color: #7C86C4; font-weight: 500; background: linear-gradient(135deg, #DDF6FB 0%, #E4EBFF 50%, #F4E6FF 100%) !important; border: 3px dashed #A99BFF !important; }
 div[class*="st-key-hist_"] .stButton > button:not([kind="primary"]) { width: 56px !important; height: 56px !important; min-height: 56px !important; padding: 0 !important; border-radius: 50% !important; border: none !important; font-size: 1.4rem !important; color: #ffffff !important; background: linear-gradient(135deg, #00B4D8 0%, #7B61FF 55%, #FF6FB5 100%) !important; box-shadow: 0 10px 22px -6px rgba(123, 97, 255, 0.55) !important; }
 
-/* ---------- Clear Buttons ---------- */
 .st-key-clearbtn .stButton > button:not([kind="primary"]), .st-key-clrside .stButton > button:not([kind="primary"]), .st-key-clrhist .stButton > button:not([kind="primary"]) {
     border: none !important; color: #ffffff !important; font-weight: 700 !important; background: linear-gradient(135deg, #FF9E6D 0%, #FF6FB5 55%, #7B61FF 100%) !important; box-shadow: 0 14px 28px -8px rgba(255, 111, 181, 0.55) !important;
 }
@@ -90,34 +80,40 @@ div[class*="st-key-hist_"] .stButton > button:not([kind="primary"]) { width: 56p
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. MODEL LOADING (UPDATED TO FINAL MODEL)
+# 2. MODEL LOADING
 # ==========================================
 hf_token = st.secrets.get("HF_TOKEN", os.environ.get("HF_TOKEN", None))
 
 @st.cache_resource
 def load_model():
     device = torch.device("cpu")
-    # 🔥 UPDATED TO YOUR NEW FINAL REPO
-    repo_id = "samuel-nexus/nexus-nmt-en-am" 
-    
+    repo_id = "samuel-nexus/nexus-nmt-en-am"
+
     try:
-        # 1. Load Tokenizer
+        # 1. Tokenizer
         tokenizer_path = hf_hub_download(repo_id=repo_id, filename="tokenizer.json", token=hf_token)
         tokenizer = Tokenizer.from_file(tokenizer_path)
 
-        # 2. Build Model
+        # 2. Model — unified vocab size
         vocab_size = tokenizer.get_vocab_size()
-        model = NexusNMT(src_vocab_size=vocab_size, tgt_vocab_size=vocab_size).to(device)
+        model = NexusNMT(
+            vocab_size=vocab_size,
+            d_model=512,
+            num_heads=8,
+            num_layers=6,
+            d_ff=2048,
+            dropout=0.1,
+            pad_id=0,
+        ).to(device)
 
-        # 3. Load Weights (UPDATED FILENAME)
+        # 3. Weights
         weights_path = hf_hub_download(repo_id=repo_id, filename="pytorch_model.bin", token=hf_token)
         checkpoint = torch.load(weights_path, map_location="cpu", weights_only=False)
 
-        # Extract just the model weights from the checkpoint dictionary
-        if "model_state_dict" in checkpoint:
-            model.load_state_dict(checkpoint["model_state_dict"])
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            model.load_state_dict(checkpoint["model_state_dict"], strict=True)
         else:
-            model.load_state_dict(checkpoint)
+            model.load_state_dict(checkpoint, strict=True)
 
         model.eval()
         return model, tokenizer, device
@@ -129,60 +125,39 @@ with st.spinner("Loading the model..."):
     model, tokenizer, device = load_model()
 
 # ==========================================
-# 3. TRANSLATION LOGIC
+# 3. TRANSLATION LOGIC — FIXED
 # ==========================================
+BOS_ID = tokenizer.token_to_id("<s>")
+EOS_ID = tokenizer.token_to_id("</s>")
+PAD_ID = tokenizer.token_to_id("<pad>")
+
+@torch.no_grad()
 def translate(text, to_amharic):
-    bos_id = tokenizer.token_to_id("<s>")
-    eos_id = tokenizer.token_to_id("</s>")
-    unk_id = tokenizer.token_to_id("<unk>")
-    pad_id = tokenizer.token_to_id("<pad>")
-    tag_2am = tokenizer.token_to_id("<2am>")
-    tag_2en = tokenizer.token_to_id("<2en>")
-    
-    tag_id = tag_2am if to_amharic else tag_2en
+    """Greedy decode with KV-cache — exact match to 10k BLEU eval."""
+    prefix = "<2am> " if to_amharic else "<2en> "
 
-    src_ids = [tag_id] + tokenizer.encode(text).ids + [eos_id]
-    src_tensor = torch.tensor([src_ids], dtype=torch.long).to(device)
+    # ✅ EXACT encoding used in training: string prefix (not a token ID)
+    src_ids = tokenizer.encode(prefix + text).ids
+    src_tensor = torch.tensor([src_ids], dtype=torch.long, device=device)
 
-    beam_width = 4
-    max_len = 50
+    # Encoder
+    memory, src_mask = model.encode(src_tensor)
 
-    with torch.no_grad():
-        beam = [(0.0, [bos_id])]
-        for step in range(max_len):
-            new_beam = []
-            for log_prob, tgt_ids in beam:
-                tgt_tensor = torch.tensor([tgt_ids], dtype=torch.long).to(device)
-                logits = model(src_tensor, tgt_tensor)[0, -1, :].clone()
-                logits[pad_id] = -float('inf')
-                logits[unk_id] = -float('inf')
-                logits[bos_id] = -float('inf')
-                logits[tag_2am] = -float('inf')
-                logits[tag_2en] = -float('inf')
+    # Greedy decode
+    tgt = torch.tensor([[BOS_ID]], dtype=torch.long, device=device)
+    past_kv = None
+    max_len = 128
 
-                # 🔥 THE FIX: Block EOS for the first 3 tokens to force full verbs
-                if len(tgt_ids) < 3:
-                    logits[eos_id] = -float('inf')
+    for _ in range(max_len):
+        logits, past_kv = model.decode_step(tgt[:, -1:], memory, src_mask, past_kv)
+        nxt = logits[:, -1, :].argmax(dim=-1, keepdim=True)
+        tgt = torch.cat([tgt, nxt], dim=1)
+        if nxt.item() == EOS_ID:
+            break
 
-                log_probs = F.log_softmax(logits, dim=-1)
-                topk_probs, topk_ids = torch.topk(log_probs, beam_width)
-                for i in range(beam_width):
-                    new_token = topk_ids[i].item()
-                    new_score = log_prob + topk_probs[i].item()
-                    new_tgt_ids = tgt_ids + [new_token]
-                    if new_token == eos_id:
-                        new_beam.append((new_score / len(new_tgt_ids), new_tgt_ids))
-                    else:
-                        new_beam.append((new_score, new_tgt_ids))
-
-            new_beam.sort(key=lambda x: x[0], reverse=True)
-            beam = new_beam[:beam_width]
-            if all(b[1][-1] == eos_id for b in beam): break
-
-    clean_text = tokenizer.decode(beam[0][1])
-    for tag in ["<s>", "</s>", "<pad>", "<unk>", "<2am>", "<2en>"]:
-        clean_text = clean_text.replace(tag, "")
-    return clean_text.replace("Ġ", " ").strip() or "[Empty response]"
+    ids = [t for t in tgt[0, 1:].tolist() if t not in (BOS_ID, EOS_ID, PAD_ID)]
+    clean = tokenizer.decode(ids).strip()
+    return clean if clean else "[Empty response]"
 
 # ==========================================
 # 4. STATE INITIALIZATION
@@ -233,7 +208,13 @@ with st.sidebar:
     st.markdown('<div class="side-card">', unsafe_allow_html=True)
     st.markdown('<div class="side-title">🛠 Tools</div>', unsafe_allow_html=True)
     if st.session_state.result:
-        st.download_button(label="📥 Download TXT", data=str(st.session_state.result), file_name="translation.txt", mime="text/plain", use_container_width=True)
+        st.download_button(
+            label="📥 Download TXT",
+            data=str(st.session_state.result),
+            file_name="translation.txt",
+            mime="text/plain",
+            use_container_width=True
+        )
     with st.container(key="clrside"):
         st.button("🗑 Clear Input", on_click=clear_input, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
@@ -276,9 +257,14 @@ with col2:
 
     if go and user_input.strip():
         with st.spinner("Translating..."):
-            st.session_state.result = translate(user_input, to_amharic=src_is_en)
+            result = translate(user_input, to_amharic=src_is_en)
+            st.session_state.result = result
             st.session_state.fresh = True
-            st.session_state.history.append({"src": user_input, "tgt": st.session_state.result})
+            # ✅ Guard against duplicate history entries
+            if not st.session_state.history or st.session_state.history[-1]["src"] != user_input:
+                st.session_state.history.append({"src": user_input, "tgt": result})
+                if len(st.session_state.history) > 20:
+                    st.session_state.history = st.session_state.history[-20:]
             st.rerun()
 
     # ---------- History ----------
