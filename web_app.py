@@ -192,16 +192,6 @@ div[class*="st-key-del_hist_"] button:hover {
     color: #FCA5A5 !important;
     border-radius: 10px !important; font-size: 0.78rem !important; font-weight: 700 !important;
 }
-
-/* Footer */
-.footer-banner {
-    margin-top: 14px; padding: 12px 20px; border-radius: 14px;
-    background: linear-gradient(90deg, rgba(8,22,52,0.95), rgba(20,24,68,0.95));
-    border: 1px solid rgba(0,212,255,0.25);
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.86rem; font-weight: 700; color: #E0F2FE;
-}
-.footer-banner em { color: #F472B6; font-style: italic; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -592,13 +582,3 @@ with info_col:
         </div>
     </div>
     """, unsafe_allow_html=True)
-
-# ============================================================
-# 10. FOOTER
-# ============================================================
-st.markdown("""
-<div class="footer-banner">
-    <div>⭐ NEXUS NMT — EPOCH 5: THE JOURNEY COMPLETE!</div>
-    <div>Translate Today... <em>Connect Tomorrow...</em></div>
-</div>
-""", unsafe_allow_html=True)
