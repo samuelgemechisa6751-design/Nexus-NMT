@@ -231,6 +231,32 @@ div[data-testid="stTextArea"] textarea:focus {
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
 .tr-check { color: #22C55E; font-weight: 800; margin-right: 6px; }
 
+/* Delete history buttons */
+div[class*="st-key-del_hist_"] button {
+    background: rgba(239,68,68,0.15) !important;
+    border: 1px solid rgba(239,68,68,0.45) !important;
+    color: #FCA5A5 !important;
+    border-radius: 8px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    font-size: 0.85rem !important;
+}
+div[class*="st-key-del_hist_"] button:hover {
+    background: rgba(239,68,68,0.30) !important;
+    border-color: #EF4444 !important;
+}
+
+.st-key-clear_all_hist button {
+    margin-top: 8px;
+    background: rgba(239,68,68,0.12) !important;
+    border: 1px solid rgba(239,68,68,0.40) !important;
+    color: #FCA5A5 !important;
+    border-radius: 10px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+}
+
 /* Footer banner */
 .footer-banner {
     margin-top: 18px; padding: 14px 22px; border-radius: 14px;
@@ -330,7 +356,7 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE
+# 5. STATE & HISTORY HELPERS
 # ============================================================
 if "text_en" not in st.session_state: st.session_state.text_en = "Hello, how are you?"
 if "out_en" not in st.session_state: st.session_state.out_en = "ሰላም እንዴት ነህ?"
@@ -343,6 +369,13 @@ if "history" not in st.session_state:
         ("ይህ መጽሐፍ በጣም ጥሩ ነው።", "This book is very good."),
         ("እናቴ ወደ ገበያ ሄደች።", "My mother went to the market."),
     ]
+
+def delete_history(idx):
+    if 0 <= idx < len(st.session_state.history):
+        st.session_state.history.pop(idx)
+
+def clear_history():
+    st.session_state.history = []
 
 # ============================================================
 # 6. SIDEBAR
@@ -579,39 +612,23 @@ with demo_col:
     st.markdown('</div>', unsafe_allow_html=True)
 
 with hist_col:
-    st.markdown('<div class="card-title"><span class="dot"></span> Recent Translations</div>', unsafe_allow_html=True)
-    rows = ""
-    for src, tgt in st.session_state.history[:6]:
-        rows += (
-            f'<div class="tr-row">'
-            f'  <div class="tr-src"><span class="tr-check">✔</span>{html.escape(src)}</div>'
-            f'  <div class="tr-tgt">→ {html.escape(tgt)}</div>'
-            f'</div>'
+    st.markdown(
+        '<div class="card-title"><span class="dot"></span> Recent Translations</div>',
+        unsafe_allow_html=True,
+    )
+
+    hist = st.session_state.history
+    if not hist:
+        st.markdown(
+            '<div class="dark-card" style="text-align:center;color:#7CA0C8;font-size:0.9rem;">'
+            'No translations yet. Translate something above.'
+            '</div>',
+            unsafe_allow_html=True,
         )
-    st.markdown(f'<div class="dark-card">{rows}</div>', unsafe_allow_html=True)
-
-with info_col:
-    st.markdown('<div class="card-title"><span class="dot"></span> Project Info</div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="dark-card">
-        <div style="font-size:0.82rem;line-height:1.9;color:#CBD5E1;">
-            ✅ <b>Checkpoint:</b> Step 543,278<br>
-            ✅ <b>Final Epoch:</b> 5 / 5<br>
-            ✅ <b>Training:</b> ~8 hours (T4)<br>
-            ✅ <b>Core Params:</b> ~44M<br>
-            ✅ <b>Total Params:</b> 105.6M<br>
-            ✅ <b>Precision:</b> FP32<br>
-            ✅ <b>Test BLEU:</b> 10.29 / 19.43
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-# ============================================================
-# 12. FOOTER
-# ============================================================
-st.markdown("""
-<div class="footer-banner">
-    <div>⭐ NEXUS NMT — EPOCH 5: THE JOURNEY COMPLETE!</div>
-    <div>Translate Today... <em>Connect Tomorrow...</em></div>
-</div>
-""", unsafe_allow_html=True)
+    else:
+        for i, (src, tgt) in enumerate(hist[:6]):
+            row_left, row_right = st.columns([11, 1], vertical_alignment="center")
+            with row_left:
+                st.markdown(
+                    f'<div class="tr-row" style="margin-bottom:2px;">'
+                    f'  <div class="tr-src"><span class
