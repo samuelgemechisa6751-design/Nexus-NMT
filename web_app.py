@@ -180,7 +180,7 @@ div[data-testid="stTextArea"] textarea:focus {
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
 .tr-check { color: #22C55E; font-weight: 800; margin-right: 6px; }
 
-/* Reuse / Return buttons (replaced trash button) */
+/* Reuse / Return buttons (cyan glass) */
 div[class*="st-key-reuse_hist_"] button {
     background: rgba(0, 180, 255, 0.16) !important;
     border: 1.5px solid rgba(56, 189, 248, 0.60) !important;
@@ -211,7 +211,7 @@ div[class*="st-key-reuse_hist_"] button:hover {
     box-shadow: 0 0 12px rgba(239, 68, 68, 0.18) !important;
 }
 .st-key-clear_all_hist button:hover {
-    background: rgba(220, 38, 38, 0.34) !important;
+    background: rgba(220, 38, 34, 0.34) !important;
     border-color: #F87171 !important;
     color: #FFFFFF !important;
 }
@@ -282,10 +282,13 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
         logits = model(src, tgt)[0, -1, :].clone()
 
         logits[PAD_ID] = -float("inf")
-        if UNK_ID is not None: logits[UNK_ID] = -float("inf")
+        if UNK_ID is not None:
+            logits[UNK_ID] = -float("inf")
         logits[BOS_ID] = -float("inf")
-        if TAG_2AM is not None: logits[TAG_2AM] = -float("inf")
-        if TAG_2EN is not None: logits[TAG_2EN] = -float("inf")
+        if TAG_2AM is not None:
+            logits[TAG_2AM] = -float("inf")
+        if TAG_2EN is not None:
+            logits[TAG_2EN] = -float("inf")
         if len(tgt_ids) < 3:
             logits[EOS_ID] = -float("inf")
 
@@ -305,40 +308,53 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE
+# 5. STATE (SINGLE SOURCE OF TRUTH FOR SWAP)
 # ============================================================
 if "src_lang" not in st.session_state:
     st.session_state.src_lang = "en"
-if "input_text" not in st.session_state:
-    st.session_state.input_text = "Hello, how are you?"
+if "input_box" not in st.session_state:
+    st.session_state.input_box = "Hello, how are you?"
 if "output_text" not in st.session_state:
     st.session_state.output_text = ""
 if "confidence" not in st.session_state:
     st.session_state.confidence = None
 if "history" not in st.session_state:
-    st.session_state.history = []
+    st.session_state.history = []  # list of dicts: {src, tgt, lang}
 
 def swap_languages():
-    prev_in = st.session_state.input_text
-    prev_out = st.session_state.output_text
+    """Swap language direction AND swap input/output text at the same time."""
+    prev_in = st.session_state.get("input_box", "")
+    prev_out = st.session_state.get("output_text", "")
 
     if st.session_state.src_lang == "en":
         st.session_state.src_lang = "am"
-        st.session_state.input_text = prev_out if prev_out else "ሰላም እንዴት ነህ?"
+        # Put Amharic output into source box
+        if prev_out and prev_out != "Translation appears here...":
+            st.session_state.input_box = prev_out
+        else:
+            st.session_state.input_box = "ሰላም እንዴት ነህ?"
+        # Put previous English input into output box
         st.session_state.output_text = prev_in
     else:
         st.session_state.src_lang = "en"
-        st.session_state.input_text = prev_out if prev_out else "Hello, how are you?"
+        # Put English output into source box
+        if prev_out and prev_out != "Translation appears here...":
+            st.session_state.input_box = prev_out
+        else:
+            st.session_state.input_box = "Hello, how are you?"
+        # Put previous Amharic input into output box
         st.session_state.output_text = prev_in
 
     st.session_state.confidence = None
 
 def reuse_history(idx):
+    """Load a past translation back into the demo box (including direction)."""
     if 0 <= idx < len(st.session_state.history):
-        src, tgt = st.session_state.history[idx]
-        st.session_state.input_text = src
-        st.session_state.output_text = tgt
-        st.session_state.confidence = None
+        item = st.session_state.history[idx]
+        st.session_state.src_lang = item.get("lang", "en")
+        st.session_state.input_box = item["src"]
+        st.session_state.output_text = item["tgt"]
+        st.session_state.confidence = item.get("confidence")
 
 def clear_history():
     st.session_state.history = []
@@ -512,12 +528,10 @@ with demo_col:
     placeholder_txt = "Type English sentence..." if src_is_en else "Type Amharic sentence..."
     user_input = st.text_area(
         "Source Text",
-        value=st.session_state.input_text,
-        height=95,
         key="input_box",
+        height=95,
         placeholder=placeholder_txt,
     )
-    st.session_state.input_text = user_input
 
     go_translate = st.button("🌐 Translate", type="primary", use_container_width=True)
 
@@ -525,8 +539,14 @@ with demo_col:
         out, conf, dt = translate_with_confidence(user_input, to_amharic=src_is_en)
         st.session_state.output_text = out
         st.session_state.confidence = conf
-        if not st.session_state.history or st.session_state.history[-1][0] != user_input:
-            st.session_state.history.insert(0, (user_input, out))
+
+        if not st.session_state.history or st.session_state.history[-1]["src"] != user_input:
+            st.session_state.history.insert(0, {
+                "src": user_input,
+                "tgt": out,
+                "lang": st.session_state.src_lang,
+                "confidence": conf,
+            })
         st.rerun()
 
     out_title = "Amharic Output" if src_is_en else "English Output"
@@ -573,11 +593,11 @@ with hist_col:
             unsafe_allow_html=True,
         )
     else:
-        for i, (src, tgt) in enumerate(hist[:7]):
+        for i, item in enumerate(hist[:7]):
+            src_html = html.escape(str(item["src"]))
+            tgt_html = html.escape(str(item["tgt"]))
             row_left, row_right = st.columns([11, 1], vertical_alignment="center")
             with row_left:
-                src_html = html.escape(str(src))
-                tgt_html = html.escape(str(tgt))
                 st.markdown(
                     f'<div class="tr-row" style="margin-bottom:2px;">'
                     f'  <div class="tr-src"><span class="tr-check">✔</span>{src_html}</div>'
