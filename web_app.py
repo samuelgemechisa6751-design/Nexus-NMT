@@ -53,7 +53,6 @@ header[data-testid="stHeader"] { background: transparent !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; }
 .block-container { max-width: 1320px; padding-top: 2.2rem; padding-bottom: 3rem; }
 
-/* Brand header */
 .brand-wrap { text-align: center; margin-bottom: 1.8rem; }
 .brand-mark {
     width: 72px; height: 72px; margin: 0 auto 10px auto;
@@ -73,7 +72,6 @@ header[data-testid="stHeader"] { background: transparent !important; }
     font-size: 0.95rem; color: var(--muted); margin-top: 4px;
 }
 
-/* Status KPI strip */
 .kpi-row {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
     margin-bottom: 1.5rem;
@@ -97,7 +95,6 @@ header[data-testid="stHeader"] { background: transparent !important; }
     font-size: 0.78rem; color: var(--muted); margin-top: 2px;
 }
 
-/* Language pills */
 .lang-pill {
     display: flex; align-items: center; justify-content: center; gap: 10px;
     height: 58px; border-radius: 18px; font-weight: 700; font-size: 1.05rem;
@@ -110,7 +107,6 @@ header[data-testid="stHeader"] { background: transparent !important; }
 .lang-pill .dot { width: 12px; height: 12px; border-radius: 50%; background: #00B4D8 !important; }
 .lang-pill.target .dot { background: #7B61FF !important; }
 
-/* Swap button */
 .st-key-swap button {
     width: 58px !important; height: 58px !important; min-height: 58px !important;
     padding: 0 !important; margin: 0 auto !important;
@@ -121,7 +117,6 @@ header[data-testid="stHeader"] { background: transparent !important; }
     box-shadow: 0 12px 26px -6px rgba(123,97,255,0.50) !important;
 }
 
-/* Text area */
 .stTextArea label { display: none; }
 div[data-testid="stTextArea"] textarea {
     background: linear-gradient(135deg,#F7FCFF 0%,#F2F6FF 50%,#FAF5FF 100%) padding-box,
@@ -135,7 +130,6 @@ div[data-testid="stTextArea"] textarea {
     line-height: 1.6 !important;
 }
 
-/* Output panel */
 .out-panel {
     min-height: 230px; padding: 24px; border-radius: 22px;
     background: linear-gradient(135deg,#00B4D8 0%,#4361EE 50%,#7B2FF7 100%) !important;
@@ -153,7 +147,6 @@ div[data-testid="stTextArea"] textarea {
     display: flex; align-items: center; justify-content: center;
 }
 
-/* Primary button */
 .stButton > button[kind="primary"] {
     height: 58px; border-radius: 29px !important; border: none !important;
     font-weight: 700; font-size: 1.05rem; color: #fff !important;
@@ -166,13 +159,11 @@ div[data-testid="stTextArea"] textarea {
     text-transform: uppercase; letter-spacing: 0.06em;
 }
 
-/* Character counter */
 .char-count {
     font-size: 0.8rem; color: var(--muted);
     text-align: right; margin-top: 4px; margin-right: 6px;
 }
 
-/* History */
 .hist-title {
     display: inline-block; margin: 2rem 0 0.8rem 4px;
     font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em;
@@ -206,7 +197,6 @@ div[data-testid="stTextArea"] textarea {
     border-radius: 18px;
 }
 
-/* Sidebar cards */
 .side-card {
     background: rgba(255,255,255,0.82);
     border: 1px solid rgba(15,42,46,0.08);
@@ -225,7 +215,6 @@ div[data-testid="stTextArea"] textarea {
 }
 .side-val { font-weight: 700; color: #023047; }
 
-/* Clear buttons */
 .st-key-clearbtn .stButton > button:not([kind="primary"]),
 .st-key-clrside .stButton > button:not([kind="primary"]),
 .st-key-clrhist .stButton > button:not([kind="primary"]) {
@@ -256,7 +245,6 @@ def load_model():
 
     vocab_size = tokenizer.get_vocab_size()
 
-    # Uses src_vocab_size / tgt_vocab_size — matches your model.py
     model = NexusNMT(
         src_vocab_size=vocab_size,
         tgt_vocab_size=vocab_size,
@@ -297,7 +285,6 @@ def translate(text, to_amharic=True, max_len=128):
     t0 = time.time()
     prefix = "<2am> " if to_amharic else "<2en> "
 
-    # EXACT string prefix format used during training
     src_ids = tokenizer.encode(prefix + text).ids
     src = torch.tensor([src_ids], dtype=torch.long, device=device)
 
@@ -328,11 +315,11 @@ def translate(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty response]"), elapsed
 
 # ==========================================
-# 5. SESSION STATE
+# 5. SESSION STATE (safe for old history items)
 # ==========================================
 SAMPLES = {
-    "en": "Good morning. I am a student.",
-    "am": "መልካም ጠዋት። እኔ ተማሪ ነኝ።",
+    "en": "Good morning.",
+    "am": "መልካም ጠዋት።",
 }
 
 if "src" not in st.session_state: st.session_state.src = "en"
@@ -353,9 +340,15 @@ def clear_input():
     st.session_state.result = None
     st.session_state.latency = None
 
+def _infer_dir(item):
+    """Safely infer direction for old history items that lack 'dir_src'."""
+    if item.get("dir_src") in ("en", "am"):
+        return item["dir_src"]
+    return "am" if re.search(r'[\u1200-\u137F]', item.get("src", "")) else "en"
+
 def load_history(i):
     item = st.session_state.history[i]
-    st.session_state.src = item["dir_src"]
+    st.session_state.src = _infer_dir(item)
     st.session_state.text = item["src"]
     st.session_state.result = item["tgt"]
     st.session_state.latency = item.get("latency")
@@ -415,7 +408,6 @@ with col2:
     </div>
     """, unsafe_allow_html=True)
 
-    # KPI strip
     src_is_en = st.session_state.src == "en"
     src_name = "English" if src_is_en else "Amharic"
     tgt_name = "Amharic" if src_is_en else "English"
@@ -447,7 +439,6 @@ with col2:
     </div>
     """, unsafe_allow_html=True)
 
-    # Language bar
     src_label = '<span class="dot"></span>English' if src_is_en else '<span class="dot"></span>አማርኛ'
     tgt_label = '<span class="dot"></span>አማርኛ' if src_is_en else '<span class="dot"></span>English'
 
@@ -462,7 +453,6 @@ with col2:
 
     st.write("")
 
-    # Input / Output panels
     left, right = st.columns(2, gap="large")
 
     with left:
@@ -503,7 +493,7 @@ with col2:
             st.button("🗑 Clear", key="main_clear", on_click=clear_input, use_container_width=True)
 
     # ==========================================
-    # 8. TRANSLATE ACTION (FIXED INDENTATION)
+    # 8. TRANSLATE ACTION (FIXED)
     # ==========================================
     if go and user_input.strip():
         with st.spinner("Translating..."):
@@ -512,7 +502,6 @@ with col2:
             st.session_state.result = result
             st.session_state.latency = elapsed
 
-            # ✅ Duplicate guard
             if not st.session_state.history or st.session_state.history[-1]["src"] != user_input:
                 st.session_state.history.append({
                     "src": user_input,
@@ -526,7 +515,7 @@ with col2:
             st.rerun()
 
     # ==========================================
-    # 9. RECENT TRANSLATIONS
+    # 9. RECENT TRANSLATIONS (SAFE KEY ACCESS)
     # ==========================================
     st.markdown('<div class="hist-title">🕘 Recent Translations</div>', unsafe_allow_html=True)
     hist = st.session_state.history
@@ -539,13 +528,16 @@ with col2:
     else:
         for i in reversed(range(max(0, len(hist) - 5), len(hist))):
             item = hist[i]
-            arrow = "EN → AM" if item["dir_src"] == "en" else "AM → EN"
+            dir_val = _infer_dir(item)
+            arrow = "EN → AM" if dir_val == "en" else "AM → EN"
             lat = f"{item['latency']:.2f}s" if item.get("latency") else ""
+            meta = f"{arrow}" + (f" · {lat}" if lat else "")
+
             h_left, h_right = st.columns([9, 1], vertical_alignment="center")
             with h_left:
                 st.markdown(
                     f'<div class="hist-card">'
-                    f'<div class="hist-meta">{arrow} · {lat}</div>'
+                    f'<div class="hist-meta">{meta}</div>'
                     f'<div class="hist-src">{html.escape(item["src"])}</div>'
                     f'<div class="hist-tgt">{html.escape(str(item["tgt"]))}</div>'
                     f'</div>',
