@@ -1,5 +1,6 @@
 import streamlit as st
 import torch
+import torch.nn.functional as F
 import os
 import html
 import re
@@ -80,7 +81,7 @@ div[class*="st-key-hist_"] .stButton > button:not([kind="primary"]) { width: 56p
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. MODEL LOADING
+# 2. MODEL LOADING — matches your model.py exactly
 # ==========================================
 hf_token = st.secrets.get("HF_TOKEN", os.environ.get("HF_TOKEN", None))
 
@@ -90,14 +91,15 @@ def load_model():
     repo_id = "samuel-nexus/nexus-nmt-en-am"
 
     try:
-        # 1. Tokenizer
         tokenizer_path = hf_hub_download(repo_id=repo_id, filename="tokenizer.json", token=hf_token)
         tokenizer = Tokenizer.from_file(tokenizer_path)
 
-        # 2. Model — unified vocab size
         vocab_size = tokenizer.get_vocab_size()
+
+        # ✅ Uses src_vocab_size / tgt_vocab_size — matches your model.py
         model = NexusNMT(
-            vocab_size=vocab_size,
+            src_vocab_size=vocab_size,
+            tgt_vocab_size=vocab_size,
             d_model=512,
             num_heads=8,
             num_layers=6,
@@ -106,7 +108,6 @@ def load_model():
             pad_id=0,
         ).to(device)
 
-        # 3. Weights
         weights_path = hf_hub_download(repo_id=repo_id, filename="pytorch_model.bin", token=hf_token)
         checkpoint = torch.load(weights_path, map_location="cpu", weights_only=False)
 
@@ -125,42 +126,55 @@ with st.spinner("Loading the model..."):
     model, tokenizer, device = load_model()
 
 # ==========================================
-# 3. TRANSLATION LOGIC — FIXED
+# 3. TRANSLATION LOGIC — greedy, same as 10k eval
 # ==========================================
 BOS_ID = tokenizer.token_to_id("<s>")
 EOS_ID = tokenizer.token_to_id("</s>")
 PAD_ID = tokenizer.token_to_id("<pad>")
+UNK_ID = tokenizer.token_to_id("<unk>")
+TAG_2AM = tokenizer.token_to_id("<2am>")
+TAG_2EN = tokenizer.token_to_id("<2en>")
 
 @torch.no_grad()
 def translate(text, to_amharic):
-    """Greedy decode with KV-cache — exact match to 10k BLEU eval."""
+    """Greedy decode with full-sequence model(src, tgt) — exact match to training data format."""
     prefix = "<2am> " if to_amharic else "<2en> "
 
-    # ✅ EXACT encoding used in training: string prefix (not a token ID)
+    # ✅ String prefix, exactly like NexusParallelDataset in training
     src_ids = tokenizer.encode(prefix + text).ids
     src_tensor = torch.tensor([src_ids], dtype=torch.long, device=device)
 
-    # Encoder
-    memory, src_mask = model.encode(src_tensor)
-
-    # Greedy decode
-    tgt = torch.tensor([[BOS_ID]], dtype=torch.long, device=device)
-    past_kv = None
+    tgt_ids = [BOS_ID]
     max_len = 128
 
     for _ in range(max_len):
-        logits, past_kv = model.decode_step(tgt[:, -1:], memory, src_mask, past_kv)
-        nxt = logits[:, -1, :].argmax(dim=-1, keepdim=True)
-        tgt = torch.cat([tgt, nxt], dim=1)
-        if nxt.item() == EOS_ID:
+        tgt_tensor = torch.tensor([tgt_ids], dtype=torch.long, device=device)
+        logits = model(src_tensor, tgt_tensor)[0, -1, :].clone()
+
+        # Block special tags from being generated
+        logits[PAD_ID] = -float("inf")
+        if UNK_ID is not None: logits[UNK_ID] = -float("inf")
+        logits[BOS_ID] = -float("inf")
+        if TAG_2AM is not None: logits[TAG_2AM] = -float("inf")
+        if TAG_2EN is not None: logits[TAG_2EN] = -float("inf")
+
+        # Prevent early EOS in the first 2 tokens
+        if len(tgt_ids) < 3:
+            logits[EOS_ID] = -float("inf")
+
+        next_token = int(logits.argmax().item())
+        tgt_ids.append(next_token)
+        if next_token == EOS_ID:
             break
 
-    ids = [t for t in tgt[0, 1:].tolist() if t not in (BOS_ID, EOS_ID, PAD_ID)]
-    clean = tokenizer.decode(ids).strip()
+    clean = tokenizer.decode(tgt_ids[1:])
+    for tag in ["<s>", "</s>", "<pad>", "<unk>", "<2am>", "<2en>"]:
+        clean = clean.replace(tag, "")
+    clean = clean.replace("Ġ", " ").strip()
     return clean if clean else "[Empty response]"
 
 # ==========================================
-# 4. STATE INITIALIZATION
+# 4. STATE
 # ==========================================
 SAMPLES = {"en": "The president spoke to the nation.", "am": "ፕሬዝዳንቱ ለህዝቡ ተናገሩ።"}
 
@@ -193,7 +207,7 @@ def clear_history():
     st.session_state.history = []
 
 # ==========================================
-# 5. MAIN LAYOUT
+# 5. LAYOUT
 # ==========================================
 with st.sidebar:
     st.markdown("""
@@ -208,13 +222,8 @@ with st.sidebar:
     st.markdown('<div class="side-card">', unsafe_allow_html=True)
     st.markdown('<div class="side-title">🛠 Tools</div>', unsafe_allow_html=True)
     if st.session_state.result:
-        st.download_button(
-            label="📥 Download TXT",
-            data=str(st.session_state.result),
-            file_name="translation.txt",
-            mime="text/plain",
-            use_container_width=True
-        )
+        st.download_button("📥 Download TXT", data=str(st.session_state.result),
+                           file_name="translation.txt", mime="text/plain", use_container_width=True)
     with st.container(key="clrside"):
         st.button("🗑 Clear Input", on_click=clear_input, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
@@ -235,11 +244,9 @@ with col2:
 
     st.write("")
     left, right = st.columns(2, gap="large")
-
     with left:
         st.markdown('<p class="panel-label">Source Text</p>', unsafe_allow_html=True)
         user_input = st.text_area("Input", key="text", height=240, label_visibility="collapsed")
-
     with right:
         st.markdown('<p class="panel-label">Translation</p>', unsafe_allow_html=True)
         out_slot = st.empty()
@@ -250,8 +257,7 @@ with col2:
 
     st.write("")
     _, mid, clr, _ = st.columns([0.9, 2, 1, 0.9])
-    with mid:
-        go = st.button("Translate", type="primary", use_container_width=True)
+    with mid: go = st.button("Translate", type="primary", use_container_width=True)
     with clr:
         with st.container(key="clearbtn"): st.button("🗑 Clear", key="main_clear", on_click=clear_input, use_container_width=True)
 
@@ -260,14 +266,13 @@ with col2:
             result = translate(user_input, to_amharic=src_is_en)
             st.session_state.result = result
             st.session_state.fresh = True
-            # ✅ Guard against duplicate history entries
+            # ✅ Duplicate guard
             if not st.session_state.history or st.session_state.history[-1]["src"] != user_input:
                 st.session_state.history.append({"src": user_input, "tgt": result})
-                if len(st.session_state.history) > 20:
-                    st.session_state.history = st.session_state.history[-20:]
+                st.session_state.history = st.session_state.history[-20:]
             st.rerun()
 
-    # ---------- History ----------
+    # History
     st.markdown('<div class="hist-title">🕘 Recent Translations</div>', unsafe_allow_html=True)
     hist = st.session_state.history
     if not hist:
