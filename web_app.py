@@ -29,7 +29,6 @@ st.markdown("""
 :root {
     --bg: #050B1A;
     --panel: #0A162E;
-    --panel-2: #0E1E3D;
     --border: rgba(0, 180, 255, 0.22);
     --cyan: #00D4FF;
     --blue: #2563EB;
@@ -180,13 +179,10 @@ section[data-testid="stSidebar"] {
     box-shadow: 0 0 28px rgba(0,150,255,0.10);
     margin-bottom: 16px;
 }
-.card-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px;
-}
 .card-title {
     font-size: 0.95rem; font-weight: 800; color: #E0F2FE;
     display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px;
 }
 .card-title .dot {
     width: 9px; height: 9px; border-radius: 50%; background: #00D4FF;
@@ -330,20 +326,15 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
         out = out.replace(tag, "")
     out = out.replace("Ġ", " ").strip()
 
-    # Confidence = mean probability * 100 (clean & interpretable)
     conf = (sum(probs_list) / max(1, len(probs_list))) * 100.0
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
 # 5. STATE
 # ============================================================
-if "src" not in st.session_state: st.session_state.src = "en"
 if "text_en" not in st.session_state: st.session_state.text_en = "Hello, how are you?"
-if "text_am" not in st.session_state: st.session_state.text_am = "ሰላም እንዴት ነህ?"
 if "out_en" not in st.session_state: st.session_state.out_en = "ሰላም እንዴት ነህ?"
-if "out_am" not in st.session_state: st.session_state.out_am = "Hello, how are you?"
 if "conf_en" not in st.session_state: st.session_state.conf_en = 92.3
-if "conf_am" not in st.session_state: st.session_state.conf_am = 90.7
 if "history" not in st.session_state:
     st.session_state.history = [
         ("ኢትዮጵያ ውብ ሀገር ናት።", "Ethiopia is a beautiful country."),
@@ -468,14 +459,13 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 10. CHARTS + PERFORMANCE (2 COLUMNS)
+# 10. CHARTS + PERFORMANCE
 # ============================================================
 chart_col, perf_col = st.columns([1.55, 1], gap="medium")
 
 with chart_col:
     st.markdown('<div class="card-title"><span class="dot"></span> Training Progress</div>', unsafe_allow_html=True)
 
-    # Verified Epoch 1–5 validation loss trajectory from your training log
     steps = [0, 90540, 181089, 271638, 362183, 452728, 543278]
     train_loss = [7.86, 4.90, 4.15, 3.85, 3.72, 3.64, 3.58]
     val_loss   = [None, 3.27, 3.10, 3.02, 2.99, 2.97, 2.96]
@@ -493,12 +483,12 @@ with chart_col:
         marker=dict(size=6, color="#22C55E")
     ))
     fig.update_layout(
-        height=250,
+        height=240,
         margin=dict(l=10, r=10, t=10, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#93C5FD", size=11),
-        legend=dict(orientation="h", y=1.12, x=0, bgcolor="rgba(0,0,0,0)"),
+        legend=dict(orientation="h", y=1.14, x=0, bgcolor="rgba(0,0,0,0)"),
         xaxis=dict(gridcolor="rgba(255,255,255,0.06)", title=""),
         yaxis=dict(gridcolor="rgba(255,255,255,0.06)", title=""),
     )
@@ -556,7 +546,7 @@ with demo_col:
     en_in = st.text_area(
         "English → Amharic",
         value=st.session_state.text_en,
-        height=110,
+        height=100,
         key="en_input_box",
         placeholder="Type English sentence..."
     )
@@ -614,3 +604,14 @@ with info_col:
             ✅ <b>Test BLEU:</b> 10.29 / 19.43
         </div>
     </div>
+    """, unsafe_allow_html=True)
+
+# ============================================================
+# 12. FOOTER
+# ============================================================
+st.markdown("""
+<div class="footer-banner">
+    <div>⭐ NEXUS NMT — EPOCH 5: THE JOURNEY COMPLETE!</div>
+    <div>Translate Today... <em>Connect Tomorrow...</em></div>
+</div>
+""", unsafe_allow_html=True)
