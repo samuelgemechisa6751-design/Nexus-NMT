@@ -19,7 +19,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. CLEAN DARK NEON CSS (UPGRADED COLORS)
+# 2. CLEAN DARK NEON CSS
 # ============================================================
 st.markdown("""
 <style>
@@ -180,25 +180,40 @@ div[data-testid="stTextArea"] textarea:focus {
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
 .tr-check { color: #22C55E; font-weight: 800; margin-right: 6px; }
 
-/* Delete buttons */
+/* Delete buttons (upgraded rose-red glass) */
 div[class*="st-key-del_hist_"] button {
-    background: rgba(239,68,68,0.15) !important;
-    border: 1px solid rgba(239,68,68,0.45) !important;
-    color: #FCA5A5 !important;
+    background: rgba(220, 38, 38, 0.16) !important;
+    border: 1.5px solid rgba(248, 113, 113, 0.55) !important;
+    color: #FECACA !important;
     border-radius: 8px !important;
     height: 34px !important; min-height: 34px !important;
-    padding: 0 !important; font-size: 0.85rem !important;
+    padding: 0 !important; font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.20) !important;
+    transition: all 0.15s ease !important;
 }
 div[class*="st-key-del_hist_"] button:hover {
-    background: rgba(239,68,68,0.30) !important;
-    border-color: #EF4444 !important;
+    background: rgba(239, 68, 68, 0.34) !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.45) !important;
 }
+
+/* Clear all history button */
 .st-key-clear_all_hist button {
     margin-top: 8px;
-    background: rgba(239,68,68,0.12) !important;
-    border: 1px solid rgba(239,68,68,0.40) !important;
-    color: #FCA5A5 !important;
-    border-radius: 10px !important; font-size: 0.82rem !important; font-weight: 700 !important;
+    background: rgba(185, 28, 28, 0.18) !important;
+    border: 1.5px solid rgba(248, 113, 113, 0.50) !important;
+    color: #FECACA !important;
+    border-radius: 10px !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.18) !important;
+}
+.st-key-clear_all_hist button:hover {
+    background: rgba(220, 38, 38, 0.34) !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -513,7 +528,6 @@ with demo_col:
 
     out_title = "Amharic Output" if src_is_en else "English Output"
 
-    # Upgraded Output Box Color (Deep Ocean Blue → Indigo)
     st.markdown(
         f'<div style="margin-top:10px;padding:14px;border-radius:12px;'
         f'background:linear-gradient(135deg, #073B63 0%, #182B6B 55%, #322270 100%);'
@@ -525,7 +539,6 @@ with demo_col:
         unsafe_allow_html=True,
     )
 
-    # Separate Confidence Card
     if st.session_state.confidence is not None:
         conf_val = st.session_state.confidence
         bar_w = max(0.0, min(100.0, conf_val))
