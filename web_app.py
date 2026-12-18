@@ -180,23 +180,23 @@ div[data-testid="stTextArea"] textarea:focus {
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
 .tr-check { color: #22C55E; font-weight: 800; margin-right: 6px; }
 
-/* Delete buttons (upgraded rose-red glass) */
-div[class*="st-key-del_hist_"] button {
-    background: rgba(220, 38, 38, 0.16) !important;
-    border: 1.5px solid rgba(248, 113, 113, 0.55) !important;
-    color: #FECACA !important;
+/* Reuse / Return buttons (replaced trash button) */
+div[class*="st-key-reuse_hist_"] button {
+    background: rgba(0, 180, 255, 0.16) !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.60) !important;
+    color: #E0F2FE !important;
     border-radius: 8px !important;
     height: 34px !important; min-height: 34px !important;
-    padding: 0 !important; font-size: 0.88rem !important;
-    font-weight: 800 !important;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.20) !important;
+    padding: 0 !important; font-size: 0.92rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.20) !important;
     transition: all 0.15s ease !important;
 }
-div[class*="st-key-del_hist_"] button:hover {
-    background: rgba(239, 68, 68, 0.34) !important;
-    border-color: #F87171 !important;
+div[class*="st-key-reuse_hist_"] button:hover {
+    background: rgba(0, 212, 255, 0.34) !important;
+    border-color: #38BDF8 !important;
     color: #FFFFFF !important;
-    box-shadow: 0 0 14px rgba(239, 68, 68, 0.45) !important;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.45) !important;
 }
 
 /* Clear all history button */
@@ -333,9 +333,12 @@ def swap_languages():
 
     st.session_state.confidence = None
 
-def delete_history(idx):
+def reuse_history(idx):
     if 0 <= idx < len(st.session_state.history):
-        st.session_state.history.pop(idx)
+        src, tgt = st.session_state.history[idx]
+        st.session_state.input_text = src
+        st.session_state.output_text = tgt
+        st.session_state.confidence = None
 
 def clear_history():
     st.session_state.history = []
@@ -584,11 +587,11 @@ with hist_col:
                 )
             with row_right:
                 st.button(
-                    "🗑",
-                    key=f"del_hist_{i}",
-                    on_click=delete_history,
+                    "↩",
+                    key=f"reuse_hist_{i}",
+                    on_click=reuse_history,
                     args=(i,),
-                    help="Delete this translation",
+                    help="Load this translation back into the input",
                     use_container_width=True,
                 )
 
