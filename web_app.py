@@ -308,7 +308,7 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE (SINGLE SOURCE OF TRUTH FOR SWAP)
+# 5. STATE + NORMALIZATION (FIXES TypeError ON OLD TUPLES)
 # ============================================================
 if "src_lang" not in st.session_state:
     st.session_state.src_lang = "en"
@@ -319,30 +319,39 @@ if "output_text" not in st.session_state:
 if "confidence" not in st.session_state:
     st.session_state.confidence = None
 if "history" not in st.session_state:
-    st.session_state.history = []  # list of dicts: {src, tgt, lang}
+    st.session_state.history = []
+
+# Normalize any old tuple-based history items to dicts safely
+_normalized = []
+for _item in st.session_state.history:
+    if isinstance(_item, dict):
+        _normalized.append({
+            "src": str(_item.get("src", "")),
+            "tgt": str(_item.get("tgt", "")),
+            "lang": _item.get("lang", "en"),
+            "confidence": _item.get("confidence"),
+        })
+    elif isinstance(_item, (tuple, list)) and len(_item) >= 2:
+        _normalized.append({
+            "src": str(_item[0]),
+            "tgt": str(_item[1]),
+            "lang": "en",
+            "confidence": None,
+        })
+st.session_state.history = _normalized
 
 def swap_languages():
-    """Swap language direction AND swap input/output text at the same time."""
+    """Swap language direction AND swap input/output text simultaneously."""
     prev_in = st.session_state.get("input_box", "")
     prev_out = st.session_state.get("output_text", "")
 
     if st.session_state.src_lang == "en":
         st.session_state.src_lang = "am"
-        # Put Amharic output into source box
-        if prev_out and prev_out != "Translation appears here...":
-            st.session_state.input_box = prev_out
-        else:
-            st.session_state.input_box = "ሰላም እንዴት ነህ?"
-        # Put previous English input into output box
+        st.session_state.input_box = prev_out if prev_out else "ሰላም እንዴት ነህ?"
         st.session_state.output_text = prev_in
     else:
         st.session_state.src_lang = "en"
-        # Put English output into source box
-        if prev_out and prev_out != "Translation appears here...":
-            st.session_state.input_box = prev_out
-        else:
-            st.session_state.input_box = "Hello, how are you?"
-        # Put previous Amharic input into output box
+        st.session_state.input_box = prev_out if prev_out else "Hello, how are you?"
         st.session_state.output_text = prev_in
 
     st.session_state.confidence = None
