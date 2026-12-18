@@ -40,7 +40,6 @@ st.markdown("""
 html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input {
     font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif !important;
 }
-
 .stApp {
     background:
         radial-gradient(1200px 600px at 50% -10%, rgba(37, 99, 235, 0.22), transparent 60%),
@@ -49,7 +48,6 @@ html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input {
         #050B1A !important;
     color: var(--ink);
 }
-
 header[data-testid="stHeader"] { background: transparent !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; }
 .block-container { max-width: 1500px; padding-top: 1.2rem; padding-bottom: 2rem; }
@@ -64,8 +62,7 @@ section[data-testid="stSidebar"] {
     width: 84px; height: 84px; margin: 0 auto 10px auto; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #60A5FA, #2563EB 45%, #1E1B4B 90%);
     box-shadow: 0 0 35px rgba(0,212,255,0.55), inset 0 0 18px rgba(255,255,255,0.25);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2.1rem;
+    display: flex; align-items: center; justify-content: center; font-size: 2.1rem;
 }
 .side-title { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: 0.06em; }
 .side-sub { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
@@ -73,8 +70,7 @@ section[data-testid="stSidebar"] {
 .side-nav-item {
     padding: 10px 14px; border-radius: 10px; margin-bottom: 6px;
     font-size: 0.9rem; font-weight: 600; color: #A9C7EC;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid transparent;
+    background: rgba(255,255,255,0.02); border: 1px solid transparent;
 }
 .side-nav-item.active {
     color: #fff;
@@ -101,8 +97,7 @@ section[data-testid="stSidebar"] {
 .status-pill {
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.45);
-    color: #86EFAC; padding: 5px 14px; border-radius: 999px;
-    font-size: 0.8rem; font-weight: 700;
+    color: #86EFAC; padding: 5px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
 }
 .user-box { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #DBEAFE; font-weight: 600; }
 .user-avatar {
@@ -201,10 +196,8 @@ div[class*="st-key-del_hist_"] button {
     border: 1px solid rgba(239,68,68,0.45) !important;
     color: #FCA5A5 !important;
     border-radius: 8px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    padding: 0 !important;
-    font-size: 0.85rem !important;
+    height: 34px !important; min-height: 34px !important;
+    padding: 0 !important; font-size: 0.85rem !important;
 }
 div[class*="st-key-del_hist_"] button:hover {
     background: rgba(239,68,68,0.30) !important;
@@ -215,9 +208,15 @@ div[class*="st-key-del_hist_"] button:hover {
     background: rgba(239,68,68,0.12) !important;
     border: 1px solid rgba(239,68,68,0.40) !important;
     color: #FCA5A5 !important;
-    border-radius: 10px !important;
-    font-size: 0.8rem !important;
-    font-weight: 700 !important;
+    border-radius: 10px !important; font-size: 0.8rem !important; font-weight: 700 !important;
+}
+
+/* Swap button */
+.st-key-swap_btn button {
+    height: 42px !important; border-radius: 50% !important;
+    background: linear-gradient(135deg, #00D4FF 0%, #8B5CF6 100%) !important;
+    color: #021026 !important; font-weight: 900 !important; font-size: 1.1rem !important;
+    border: none !important; box-shadow: 0 0 18px rgba(0,212,255,0.45) !important;
 }
 
 /* Footer */
@@ -296,13 +295,10 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
         logits = model(src, tgt)[0, -1, :].clone()
 
         logits[PAD_ID] = -float("inf")
-        if UNK_ID is not None:
-            logits[UNK_ID] = -float("inf")
+        if UNK_ID is not None: logits[UNK_ID] = -float("inf")
         logits[BOS_ID] = -float("inf")
-        if TAG_2AM is not None:
-            logits[TAG_2AM] = -float("inf")
-        if TAG_2EN is not None:
-            logits[TAG_2EN] = -float("inf")
+        if TAG_2AM is not None: logits[TAG_2AM] = -float("inf")
+        if TAG_2EN is not None: logits[TAG_2EN] = -float("inf")
         if len(tgt_ids) < 3:
             logits[EOS_ID] = -float("inf")
 
@@ -322,8 +318,10 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE
+# 5. STATE + SWAP LOGIC
 # ============================================================
+if "src_lang" not in st.session_state:
+    st.session_state.src_lang = "en"       # "en" → EN→AM, "am" → AM→EN
 if "text_en" not in st.session_state:
     st.session_state.text_en = "Hello, how are you?"
 if "out_en" not in st.session_state:
@@ -338,6 +336,23 @@ if "history" not in st.session_state:
         ("ይህ መጽሐፍ በጣም ጥሩ ነው።", "This book is very good."),
         ("እናቴ ወደ ገበያ ሄደች።", "My mother went to the market."),
     ]
+
+def swap_languages():
+    """Swap source ↔ target, exchange text with translation."""
+    prev_src_text = st.session_state.text_en
+    prev_out_text = st.session_state.out_en
+
+    if st.session_state.src_lang == "en":
+        st.session_state.src_lang = "am"
+        # Put previous Amharic output in source; old English source becomes new output placeholder
+        st.session_state.text_en = prev_out_text if prev_out_text and prev_out_text != "[Empty]" else "ሰላም እንዴት ነህ?"
+        st.session_state.out_en = prev_src_text
+    else:
+        st.session_state.src_lang = "en"
+        st.session_state.text_en = prev_out_text if prev_out_text and prev_out_text != "[Empty]" else "Hello, how are you?"
+        st.session_state.out_en = prev_src_text
+
+    st.session_state.conf_en = 0.0
 
 def delete_history(idx):
     if 0 <= idx < len(st.session_state.history):
@@ -381,7 +396,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 7. TOPBAR
+# 7. TOPBAR + HERO
 # ============================================================
 st.markdown("""
 <div class="topbar">
@@ -393,9 +408,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ============================================================
-# 8. HERO
-# ============================================================
 st.markdown("""
 <div class="hero-banner">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -413,7 +425,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 9. KPI ROW
+# 8. KPI ROW
 # ============================================================
 st.markdown("""
 <div class="kpi-grid">
@@ -461,7 +473,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 10. CHARTS + PERFORMANCE
+# 9. CHARTS + PERFORMANCE
 # ============================================================
 chart_col, perf_col = st.columns([1.55, 1], gap="medium")
 
@@ -485,10 +497,8 @@ with chart_col:
         marker=dict(size=6, color="#22C55E")
     ))
     fig.update_layout(
-        height=240,
-        margin=dict(l=10, r=10, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        height=240, margin=dict(l=10, r=10, t=10, b=10),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#93C5FD", size=11),
         legend=dict(orientation="h", y=1.14, x=0, bgcolor="rgba(0,0,0,0)"),
         xaxis=dict(gridcolor="rgba(255,255,255,0.06)", title=""),
@@ -537,7 +547,7 @@ with perf_col:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 11. DEMO + HISTORY + PROJECT INFO
+# 10. LIVE DEMO + HISTORY + PROJECT INFO
 # ============================================================
 demo_col, hist_col, info_col = st.columns([1.25, 1.35, 0.85], gap="medium")
 
@@ -545,33 +555,63 @@ with demo_col:
     st.markdown('<div class="card-title"><span class="dot"></span> Live Translation Demo</div>', unsafe_allow_html=True)
     st.markdown('<div class="dark-card">', unsafe_allow_html=True)
 
-    en_in = st.text_area(
-        "English → Amharic",
+    # Direction bar with working swap button
+    src_is_en = st.session_state.src_lang == "en"
+    src_lbl = "🇬🇧 English" if src_is_en else "🇪🇹 አማርኛ"
+    tgt_lbl = "🇪🇹 አማርኛ" if src_is_en else "🇬🇧 English"
+
+    d1, d2, d3 = st.columns([4, 1, 4], vertical_alignment="center")
+    with d1:
+        st.markdown(
+            f'<div style="text-align:center;padding:8px;border-radius:10px;'
+            f'background:rgba(0,212,255,0.10);border:1px solid rgba(0,212,255,0.35);'
+            f'color:#E0F2FE;font-weight:800;font-size:0.9rem;">{src_lbl} (Source)</div>',
+            unsafe_allow_html=True
+        )
+    with d2:
+        with st.container(key="swap_btn"):
+            st.button("⇄", on_click=swap_languages, help="Swap English ⇄ Amharic")
+    with d3:
+        st.markdown(
+            f'<div style="text-align:center;padding:8px;border-radius:10px;'
+            f'background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.40);'
+            f'color:#E0F2FE;font-weight:800;font-size:0.9rem;">{tgt_lbl} (Target)</div>',
+            unsafe_allow_html=True
+        )
+
+    st.write("")
+
+    placeholder_txt = "Type English sentence..." if src_is_en else "Type Amharic sentence..."
+    user_input = st.text_area(
+        "Source Text",
         value=st.session_state.text_en,
         height=100,
         key="en_input_box",
-        placeholder="Type English sentence...",
+        placeholder=placeholder_txt,
+    )
+    # Keep state synced with text box
+    st.session_state.text_en = user_input
+
+    go_translate = st.button(
+        f"🌐 Translate {src_lbl.split()[1]} → {tgt_lbl.split()[1]}",
+        type="primary",
+        use_container_width=True,
     )
 
-    en_col, am_col = st.columns(2)
-    with en_col:
-        go_en = st.button("Translate EN → AM", type="primary", use_container_width=True)
-    with am_col:
-        go_am = st.button("Translate AM → EN", use_container_width=True)
-
-    if go_en and en_in.strip():
-        out, conf, dt = translate_with_confidence(en_in, to_amharic=True)
+    if go_translate and user_input.strip():
+        out, conf, dt = translate_with_confidence(user_input, to_amharic=src_is_en)
         st.session_state.out_en = out
         st.session_state.conf_en = conf
-        if not st.session_state.history or st.session_state.history[-1][0] != en_in:
-            st.session_state.history.insert(0, (en_in, out))
+        if not st.session_state.history or st.session_state.history[-1][0] != user_input:
+            st.session_state.history.insert(0, (user_input, out))
         st.rerun()
 
+    out_title = "Amharic Output" if src_is_en else "English Output"
     st.markdown(
         f'<div style="margin-top:10px;padding:14px;border-radius:12px;'
         f'background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(139,92,246,0.18));'
         f'border:1px solid rgba(0,212,255,0.4);">'
-        f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;">Amharic Output</div>'
+        f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;">{out_title}</div>'
         f'<div style="font-size:1.05rem;font-weight:700;color:#fff;margin-top:4px;">{html.escape(st.session_state.out_en)}</div>'
         f'<div style="font-size:0.75rem;color:#86EFAC;margin-top:6px;font-weight:700;">'
         f'● Confidence: {st.session_state.conf_en:.1f}%</div>'
@@ -581,10 +621,7 @@ with demo_col:
     st.markdown('</div>', unsafe_allow_html=True)
 
 with hist_col:
-    st.markdown(
-        '<div class="card-title"><span class="dot"></span> Recent Translations</div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="card-title"><span class="dot"></span> Recent Translations</div>', unsafe_allow_html=True)
 
     hist = st.session_state.history
     if not hist:
@@ -641,7 +678,7 @@ with info_col:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 12. FOOTER
+# 11. FOOTER
 # ============================================================
 st.markdown("""
 <div class="footer-banner">
