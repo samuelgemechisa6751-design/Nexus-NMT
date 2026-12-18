@@ -197,16 +197,19 @@ div[class*="st-key-reuse_hist_"] button:hover {
     box-shadow: 0 0 14px rgba(0, 212, 255, 0.45) !important;
 }
 
-/* Clear all history button */
+/* Small Clear all history sign/button */
 .st-key-clear_all_hist button {
-    margin-top: 8px;
+    width: auto !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 14px !important;
     background: rgba(185, 28, 28, 0.18) !important;
-    border: 1.5px solid rgba(248, 113, 113, 0.50) !important;
+    border: 1px solid rgba(248, 113, 113, 0.50) !important;
     color: #FECACA !important;
-    border-radius: 10px !important;
-    font-size: 0.84rem !important;
-    font-weight: 800 !important;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.18) !important;
+    border-radius: 999px !important;
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.16) !important;
 }
 .st-key-clear_all_hist button:hover {
     background: rgba(220, 38, 34, 0.34) !important;
@@ -323,7 +326,7 @@ if "confidence" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 
-# Normalize history safely (handles old tuples & dicts)
+# Normalize history safely
 _normalized = []
 for _item in st.session_state.history:
     if isinstance(_item, dict):
@@ -343,7 +346,6 @@ for _item in st.session_state.history:
 st.session_state.history = _normalized
 
 def _apply_language_change(new_src_lang):
-    """Swap input/output simultaneously whenever FROM or TO changes."""
     if new_src_lang != st.session_state.src_lang:
         prev_in = st.session_state.get("input_box", "")
         prev_out = st.session_state.get("output_text", "")
@@ -546,7 +548,6 @@ with demo_col:
     st.markdown('<div class="card-title"><span class="dot"></span> Live Translation Demo</div>', unsafe_allow_html=True)
     st.markdown('<div class="dark-card">', unsafe_allow_html=True)
 
-    # FROM and TO selectors (replaces swap button)
     sel_from_col, sel_to_col = st.columns(2, gap="small")
     with sel_from_col:
         st.selectbox(
@@ -656,9 +657,13 @@ with hist_col:
                     use_container_width=True,
                 )
 
-        st.button(
-            "🗑 Clear all history",
-            key="clear_all_hist",
-            on_click=clear_history,
-            use_container_width=True,
-        )
+        # Small right-aligned Clear button
+        _, clear_col = st.columns([4, 1.3])
+        with clear_col:
+            st.button(
+                "🗑 Clear",
+                key="clear_all_hist",
+                on_click=clear_history,
+                help="Clear all history",
+                use_container_width=True,
+            )
