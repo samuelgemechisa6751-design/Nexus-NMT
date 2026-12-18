@@ -1,5 +1,4 @@
 import os
-import re
 import html
 import time
 import torch
@@ -20,7 +19,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. GLOBAL DARK NEON CSS
+# 2. DARK NEON CSS
 # ============================================================
 st.markdown("""
 <style>
@@ -28,7 +27,6 @@ st.markdown("""
 
 :root {
     --bg: #050B1A;
-    --panel: #0A162E;
     --border: rgba(0, 180, 255, 0.22);
     --cyan: #00D4FF;
     --blue: #2563EB;
@@ -56,7 +54,7 @@ header[data-testid="stHeader"] { background: transparent !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; }
 .block-container { max-width: 1500px; padding-top: 1.2rem; padding-bottom: 2rem; }
 
-/* ---------- Sidebar ---------- */
+/* Sidebar */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #071024 0%, #091A38 100%) !important;
     border-right: 1px solid var(--border);
@@ -93,13 +91,12 @@ section[data-testid="stSidebar"] {
 .side-trophy .quote { font-size: 0.75rem; color: #EAB308; margin-top: 6px; font-style: italic; }
 .side-trophy .author { font-size: 0.68rem; color: #94A3B8; margin-top: 6px; }
 
-/* ---------- Top Status Bar ---------- */
+/* Topbar */
 .topbar {
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px 18px; border-radius: 14px; margin-bottom: 14px;
     background: linear-gradient(90deg, rgba(6,20,44,0.95), rgba(10,28,62,0.92));
     border: 1px solid var(--border);
-    box-shadow: 0 0 25px rgba(0,212,255,0.08);
 }
 .status-pill {
     display: inline-flex; align-items: center; gap: 8px;
@@ -115,88 +112,59 @@ section[data-testid="stSidebar"] {
     font-weight: 800; color: #fff; font-size: 0.8rem;
 }
 
-/* ---------- Hero Banner ---------- */
+/* Hero */
 .hero-banner {
-    position: relative;
-    border-radius: 18px;
-    padding: 26px 30px;
-    margin-bottom: 18px;
+    border-radius: 18px; padding: 26px 30px; margin-bottom: 18px;
     background:
         linear-gradient(90deg, rgba(4,12,30,0.96) 0%, rgba(7,22,52,0.88) 55%, rgba(16,24,58,0.82) 100%),
         radial-gradient(circle at 72% 45%, rgba(0,180,255,0.35), transparent 45%),
         linear-gradient(120deg, #07142E, #102A56);
     border: 1px solid rgba(0,212,255,0.35);
     box-shadow: 0 0 40px rgba(0,180,255,0.16);
-    overflow: hidden;
 }
-.hero-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2.4rem; font-weight: 800; margin: 0;
-    color: #FFFFFF;
-    letter-spacing: 0.03em;
-}
+.hero-title { font-family: 'Orbitron', sans-serif; font-size: 2.4rem; font-weight: 800; margin: 0; color: #fff; }
 .hero-title span { color: #38BDF8; }
 .hero-sub { font-size: 1rem; font-weight: 600; color: #E2F2FF; margin-top: 6px; }
 .hero-tags { font-size: 0.82rem; color: #93C5FD; margin-top: 6px; }
-.hero-right {
-    text-align: right; color: #FACC15; font-family: 'Orbitron', sans-serif;
-    font-weight: 800; font-size: 1.1rem;
-}
+.hero-right { text-align: right; color: #FACC15; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.1rem; }
 .hero-right small { display: block; color: #E0F2FE; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; }
 
-/* ---------- KPI Row ---------- */
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-}
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
 .kpi-card {
     background: linear-gradient(180deg, rgba(11,28,60,0.95), rgba(7,18,42,0.95));
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    box-shadow: 0 0 22px rgba(0,150,255,0.10);
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
     display: flex; align-items: center; gap: 12px;
 }
 .kpi-icon {
     width: 44px; height: 44px; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    background: rgba(0,212,255,0.12);
+    font-size: 1.3rem; background: rgba(0,212,255,0.12);
     border: 1px solid rgba(0,212,255,0.35);
 }
-.kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
+.kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .kpi-val { font-size: 1.15rem; font-weight: 800; color: #fff; }
 .kpi-sub { font-size: 0.72rem; color: #7DD3FC; }
 
-/* ---------- Generic Dark Card ---------- */
+/* Dark Cards */
 .dark-card {
     background: linear-gradient(180deg, rgba(10,24,52,0.95), rgba(6,16,38,0.96));
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 0 28px rgba(0,150,255,0.10);
-    margin-bottom: 16px;
+    border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px;
 }
 .card-title {
     font-size: 0.95rem; font-weight: 800; color: #E0F2FE;
-    display: flex; align-items: center; gap: 8px;
-    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
 }
-.card-title .dot {
-    width: 9px; height: 9px; border-radius: 50%; background: #00D4FF;
-    box-shadow: 0 0 10px #00D4FF;
-}
+.card-title .dot { width: 9px; height: 9px; border-radius: 50%; background: #00D4FF; box-shadow: 0 0 10px #00D4FF; }
 
-/* ---------- Translation Performance Bars ---------- */
+/* Performance bars */
 .perf-row { margin-bottom: 14px; }
 .perf-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: #DBEAFE; margin-bottom: 5px; }
 .perf-score { font-size: 1.3rem; font-weight: 800; color: #fff; }
 .perf-bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
 .perf-bar-fill { height: 100%; border-radius: 999px; }
 
-/* ---------- Inputs ---------- */
+/* Textarea */
 .stTextArea label { display: none; }
 div[data-testid="stTextArea"] textarea {
     background: rgba(5, 15, 36, 0.95) !important;
@@ -206,12 +174,8 @@ div[data-testid="stTextArea"] textarea {
     font-size: 1rem !important;
     padding: 14px !important;
 }
-div[data-testid="stTextArea"] textarea:focus {
-    border-color: #38BDF8 !important;
-    box-shadow: 0 0 18px rgba(56,189,248,0.35) !important;
-}
 
-/* Buttons */
+/* Primary buttons */
 .stButton > button[kind="primary"] {
     height: 46px; border-radius: 24px !important; border: none !important;
     font-weight: 800; color: #021026 !important;
@@ -231,7 +195,7 @@ div[data-testid="stTextArea"] textarea:focus {
 .tr-tgt { color: #F8FAFC; font-weight: 600; }
 .tr-check { color: #22C55E; font-weight: 800; margin-right: 6px; }
 
-/* Delete history buttons */
+/* Delete buttons */
 div[class*="st-key-del_hist_"] button {
     background: rgba(239,68,68,0.15) !important;
     border: 1px solid rgba(239,68,68,0.45) !important;
@@ -246,7 +210,6 @@ div[class*="st-key-del_hist_"] button:hover {
     background: rgba(239,68,68,0.30) !important;
     border-color: #EF4444 !important;
 }
-
 .st-key-clear_all_hist button {
     margin-top: 8px;
     background: rgba(239,68,68,0.12) !important;
@@ -257,7 +220,7 @@ div[class*="st-key-del_hist_"] button:hover {
     font-weight: 700 !important;
 }
 
-/* Footer banner */
+/* Footer */
 .footer-banner {
     margin-top: 18px; padding: 14px 22px; border-radius: 14px;
     background: linear-gradient(90deg, rgba(8,22,52,0.95), rgba(20,24,68,0.95));
@@ -270,7 +233,7 @@ div[class*="st-key-del_hist_"] button:hover {
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 3. LOAD MODEL & TOKENIZER
+# 3. LOAD MODEL
 # ============================================================
 hf_token = st.secrets.get("HF_TOKEN", os.environ.get("HF_TOKEN", None))
 
@@ -333,10 +296,13 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
         logits = model(src, tgt)[0, -1, :].clone()
 
         logits[PAD_ID] = -float("inf")
-        if UNK_ID is not None: logits[UNK_ID] = -float("inf")
+        if UNK_ID is not None:
+            logits[UNK_ID] = -float("inf")
         logits[BOS_ID] = -float("inf")
-        if TAG_2AM is not None: logits[TAG_2AM] = -float("inf")
-        if TAG_2EN is not None: logits[TAG_2EN] = -float("inf")
+        if TAG_2AM is not None:
+            logits[TAG_2AM] = -float("inf")
+        if TAG_2EN is not None:
+            logits[TAG_2EN] = -float("inf")
         if len(tgt_ids) < 3:
             logits[EOS_ID] = -float("inf")
 
@@ -356,11 +322,14 @@ def translate_with_confidence(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf, time.time() - t0
 
 # ============================================================
-# 5. STATE & HISTORY HELPERS
+# 5. STATE
 # ============================================================
-if "text_en" not in st.session_state: st.session_state.text_en = "Hello, how are you?"
-if "out_en" not in st.session_state: st.session_state.out_en = "ሰላም እንዴት ነህ?"
-if "conf_en" not in st.session_state: st.session_state.conf_en = 92.3
+if "text_en" not in st.session_state:
+    st.session_state.text_en = "Hello, how are you?"
+if "out_en" not in st.session_state:
+    st.session_state.out_en = "ሰላም እንዴት ነህ?"
+if "conf_en" not in st.session_state:
+    st.session_state.conf_en = 92.3
 if "history" not in st.session_state:
     st.session_state.history = [
         ("ኢትዮጵያ ውብ ሀገር ናት።", "Ethiopia is a beautiful country."),
@@ -412,7 +381,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 7. TOP STATUS BAR
+# 7. TOPBAR
 # ============================================================
 st.markdown("""
 <div class="topbar">
@@ -425,7 +394,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 8. HERO BANNER
+# 8. HERO
 # ============================================================
 st.markdown("""
 <div class="hero-banner">
@@ -501,7 +470,7 @@ with chart_col:
 
     steps = [0, 90540, 181089, 271638, 362183, 452728, 543278]
     train_loss = [7.86, 4.90, 4.15, 3.85, 3.72, 3.64, 3.58]
-    val_loss   = [None, 3.27, 3.10, 3.02, 2.99, 2.97, 2.96]
+    val_loss = [None, 3.27, 3.10, 3.02, 2.99, 2.97, 2.96]
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(
@@ -568,7 +537,7 @@ with perf_col:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 11. LIVE DEMO + RECENT TRANSLATIONS + PROJECT INFO
+# 11. DEMO + HISTORY + PROJECT INFO
 # ============================================================
 demo_col, hist_col, info_col = st.columns([1.25, 1.35, 0.85], gap="medium")
 
@@ -581,7 +550,7 @@ with demo_col:
         value=st.session_state.text_en,
         height=100,
         key="en_input_box",
-        placeholder="Type English sentence..."
+        placeholder="Type English sentence...",
     )
 
     en_col, am_col = st.columns(2)
@@ -607,7 +576,7 @@ with demo_col:
         f'<div style="font-size:0.75rem;color:#86EFAC;margin-top:6px;font-weight:700;">'
         f'● Confidence: {st.session_state.conf_en:.1f}%</div>'
         f'</div>',
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -629,6 +598,54 @@ with hist_col:
         for i, (src, tgt) in enumerate(hist[:6]):
             row_left, row_right = st.columns([11, 1], vertical_alignment="center")
             with row_left:
+                src_html = html.escape(str(src))
+                tgt_html = html.escape(str(tgt))
                 st.markdown(
                     f'<div class="tr-row" style="margin-bottom:2px;">'
-                    f'  <div class="tr-src"><span class
+                    f'  <div class="tr-src"><span class="tr-check">✔</span>{src_html}</div>'
+                    f'  <div class="tr-tgt">→ {tgt_html}</div>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+            with row_right:
+                st.button(
+                    "🗑",
+                    key=f"del_hist_{i}",
+                    on_click=delete_history,
+                    args=(i,),
+                    help="Delete this translation",
+                    use_container_width=True,
+                )
+
+        st.button(
+            "🗑 Clear all history",
+            key="clear_all_hist",
+            on_click=clear_history,
+            use_container_width=True,
+        )
+
+with info_col:
+    st.markdown('<div class="card-title"><span class="dot"></span> Project Info</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="dark-card">
+        <div style="font-size:0.82rem;line-height:1.9;color:#CBD5E1;">
+            ✅ <b>Checkpoint:</b> Step 543,278<br>
+            ✅ <b>Final Epoch:</b> 5 / 5<br>
+            ✅ <b>Training:</b> ~8 hours (T4)<br>
+            ✅ <b>Core Params:</b> ~44M<br>
+            ✅ <b>Total Params:</b> 105.6M<br>
+            ✅ <b>Precision:</b> FP32<br>
+            ✅ <b>Test BLEU:</b> 10.29 / 19.43
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# ============================================================
+# 12. FOOTER
+# ============================================================
+st.markdown("""
+<div class="footer-banner">
+    <div>⭐ NEXUS NMT — EPOCH 5: THE JOURNEY COMPLETE!</div>
+    <div>Translate Today... <em>Connect Tomorrow...</em></div>
+</div>
+""", unsafe_allow_html=True)
