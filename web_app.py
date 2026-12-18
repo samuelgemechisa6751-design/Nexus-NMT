@@ -460,7 +460,7 @@ with perf_col:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 9. DEMO + RECENT TRANSLATIONS (2 CLEAN COLUMNS)
+# 9. DEMO + RECENT TRANSLATIONS
 # ============================================================
 demo_col, hist_col = st.columns([1.15, 1.25], gap="large")
 
@@ -487,7 +487,7 @@ with demo_col:
     user_input = st.text_area(
         "Source Text",
         value=st.session_state.input_text,
-        height=105,
+        height=95,
         key="input_box",
         placeholder=placeholder_txt,
     )
@@ -504,22 +504,36 @@ with demo_col:
         st.rerun()
 
     out_title = "Amharic Output" if src_is_en else "English Output"
-    conf_html = (
-        f'<div style="font-size:0.78rem;color:#86EFAC;margin-top:6px;font-weight:700;">'
-        f'● Confidence: {st.session_state.confidence:.1f}%</div>'
-        if st.session_state.confidence is not None else ""
-    )
 
+    # Translation output box ONLY (no confidence inside)
     st.markdown(
         f'<div style="margin-top:10px;padding:14px;border-radius:12px;'
         f'background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(139,92,246,0.18));'
         f'border:1px solid rgba(0,212,255,0.4);">'
         f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;">{out_title}</div>'
         f'<div style="font-size:1.08rem;font-weight:700;color:#fff;margin-top:4px;">{html.escape(st.session_state.output_text or "Translation appears here...")}</div>'
-        f'{conf_html}'
         f'</div>',
         unsafe_allow_html=True,
     )
+
+    # Separate Confidence Card
+    if st.session_state.confidence is not None:
+        conf_val = st.session_state.confidence
+        bar_w = max(0.0, min(100.0, conf_val))
+        st.markdown(
+            f'<div style="margin-top:10px;padding:12px 14px;border-radius:12px;'
+            f'background:rgba(34,197,94,0.10);border:1px solid rgba(34,197,94,0.38);">'
+            f'  <div style="display:flex;justify-content:space-between;align-items:center;">'
+            f'    <span style="font-size:0.72rem;color:#86EFAC;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Model Confidence</span>'
+            f'    <span style="font-size:1.05rem;color:#86EFAC;font-weight:800;">{conf_val:.1f}%</span>'
+            f'  </div>'
+            f'  <div style="margin-top:8px;height:7px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;">'
+            f'    <div style="width:{bar_w:.1f}%;height:100%;border-radius:999px;background:linear-gradient(90deg,#22C55E,#00D4FF);"></div>'
+            f'  </div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
     st.markdown('</div>', unsafe_allow_html=True)
 
 with hist_col:
