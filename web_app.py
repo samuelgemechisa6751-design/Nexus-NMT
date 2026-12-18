@@ -19,7 +19,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. CLEAN DARK NEON CSS
+# 2. CLEAN DARK NEON CSS (UPGRADED COLORS)
 # ============================================================
 st.markdown("""
 <style>
@@ -123,41 +123,49 @@ header[data-testid="stHeader"] { background: transparent !important; }
 /* Textarea */
 .stTextArea label { display: none; }
 div[data-testid="stTextArea"] textarea {
-    background: rgba(5, 15, 36, 0.95) !important;
-    border: 1.5px solid rgba(0,212,255,0.45) !important;
+    background: #07132B !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
     border-radius: 12px !important;
-    color: #E6F1FF !important;
-    font-size: 0.98rem !important;
+    color: #F8FAFC !important;
+    font-size: 1rem !important;
     padding: 12px !important;
+    box-shadow: inset 0 0 12px rgba(0, 180, 255, 0.08) !important;
+}
+div[data-testid="stTextArea"] textarea:focus {
+    border-color: #00D4FF !important;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.28) !important;
 }
 
 /* Direction pills */
 .dir-pill {
-    text-align: center; padding: 8px 10px; border-radius: 10px;
-    font-weight: 800; font-size: 0.86rem; color: #E0F2FE;
-    border: 1px solid rgba(0,212,255,0.35);
-    background: rgba(0,212,255,0.10);
+    text-align: center; padding: 9px 12px; border-radius: 12px;
+    font-weight: 800; font-size: 0.88rem; color: #F0F9FF;
+    border: 1px solid rgba(0, 212, 255, 0.55);
+    background: linear-gradient(135deg, rgba(0, 180, 255, 0.22), rgba(14, 116, 144, 0.18));
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.12);
 }
 .dir-pill.target {
-    border-color: rgba(139,92,246,0.40);
-    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139, 92, 246, 0.60);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(67, 56, 202, 0.20));
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.16);
 }
 
 /* Swap button */
 .st-key-swap_btn button {
-    height: 38px !important; min-height: 38px !important;
+    height: 40px !important; min-height: 40px !important;
     border-radius: 50% !important;
-    background: linear-gradient(135deg, #00D4FF 0%, #8B5CF6 100%) !important;
-    color: #021026 !important; font-weight: 900 !important; font-size: 1rem !important;
-    border: none !important; box-shadow: 0 0 16px rgba(0,212,255,0.45) !important;
+    background: linear-gradient(135deg, #00D4FF 0%, #6366F1 55%, #8B5CF6 100%) !important;
+    color: #021026 !important; font-weight: 900 !important; font-size: 1.05rem !important;
+    border: 2px solid rgba(255,255,255,0.22) !important;
+    box-shadow: 0 0 20px rgba(0,212,255,0.55) !important;
 }
 
 /* Primary buttons */
 .stButton > button[kind="primary"] {
-    height: 44px; border-radius: 22px !important; border: none !important;
-    font-weight: 800; color: #021026 !important;
-    background: linear-gradient(90deg, #00D4FF 0%, #3B82F6 55%, #8B5CF6 100%) !important;
-    box-shadow: 0 0 22px rgba(0,212,255,0.42) !important;
+    height: 46px; border-radius: 23px !important; border: none !important;
+    font-weight: 900; color: #021026 !important;
+    background: linear-gradient(90deg, #00D4FF 0%, #3B82F6 52%, #8B5CF6 100%) !important;
+    box-shadow: 0 0 24px rgba(0,212,255,0.48) !important;
 }
 
 /* History rows */
@@ -505,13 +513,14 @@ with demo_col:
 
     out_title = "Amharic Output" if src_is_en else "English Output"
 
-    # Translation output box ONLY (no confidence inside)
+    # Upgraded Output Box Color (Deep Ocean Blue → Indigo)
     st.markdown(
         f'<div style="margin-top:10px;padding:14px;border-radius:12px;'
-        f'background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(139,92,246,0.18));'
-        f'border:1px solid rgba(0,212,255,0.4);">'
-        f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;">{out_title}</div>'
-        f'<div style="font-size:1.08rem;font-weight:700;color:#fff;margin-top:4px;">{html.escape(st.session_state.output_text or "Translation appears here...")}</div>'
+        f'background:linear-gradient(135deg, #073B63 0%, #182B6B 55%, #322270 100%);'
+        f'border:1.5px solid rgba(56, 189, 248, 0.55);'
+        f'box-shadow:0 0 22px rgba(0, 180, 255, 0.16);">'
+        f'<div style="font-size:0.72rem;color:#7DD3FC;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">{out_title}</div>'
+        f'<div style="font-size:1.12rem;font-weight:800;color:#FFFFFF;margin-top:5px;line-height:1.5;">{html.escape(st.session_state.output_text or "Translation appears here...")}</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -522,10 +531,10 @@ with demo_col:
         bar_w = max(0.0, min(100.0, conf_val))
         st.markdown(
             f'<div style="margin-top:10px;padding:12px 14px;border-radius:12px;'
-            f'background:rgba(34,197,94,0.10);border:1px solid rgba(34,197,94,0.38);">'
+            f'background:rgba(16,185,129,0.12);border:1px solid rgba(34,197,94,0.40);">'
             f'  <div style="display:flex;justify-content:space-between;align-items:center;">'
             f'    <span style="font-size:0.72rem;color:#86EFAC;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Model Confidence</span>'
-            f'    <span style="font-size:1.05rem;color:#86EFAC;font-weight:800;">{conf_val:.1f}%</span>'
+            f'    <span style="font-size:1.05rem;color:#A7F3D0;font-weight:800;">{conf_val:.1f}%</span>'
             f'  </div>'
             f'  <div style="margin-top:8px;height:7px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;">'
             f'    <div style="width:{bar_w:.1f}%;height:100%;border-radius:999px;background:linear-gradient(90deg,#22C55E,#00D4FF);"></div>'
