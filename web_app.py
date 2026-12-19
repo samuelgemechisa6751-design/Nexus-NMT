@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. FORCE SIDEBAR VISIBLE + EXACT MOCKUP CSS
+# 2. CSS — FIXED SIDEBAR RADIO, WORKSPACE CARD, CHART CARD
 # ============================================================
 st.markdown("""
 <style>
@@ -26,7 +26,6 @@ st.markdown("""
 html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select {
     font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif !important;
 }
-
 .stApp {
     background:
         radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.15), transparent 55%),
@@ -40,48 +39,49 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
 .block-container {
     max-width: 100% !important;
     padding-top: 0.45rem !important;
-    padding-bottom: 0.8rem !important;
+    padding-bottom: 0.7rem !important;
     padding-left: 0.85rem !important;
     padding-right: 0.85rem !important;
 }
 
-/* ================= FORCE DARK BLUE SIDEBAR ================= */
+/* ================= DARK BLUE SIDEBAR ================= */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #061A3A 0%, #082452 52%, #051634 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
     width: 210px !important;
     min-width: 210px !important;
-    visibility: visible !important;
-    display: block !important;
-    transform: none !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
-    padding-top: 0.65rem !important;
+    padding-top: 0.55rem !important;
     padding-left: 0.55rem !important;
     padding-right: 0.55rem !important;
 }
-.side-brand-wrap { text-align: center; padding-bottom: 6px; margin-bottom: 5px; }
+.side-brand-wrap { text-align: center; padding-bottom: 5px; margin-bottom: 4px; }
 .side-brain {
-    width: 62px; height: 62px; margin: 0 auto 5px auto;
+    width: 62px; height: 62px; margin: 0 auto 4px auto;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #38BDF8, #6366F1 55%, #1E1B4B 100%);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.8rem;
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.78);
     border: 2px solid rgba(125, 211, 252, 0.85);
 }
-.side-brand-name { font-size: 1.10rem; font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em; }
+.side-brand-name { font-size: 1.08rem; font-weight: 900; color: #FFFFFF; }
 .side-brand-name span { color: #38BDF8; }
-.side-brand-sub { font-size: 0.60rem; color: #93C5FD; font-weight: 600; line-height: 1.25; margin-top: 2px; }
+.side-brand-sub { font-size: 0.58rem; color: #93C5FD; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 4px !important; }
+/* HIDE RADIO CIRCLES IN SIDEBAR */
+section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background: transparent !important;
     border-radius: 9px !important;
     padding: 6px 9px !important;
     color: #CBD5E1 !important;
     font-weight: 600 !important;
-    font-size: 0.76rem !important;
+    font-size: 0.75rem !important;
     border: 1px solid transparent !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
@@ -91,22 +91,21 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
     color: #FFFFFF !important;
-    border: 1px solid rgba(125, 211, 252, 0.75) !important;
-    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.50) !important;
+    border: 1px solid rgba(125, 211, 252, 0.78) !important;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.52) !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     color: inherit !important;
-    font-size: 0.76rem !important;
+    font-size: 0.75rem !important;
 }
 
-/* Sidebar flag + star */
+/* Sidebar flag */
 .side-flag-box { margin-top: 8px; text-align: center; }
 .eth-flag-big {
     width: 100%; height: 44px; border-radius: 9px; overflow: hidden;
     border: 1.5px solid rgba(255, 255, 255, 0.4);
     background: linear-gradient(180deg, #078930 33.3%, #FCDD09 33.3% 66.6%, #DA121A 66.6% 100%);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
 }
 .eth-star {
     width: 22px; height: 22px; border-radius: 50%;
@@ -117,17 +116,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .side-am { color: #FDE047; font-size: 0.70rem; font-weight: 800; margin-top: 5px; }
 .side-pride { color: #CBD5E1; font-size: 0.62rem; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-/* ================= TOP HEADER ================= */
-.top-strip {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 5px;
-}
+/* TOP STRIP */
+.top-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
 .status-pill {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(34, 197, 94, 0.16);
-    border: 1px solid rgba(34, 197, 94, 0.55);
-    color: #15803D;
-    padding: 4px 12px; border-radius: 999px;
+    background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.55);
+    color: #15803D; padding: 4px 12px; border-radius: 999px;
     font-size: 0.70rem; font-weight: 800;
 }
 .user-chip {
@@ -145,7 +139,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.70rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.56rem; color: #93C5FD; }
 
-/* ================= HERO BANNER ================= */
+/* HERO */
 .hero-banner {
     border-radius: 16px; padding: 12px 18px; margin-bottom: 7px;
     background:
@@ -154,29 +148,24 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
-    min-height: 105px;
+    min-height: 102px;
 }
-.hero-left h1 { margin: 0; font-size: 1.95rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
+.hero-left h1 { margin: 0; font-size: 1.9rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
 .hero-left h1 span { color: #2563EB; }
-.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.82rem; font-weight: 800; color: #0F172A; }
-.hero-left .sub2 { font-size: 0.70rem; font-weight: 600; color: #334155; }
+.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.80rem; font-weight: 800; color: #0F172A; }
+.hero-left .sub2 { font-size: 0.68rem; font-weight: 600; color: #334155; }
 .hero-right {
     text-align: right; color: #0A1838; font-style: italic;
-    font-weight: 800; font-size: 0.78rem; line-height: 1.20;
+    font-weight: 800; font-size: 0.76rem; line-height: 1.18;
 }
 .hero-wave {
-    width: 90px; height: 6px; margin-top: 4px; margin-left: auto;
+    width: 88px; height: 6px; margin-top: 4px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
 }
 
-/* ================= 5 KPI CARDS ================= */
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 7px;
-}
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
 .kpi-card {
     background: #FFFFFF; border-radius: 11px; padding: 7px 9px;
     border: 1px solid #CFE1F5; box-shadow: 0 4px 10px rgba(15, 42, 70, 0.05);
@@ -188,10 +177,10 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     font-size: 0.95rem; flex-shrink: 0; background: #E0F2FE; border: 1px solid #BAE6FD;
 }
 .kpi-lbl { font-size: 0.54rem; color: #64748B; font-weight: 800; }
-.kpi-val { font-size: 0.88rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
-.kpi-sub { font-size: 0.56rem; color: #0284C7; font-weight: 700; }
+.kpi-val { font-size: 0.86rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
+.kpi-sub { font-size: 0.55rem; color: #0284C7; font-weight: 700; }
 
-/* ================= WORKSPACE WHITE CARD ================= */
+/* WORKSPACE CARD */
 .ws-card {
     background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
     border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
@@ -216,21 +205,6 @@ div[data-testid="stTextArea"] textarea {
 }
 .char-count { font-size: 0.60rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* Circular gradient swap button */
-div.stButton > button[kind="secondary"]:has(div:contains("⇄")) {
-    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 50% !important;
-    width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 !important;
-    font-size: 1.1rem !important;
-    font-weight: 900 !important;
-    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.45) !important;
-}
-
 .stButton > button[kind="primary"] {
     height: 32px !important; border-radius: 16px !important; border: none !important;
     font-weight: 800 !important; font-size: 0.76rem !important; color: #FFFFFF !important;
@@ -243,7 +217,7 @@ div.stButton > button[kind="secondary"]:has(div:contains("⇄")) {
     color: #1E293B !important; font-weight: 700 !important; font-size: 0.72rem !important;
 }
 
-/* ================= QUICK EXAMPLES ================= */
+/* QUICK EXAMPLES */
 .qe-card {
     background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
     border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
@@ -262,15 +236,11 @@ div.stButton > button[kind="secondary"]:has(div:contains("⇄")) {
     background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 3px;
 }
 
-/* ================= BOTTOM 3 CARDS EQUAL HEIGHT ================= */
-div[data-testid="stHorizontalBlock"] > div:nth-child(3) .bottom-card,
-div[data-testid="stHorizontalBlock"] > div:nth-child(2) .bottom-card,
-div[data-testid="stHorizontalBlock"] > div:nth-child(1) .bottom-card {
-    height: 215px;
-}
+/* BOTTOM 3 CARDS */
 .bottom-card {
     background: #FFFFFF; border-radius: 13px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
+    height: 205px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
@@ -303,7 +273,7 @@ div[data-testid="stHorizontalBlock"] > div:nth-child(1) .bottom-card {
 .det-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 3px 6px; border-radius: 6px; background: #F8FAFC;
-    border: 1px solid #E2E8F0; margin-bottom: 3px; font-size: 0.65rem;
+    border: 1px solid #E2E8F0; margin-bottom: 3px; font-size: 0.64rem;
 }
 .det-k { color: #475569; font-weight: 700; }
 .det-v { color: #0F172A; font-weight: 900; }
@@ -631,51 +601,55 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         """, unsafe_allow_html=True)
 
     # ========================================================
-    # BOTTOM 3 CARDS (EQUAL HEIGHT)
+    # BOTTOM 3 CARDS — EACH RENDERED IN ONE SINGLE HTML BLOCK
     # ========================================================
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
 
     with c1:
-        st.markdown('<div class="bottom-card"><div class="bc-head"><span>📊 Training Progress</span><span class="link">View Details →</span></div><div class="bc-body">', unsafe_allow_html=True)
         svg_chart = (
-            '<svg viewBox="0 0 340 150" width="100%" height="142" xmlns="http://www.w3.org/2000/svg">'
-            '<line x1="110" y1="12" x2="130" y2="12" stroke="#0284C7" stroke-width="3"/>'
-            '<circle cx="120" cy="12" r="3.5" fill="#0284C7"/>'
-            '<text x="136" y="15" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
-            '<line x1="205" y1="12" x2="225" y2="12" stroke="#9333EA" stroke-width="3"/>'
-            '<circle cx="215" cy="12" r="3.5" fill="#9333EA"/>'
-            '<text x="231" y="15" font-size="9" fill="#475569" font-weight="700">Val Loss</text>'
-            '<line x1="30" y1="30" x2="325" y2="30" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="58" x2="325" y2="58" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="86" x2="325" y2="86" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="114" x2="325" y2="114" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="132" x2="325" y2="132" stroke="#CBD5E1"/>'
-            '<text x="22" y="34" font-size="8" fill="#64748B" text-anchor="end">4</text>'
-            '<text x="22" y="62" font-size="8" fill="#64748B" text-anchor="end">3</text>'
-            '<text x="22" y="90" font-size="8" fill="#64748B" text-anchor="end">2</text>'
-            '<text x="22" y="118" font-size="8" fill="#64748B" text-anchor="end">1</text>'
-            '<text x="22" y="136" font-size="8" fill="#64748B" text-anchor="end">0</text>'
-            '<polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="50,39 118,58 186,67 254,70 322,73"/>'
-            '<circle cx="50" cy="39" r="3.5" fill="#0284C7"/>'
-            '<circle cx="118" cy="58" r="3.5" fill="#0284C7"/>'
-            '<circle cx="186" cy="67" r="3.5" fill="#0284C7"/>'
-            '<circle cx="254" cy="70" r="3.5" fill="#0284C7"/>'
-            '<circle cx="322" cy="73" r="3.5" fill="#0284C7"/>'
-            '<polyline fill="none" stroke="#9333EA" stroke-width="2.5" points="50,47 118,51 186,53 254,54 322,55"/>'
-            '<circle cx="50" cy="47" r="3.5" fill="#9333EA"/>'
-            '<circle cx="118" cy="51" r="3.5" fill="#9333EA"/>'
-            '<circle cx="186" cy="53" r="3.5" fill="#9333EA"/>'
-            '<circle cx="254" cy="54" r="3.5" fill="#9333EA"/>'
-            '<circle cx="322" cy="55" r="3.5" fill="#9333EA"/>'
-            '<text x="50" y="145" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
-            '<text x="118" y="145" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
-            '<text x="186" y="145" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
-            '<text x="254" y="145" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
-            '<text x="322" y="145" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
+            '<svg viewBox="0 0 340 140" width="100%" height="136" xmlns="http://www.w3.org/2000/svg">'
+            '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
+            '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
+            '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
+            '<line x1="205" y1="10" x2="225" y2="10" stroke="#9333EA" stroke-width="3"/>'
+            '<circle cx="215" cy="10" r="3.5" fill="#9333EA"/>'
+            '<text x="231" y="13" font-size="9" fill="#475569" font-weight="700">Val Loss</text>'
+            '<line x1="30" y1="26" x2="325" y2="26" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="52" x2="325" y2="52" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="78" x2="325" y2="78" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="104" x2="325" y2="104" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="122" x2="325" y2="122" stroke="#CBD5E1"/>'
+            '<text x="22" y="30" font-size="8" fill="#64748B" text-anchor="end">4</text>'
+            '<text x="22" y="56" font-size="8" fill="#64748B" text-anchor="end">3</text>'
+            '<text x="22" y="82" font-size="8" fill="#64748B" text-anchor="end">2</text>'
+            '<text x="22" y="108" font-size="8" fill="#64748B" text-anchor="end">1</text>'
+            '<text x="22" y="126" font-size="8" fill="#64748B" text-anchor="end">0</text>'
+            '<polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="50,35 118,52 186,61 254,64 322,67"/>'
+            '<circle cx="50" cy="35" r="3.5" fill="#0284C7"/>'
+            '<circle cx="118" cy="52" r="3.5" fill="#0284C7"/>'
+            '<circle cx="186" cy="61" r="3.5" fill="#0284C7"/>'
+            '<circle cx="254" cy="64" r="3.5" fill="#0284C7"/>'
+            '<circle cx="322" cy="67" r="3.5" fill="#0284C7"/>'
+            '<polyline fill="none" stroke="#9333EA" stroke-width="2.5" points="50,43 118,47 186,49 254,50 322,51"/>'
+            '<circle cx="50" cy="43" r="3.5" fill="#9333EA"/>'
+            '<circle cx="118" cy="47" r="3.5" fill="#9333EA"/>'
+            '<circle cx="186" cy="49" r="3.5" fill="#9333EA"/>'
+            '<circle cx="254" cy="50" r="3.5" fill="#9333EA"/>'
+            '<circle cx="322" cy="51" r="3.5" fill="#9333EA"/>'
+            '<text x="50" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
+            '<text x="118" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
+            '<text x="186" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
+            '<text x="254" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
+            '<text x="322" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
             '</svg>'
         )
-        st.markdown(svg_chart, unsafe_allow_html=True)
-        st.markdown('</div></div>', unsafe_allow_html=True)
+        chart_html = (
+            '<div class="bottom-card">'
+            '<div class="bc-head"><span>📊 Training Progress</span><span class="link">View Details →</span></div>'
+            f'<div class="bc-body">{svg_chart}</div>'
+            '</div>'
+        )
+        st.markdown(chart_html, unsafe_allow_html=True)
 
     with c2:
         st.markdown("""
