@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. FINAL CSS (FIXES SWAP BUTTON, RADIO DOTS, HERO, CARDS)
+# 2. FINAL CSS — SINGLE CIRCULAR SWAP, NO RADIO DOTS, DAYTIME HERO
 # ============================================================
 st.markdown("""
 <style>
@@ -72,11 +72,12 @@ section[data-testid="stSidebar"] > div:first-child {
 .side-brand-name span { color: #38BDF8; }
 .side-brand-sub { font-size: 0.55rem; color: #93C5FD; font-weight: 600; line-height: 1.18; margin-top: 2px; }
 
-/* HIDE ALL RADIO CIRCLES COMPLETELY */
+/* HIDE ALL RADIO DOTS/SPANS IN SIDEBAR */
 section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] { display: none !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child { display: none !important; }
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child { display: none !important; }
-section[data-testid="stSidebar"] div[role="radiogroup"] label span { display: none !important; }
+section[data-testid="stSidebar"] div[role="radiogroup"] label span:first-child { display: none !important; }
+section[data-testid="stSidebar"] div[role="radiogroup"] label::before { display: none !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background: transparent !important;
@@ -148,13 +149,13 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.66rem; font-weight: 800; line-height: 1.08; }
 .user-chip .rl { font-size: 0.52rem; color: #93C5FD; }
 
-/* ================= HERO BANNER (SELF-CONTAINED SVG + PHOTO) ================= */
+/* ================= HERO BANNER (DAYTIME ADDIS ABABA CITYSCAPE) ================= */
 .hero-banner {
     border-radius: 15px; padding: 10px 18px; margin-bottom: 6px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.94) 0%, rgba(228, 244, 255, 0.80) 38%, rgba(240, 249, 255, 0.10) 66%, rgba(255, 255, 255, 0.05) 100%),
+        linear-gradient(90deg, rgba(245, 251, 255, 0.94) 0%, rgba(228, 244, 255, 0.78) 38%, rgba(240, 249, 255, 0.12) 68%, rgba(255, 255, 255, 0.05) 100%),
         url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    background-color: #B9E2FF;
+    background-color: #A9D8FF;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
@@ -194,7 +195,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .kpi-val { font-size: 0.78rem; font-weight: 900; color: #0F172A; line-height: 1.06; }
 .kpi-sub { font-size: 0.48rem; color: #0284C7; font-weight: 700; }
 
-/* ================= WORKSPACE & QUICK EXAMPLES CARDS ================= */
+/* ================= KEYED CONTAINERS ================= */
 div.st-key-ws_card {
     background: #FFFFFF !important;
     border-radius: 14px !important;
@@ -231,26 +232,40 @@ div[data-testid="stTextArea"] textarea {
 }
 .char-count { font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* ================= PURE HTML CIRCULAR SWAP BUTTON (NO STREAMLIT BUG) ================= */
-.swap-circle-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 58px;
+/* ================= SINGLE CIRCULAR GRADIENT SWAP BUTTON ================= */
+div.st-key-swap_center_btn {
+    overflow: visible !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
 }
-.swap-circle {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%);
+div.st-key-swap_center_btn button {
+    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
     color: #FFFFFF !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    font-weight: 900;
-    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55);
-    border: 2px solid #FFFFFF;
+    border: 2px solid #FFFFFF !important;
+    border-radius: 50% !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    font-size: 1.2rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+}
+div.st-key-swap_center_btn button * {
+    color: #FFFFFF !important;
+    font-size: 1.2rem !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 /* Primary, Secondary & Download buttons */
@@ -617,9 +632,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
 
             with swap_c:
-                # Pure HTML circular swap visual + Streamlit button underneath
-                st.markdown('<div class="swap-circle-wrap"><div class="swap-circle">⇄</div></div>', unsafe_allow_html=True)
-                if st.button("Swap", key="swap_center_btn", use_container_width=True):
+                if st.button("⇄", key="swap_center_btn", use_container_width=True):
                     st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
                     st.session_state.input_text, st.session_state.output_text = (
                         st.session_state.output_text,
