@@ -18,7 +18,32 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. BRIGHT SKY ADDIS ABABA HERO SVG
+# 2. INLINE SVG FLAGS (RENDER EVERYWHERE)
+# ============================================================
+UK_FLAG_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 32 32" style="vertical-align:middle;margin-right:6px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.2);">'
+    '<circle cx="16" cy="16" r="16" fill="#012169"/>'
+    '<path d="M0,0 L32,32 M32,0 L0,32" stroke="#FFFFFF" stroke-width="5"/>'
+    '<path d="M0,0 L32,32 M32,0 L0,32" stroke="#C8102E" stroke-width="2.5"/>'
+    '<rect x="0" y="11" width="32" height="10" fill="#FFFFFF"/>'
+    '<rect x="11" y="0" width="10" height="32" fill="#FFFFFF"/>'
+    '<rect x="0" y="13" width="32" height="6" fill="#C8102E"/>'
+    '<rect x="13" y="0" width="6" height="32" fill="#C8102E"/>'
+    '</svg>'
+)
+
+ETH_FLAG_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 32 32" style="vertical-align:middle;margin-right:6px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.2);">'
+    '<circle cx="16" cy="16" r="16" fill="#078930"/>'
+    '<rect x="0" y="10.6" width="32" height="10.8" fill="#FCDD09"/>'
+    '<rect x="0" y="21.4" width="32" height="10.6" fill="#DA121A"/>'
+    '<circle cx="16" cy="16" r="6" fill="#1D4ED8"/>'
+    '<polygon points="16,11.5 17.4,14.8 20.9,15 18.2,17.1 19.1,20.5 16,18.6 12.9,20.5 13.8,17.1 11.1,15 14.6,14.8" fill="#FDE047"/>'
+    '</svg>'
+)
+
+# ============================================================
+# 3. HERO SVG & FOOTER WAVE SVG
 # ============================================================
 HERO_SVG = """
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='xMidYMid slice'>
@@ -76,9 +101,6 @@ HERO_SVG = """
 </svg>
 """
 
-# ============================================================
-# 3. FULL-BLEED CURVED WAVE + GLOWING ADDIS SKYLINE FOOTER SVG
-# ============================================================
 FOOTER_WAVE_SVG = """
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 100' preserveAspectRatio='none'>
   <defs>
@@ -217,16 +239,13 @@ section[data-testid="stSidebar"] > div:first-child {{
 .side-brand-name span {{ color: #38BDF8; }}
 .side-brand-sub {{ font-size: 0.55rem; color: #93C5FD; font-weight: 600; line-height: 1.16; margin-top: 2px; }}
 
-/* HIDE EVERY RADIO CIRCLE VARIANT, ZERO PADDING OFFSET */
+/* KEEP SIDEBAR TEXT VISIBLE, HIDE ONLY RADIO CIRCLE DOT */
 section[data-testid="stSidebar"] input[type="radio"] {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label::before {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > span:first-child {{ display: none !important; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] label > div:not([data-testid="stMarkdownContainer"]) {{
-    display: none !important;
-}}
 
 section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 2px !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
@@ -238,7 +257,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     font-size: 0.72rem !important;
     border: 1px solid transparent !important;
     margin-left: 0 !important;
-    padding-left: 8px !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
@@ -250,9 +268,11 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     color: inherit !important;
     font-size: 0.72rem !important;
     margin: 0 !important;
+    display: block !important;
+    visibility: visible !important;
 }}
 
-/* Sidebar epoch + flag visible at bottom */
+/* Sidebar epoch + waving curved Ethiopian flag */
 .side-epoch-box {{
     margin-top: 5px; padding: 5px 7px; border-radius: 9px;
     background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(180,83,9,0.18));
@@ -263,17 +283,11 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .side-epoch-box .s {{ color: #FEF3C7; font-size: 0.54rem; font-weight: 600; margin-top: 1px; line-height: 1.12; }}
 
 .side-flag-box {{ margin-top: 5px; text-align: center; padding-bottom: 6px; }}
-.eth-flag-big {{
-    width: 100%; height: 32px; border-radius: 7px; overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, 0.42);
-    background: linear-gradient(180deg, #078930 33.3%, #FCDD09 33.3% 66.6%, #DA121A 66.6% 100%);
-    display: flex; align-items: center; justify-content: center;
-}}
-.eth-star {{
-    width: 17px; height: 17px; border-radius: 50%;
-    background: #1D4ED8; color: #FDE047;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.66rem; font-weight: 900; border: 1.5px solid #FDE047;
+.eth-flag-wave {{
+    width: 100%;
+    height: 42px;
+    position: relative;
+    overflow: visible;
 }}
 .side-am {{ color: #FDE047; font-size: 0.62rem; font-weight: 800; margin-top: 3px; }}
 .side-pride {{ color: #CBD5E1; font-size: 0.54rem; font-weight: 600; line-height: 1.14; margin-top: 1px; }}
@@ -329,7 +343,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.45);
 }}
 
-/* ================= 6 KPI CARDS WITH COLORED ICONS ================= */
+/* ================= 6 KPI CARDS ================= */
 .kpi-grid {{
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px; margin-bottom: 6px;
@@ -532,7 +546,7 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* ================= FULL-BLEED CURVED WAVE FOOTER (TALLER, TEXT CENTERED) ================= */
+/* ================= FULL-BLEED CURVED WAVE FOOTER ================= */
 .footer-wrap {{
     margin-top: 6px;
     margin-left: -0.75rem;
@@ -699,9 +713,34 @@ with st.sidebar:
         <div class="s">Step: 543,278<br>Fully Trained</div>
     </div>
     <div class="side-flag-box">
-        <div class="eth-flag-big"><div class="eth-star">★</div></div>
+        <div class="eth-flag-wave">
+            <svg viewBox="0 0 220 60" width="100%" height="42" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#056926"/>
+                        <stop offset="50%" stop-color="#078930"/>
+                        <stop offset="100%" stop-color="#056926"/>
+                    </linearGradient>
+                    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#E5C608"/>
+                        <stop offset="50%" stop-color="#FCDD09"/>
+                        <stop offset="100%" stop-color="#E5C608"/>
+                    </linearGradient>
+                    <linearGradient id="w3" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#B80F17"/>
+                        <stop offset="50%" stop-color="#DA121A"/>
+                        <stop offset="100%" stop-color="#B80F17"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,14 Q55,4 110,16 T220,12 L220,30 Q165,34 110,28 T0,30 Z" fill="url(#w1)"/>
+                <path d="M0,30 Q55,24 110,32 T220,26 L220,44 Q165,50 110,42 T0,46 Z" fill="url(#w2)"/>
+                <path d="M0,46 Q55,42 110,48 T220,42 L220,58 Q165,60 110,56 T0,58 Z" fill="url(#w3)"/>
+                <circle cx="110" cy="34" r="11" fill="#1D4ED8" stroke="#FDE047" stroke-width="1.5"/>
+                <polygon points="110,26 112.2,31.2 117.8,31.5 113.5,35.1 114.9,40.6 110,37.6 105.1,40.6 106.5,35.1 102.2,31.5 107.8,31.2" fill="#FDE047"/>
+            </svg>
+        </div>
         <div class="side-am">ኢትዮጵያ ትልቅ ናት</div>
-        <div class="side-pride">Ethiopia<br>Our Pride ❤</div>
+        <div class="side-pride">Ethiopia<br>Our Pride ♡</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -809,13 +848,9 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
             with in_c:
                 src_head = (
-                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
-                    'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
-                    'English Text'
+                    f'{UK_FLAG_SVG} English Text'
                     if st.session_state.src_lang == "en" else
-                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
-                    'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
-                    'የአማርኛ ጽሑፍ'
+                    f'{ETH_FLAG_SVG} የአማርኛ ጽሑፍ'
                 )
                 st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
                 user_in = st.text_area(
@@ -840,13 +875,9 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
             with out_c:
                 tgt_head = (
-                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
-                    'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
-                    'Amharic Translation'
+                    f'{ETH_FLAG_SVG} Amharic Translation'
                     if st.session_state.src_lang == "en" else
-                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
-                    'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
-                    'English Translation'
+                    f'{UK_FLAG_SVG} English Translation'
                 )
                 st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
                 out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
