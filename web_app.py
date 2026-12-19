@@ -43,61 +43,145 @@ ETH_FLAG_SVG = (
 )
 
 # ============================================================
-# 3. HERO SVG & FOOTER WAVE SVG
+# 3. NEW PHOTOREALISTIC MESKEL SQUARE / ADDIS ABABA HERO SVG
 # ============================================================
 HERO_SVG = """
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='xMidYMid slice'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 280' preserveAspectRatio='xMidYMid slice'>
   <defs>
     <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#3AA0FF'/>
-      <stop offset='50%' stop-color='#9AD8FF'/>
-      <stop offset='100%' stop-color='#E8F6FF'/>
+      <stop offset='0%' stop-color='#1976D2'/>
+      <stop offset='38%' stop-color='#4AA3F0'/>
+      <stop offset='72%' stop-color='#9FD5FF'/>
+      <stop offset='100%' stop-color='#E4F4FF'/>
     </linearGradient>
-    <linearGradient id='mtn' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#4D8FBF'/>
-      <stop offset='100%' stop-color='#8CC4E2'/>
+    <linearGradient id='mtnFar' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#4E86B8'/>
+      <stop offset='100%' stop-color='#8AB9DC'/>
     </linearGradient>
-    <linearGradient id='mtn2' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#3B7AA6'/>
-      <stop offset='100%' stop-color='#78B3D4'/>
+    <linearGradient id='mtnNear' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#2F6699'/>
+      <stop offset='100%' stop-color='#5B90BC'/>
     </linearGradient>
-    <linearGradient id='park' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#63B86C'/>
-      <stop offset='100%' stop-color='#3C8F47'/>
+    <linearGradient id='hillGreen' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#3B8C4A'/>
+      <stop offset='100%' stop-color='#1F5B2C'/>
     </linearGradient>
-    <linearGradient id='mon' x1='0' y1='0' x2='1' y2='0'>
-      <stop offset='0%' stop-color='#CBD5E1'/>
-      <stop offset='50%' stop-color='#FFFFFF'/>
-      <stop offset='100%' stop-color='#94A3B8'/>
+    <linearGradient id='parkGreen' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#4CAF50'/>
+      <stop offset='100%' stop-color='#1E6B2B'/>
+    </linearGradient>
+    <linearGradient id='monument' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#C7D2DE'/>
+      <stop offset='45%' stop-color='#FFFFFF'/>
+      <stop offset='100%' stop-color='#9AA8B8'/>
+    </linearGradient>
+    <linearGradient id='bldg1' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#D8C3B0'/>
+      <stop offset='100%' stop-color='#B3967E'/>
+    </linearGradient>
+    <linearGradient id='bldg2' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#EAD7C4'/>
+      <stop offset='100%' stop-color='#C7A88E'/>
+    </linearGradient>
+    <linearGradient id='leftWash' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#EAF6FF' stop-opacity='0.96'/>
+      <stop offset='28%' stop-color='#DDF1FF' stop-opacity='0.88'/>
+      <stop offset='52%' stop-color='#FFFFFF' stop-opacity='0.22'/>
+      <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0.0'/>
+    </linearGradient>
+    <linearGradient id='rightShade' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#0A2B5E' stop-opacity='0.0'/>
+      <stop offset='70%' stop-color='#0A2B5E' stop-opacity='0.22'/>
+      <stop offset='100%' stop-color='#061A3A' stop-opacity='0.48'/>
     </linearGradient>
   </defs>
-  <rect width='1600' height='240' fill='url(#sky)'/>
-  <ellipse cx='280' cy='38' rx='100' ry='20' fill='#FFFFFF' opacity='0.92'/>
-  <ellipse cx='350' cy='30' rx='70' ry='16' fill='#FFFFFF' opacity='0.95'/>
-  <ellipse cx='520' cy='54' rx='80' ry='15' fill='#FFFFFF' opacity='0.82'/>
-  <ellipse cx='1180' cy='36' rx='115' ry='22' fill='#FFFFFF' opacity='0.92'/>
-  <ellipse cx='1260' cy='28' rx='75' ry='16' fill='#FFFFFF' opacity='0.95'/>
-  <polygon points='380,175 620,64 870,175' fill='url(#mtn)' opacity='0.86'/>
-  <polygon points='700,178 1020,48 1340,178' fill='url(#mtn2)' opacity='0.90'/>
-  <polygon points='1060,182 1320,86 1580,182' fill='url(#mtn)' opacity='0.72'/>
-  <rect x='790' y='112' width='24' height='58' fill='#DCE6F2'/>
-  <rect x='818' y='96' width='32' height='74' fill='#F8FAFC'/>
-  <rect x='854' y='106' width='26' height='64' fill='#E2E8F0'/>
-  <rect x='884' y='84' width='36' height='86' fill='#FFFFFF'/>
-  <rect x='924' y='116' width='28' height='54' fill='#CBD5E1'/>
-  <rect x='1045' y='98' width='30' height='72' fill='#E2E8F0'/>
-  <rect x='1079' y='78' width='40' height='92' fill='#F8FAFC'/>
-  <rect x='1123' y='104' width='26' height='66' fill='#CBD5E1'/>
-  <rect x='1153' y='90' width='34' height='80' fill='#FFFFFF'/>
-  <rect x='980' y='44' width='20' height='128' fill='url(#mon)'/>
-  <polygon points='990,12 976,52 1004,52' fill='#94A3B8'/>
-  <rect x='960' y='158' width='60' height='14' fill='#94A3B8'/>
-  <path d='M0,172 Q400,146 800,170 T1600,164 L1600,210 L0,210 Z' fill='url(#park)' opacity='0.88'/>
-  <path d='M0,188 Q500,176 1000,192 T1600,186 L1600,240 L0,240 Z' fill='#E8F6FF' opacity='0.55'/>
-  <circle cx='708' cy='164' r='16' fill='#2E8B57'/>
-  <circle cx='730' cy='170' r='12' fill='#3AA35B'/>
-  <circle cx='1024' cy='166' r='15' fill='#2E8B57'/>
-  <circle cx='1046' cy='172' r='11' fill='#3AA35B'/>
+
+  <!-- Sky -->
+  <rect width='1600' height='280' fill='url(#sky)'/>
+
+  <!-- Fluffy clouds -->
+  <g fill='#FFFFFF' opacity='0.94'>
+    <ellipse cx='640' cy='34' rx='75' ry='17'/>
+    <ellipse cx='685' cy='28' rx='56' ry='14'/>
+    <ellipse cx='735' cy='36' rx='62' ry='14'/>
+    <ellipse cx='1010' cy='24' rx='85' ry='18'/>
+    <ellipse cx='1070' cy='18' rx='64' ry='15'/>
+    <ellipse cx='1120' cy='28' rx='58' ry='13'/>
+    <ellipse cx='1450' cy='38' rx='92' ry='17'/>
+    <ellipse cx='1510' cy='30' rx='64' ry='14'/>
+  </g>
+
+  <!-- Entoto mountains -->
+  <polygon points='420,190 650,86 900,190' fill='url(#mtnFar)' opacity='0.90'/>
+  <polygon points='760,196 1040,64 1340,196' fill='url(#mtnNear)' opacity='0.92'/>
+  <polygon points='1100,200 1350,98 1620,200' fill='url(#mtnFar)' opacity='0.78'/>
+
+  <!-- Mid-ground green hill -->
+  <path d='M0,192 Q400,168 820,188 T1600,182 L1600,230 L0,230 Z' fill='url(#hillGreen)' opacity='0.85'/>
+
+  <!-- Left & center Addis Ababa buildings -->
+  <g>
+    <rect x='700' y='146' width='26' height='54' fill='url(#bldg2)'/>
+    <rect x='730' y='134' width='32' height='66' fill='url(#bldg1)'/>
+    <rect x='766' y='142' width='26' height='58' fill='url(#bldg2)'/>
+    <rect x='796' y='126' width='34' height='74' fill='url(#bldg1)'/>
+  </g>
+
+  <!-- Right grand government / palace buildings behind monument -->
+  <g>
+    <rect x='1030' y='122' width='46' height='82' fill='url(#bldg2)'/>
+    <rect x='1080' y='104' width='52' height='100' fill='url(#bldg1)'/>
+    <rect x='1136' y='116' width='44' height='88' fill='url(#bldg2)'/>
+    <rect x='1184' y='92' width='48' height='112' fill='url(#bldg1)'/>
+    <rect x='1236' y='112' width='42' height='92' fill='url(#bldg2)'/>
+    <rect x='1282' y='100' width='44' height='104' fill='url(#bldg1)'/>
+    <!-- Tower crown -->
+    <rect x='1300' y='74' width='28' height='32' fill='url(#bldg2)'/>
+    <polygon points='1314,56 1304,74 1324,74' fill='#8B6F56'/>
+    <!-- Window rows -->
+    <g fill='#5E4B3A' opacity='0.55'>
+      <rect x='1040' y='132' width='6' height='8'/><rect x='1054' y='132' width='6' height='8'/>
+      <rect x='1040' y='148' width='6' height='8'/><rect x='1054' y='148' width='6' height='8'/>
+      <rect x='1092' y='114' width='7' height='9'/><rect x='1108' y='114' width='7' height='9'/>
+      <rect x='1092' y='132' width='7' height='9'/><rect x='1108' y='132' width='7' height='9'/>
+      <rect x='1196' y='102' width='7' height='9'/><rect x='1212' y='102' width='7' height='9'/>
+      <rect x='1196' y='120' width='7' height='9'/><rect x='1212' y='120' width='7' height='9'/>
+      <rect x='1292' y='110' width='7' height='9'/><rect x='1308' y='110' width='7' height='9'/>
+    </g>
+  </g>
+
+  <!-- Meskel Square Obelisk Monument -->
+  <g>
+    <rect x='916' y='62' width='24' height='142' fill='url(#monument)'/>
+    <polygon points='928,20 910,64 946,64' fill='#B0BEC5'/>
+    <rect x='890' y='198' width='76' height='16' fill='#9AA8B8'/>
+    <rect x='902' y='190' width='52' height='8' fill='#D7E1EB'/>
+  </g>
+
+  <!-- Lush foreground park & trees -->
+  <path d='M0,210 Q420,190 860,212 T1600,204 L1600,280 L0,280 Z' fill='url(#parkGreen)'/>
+  <g fill='#205E2B'>
+    <circle cx='680' cy='206' r='20'/>
+    <circle cx='708' cy='212' r='16'/>
+    <circle cx='746' cy='208' r='18'/>
+    <circle cx='850' cy='210' r='22'/>
+    <circle cx='882' cy='216' r='16'/>
+    <circle cx='1000' cy='208' r='18'/>
+    <circle cx='1030' cy='214' r='15'/>
+    <circle cx='1260' cy='210' r='20'/>
+    <circle cx='1292' cy='216' r='15'/>
+  </g>
+
+  <!-- Left icy wash for readable Nexus NMT headline -->
+  <rect x='0' y='0' width='980' height='280' fill='url(#leftWash)'/>
+
+  <!-- Right soft dark shade for italic tagline -->
+  <rect x='1120' y='0' width='480' height='280' fill='url(#rightShade)'/>
+
+  <!-- Right three-color ribbon wave -->
+  <path d='M1230,236 Q1390,222 1590,238' stroke='#078930' stroke-width='6' fill='none' stroke-linecap='round'/>
+  <path d='M1230,244 Q1390,230 1590,246' stroke='#FCDD09' stroke-width='6' fill='none' stroke-linecap='round'/>
+  <path d='M1230,252 Q1390,238 1590,254' stroke='#DA121A' stroke-width='6' fill='none' stroke-linecap='round'/>
 </svg>
 """
 
@@ -283,12 +367,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .side-epoch-box .s {{ color: #FEF3C7; font-size: 0.54rem; font-weight: 600; margin-top: 1px; line-height: 1.12; }}
 
 .side-flag-box {{ margin-top: 5px; text-align: center; padding-bottom: 6px; }}
-.eth-flag-wave {{
-    width: 100%;
-    height: 42px;
-    position: relative;
-    overflow: visible;
-}}
+.eth-flag-wave {{ width: 100%; height: 42px; position: relative; overflow: visible; }}
 .side-am {{ color: #FDE047; font-size: 0.62rem; font-weight: 800; margin-top: 3px; }}
 .side-pride {{ color: #CBD5E1; font-size: 0.54rem; font-weight: 600; line-height: 1.14; margin-top: 1px; }}
 
@@ -315,32 +394,63 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .user-chip .nm {{ font-size: 0.66rem; font-weight: 800; line-height: 1.08; }}
 .user-chip .rl {{ font-size: 0.52rem; color: #93C5FD; }}
 
-/* ================= HERO BANNER ================= */
+/* ================= NEW PHOTOREALISTIC HERO BANNER ================= */
 .hero-banner {{
-    border-radius: 15px; padding: 10px 18px; margin-bottom: 6px;
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin-bottom: 6px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.92) 0%, rgba(228, 244, 255, 0.72) 38%, rgba(240, 249, 255, 0.08) 68%, rgba(255, 255, 255, 0.02) 100%),
         url('{HERO_BG_URL}') center/cover no-repeat;
-    background-color: #9AD8FF;
+    background-color: #4AA3F0;
     border: 1.5px solid #7DD3FC;
-    box-shadow: 0 6px 18px rgba(12, 42, 90, 0.12);
-    display: flex; justify-content: space-between; align-items: center;
-    min-height: 96px;
+    box-shadow: 0 8px 22px rgba(12, 42, 90, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 112px;
+    position: relative;
 }}
-.hero-left h1 {{ margin: 0; font-size: 1.85rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }}
-.hero-left h1 span {{ color: #2563EB; }}
-.hero-left .sub1 {{ margin: 2px 0 1px 0; font-size: 0.75rem; font-weight: 800; color: #0F172A; }}
-.hero-left .sub2 {{ font-size: 0.64rem; font-weight: 600; color: #1E293B; }}
+.hero-left h1 {{
+    margin: 0;
+    font-size: 2.15rem;
+    font-weight: 900;
+    color: #0A1838;
+    letter-spacing: -0.035em;
+}}
+.hero-left h1 span {{
+    background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}}
+.hero-left .sub1 {{
+    margin: 3px 0 1px 0;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #0F172A;
+}}
+.hero-left .sub2 {{
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #1E293B;
+}}
 .hero-right {{
-    text-align: right; color: #0A1838; font-style: italic;
-    font-weight: 800; font-size: 0.70rem; line-height: 1.15;
-    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    text-align: right;
+    color: #FFFFFF;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 0.76rem;
+    line-height: 1.18;
+    text-shadow: 0 2px 10px rgba(6, 26, 58, 0.85);
+    padding-top: 38px;
 }}
 .hero-wave {{
-    width: 84px; height: 7px; margin-top: 3px; margin-left: auto;
+    width: 92px;
+    height: 8px;
+    margin-top: 6px;
+    margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
-    box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.45);
+    box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.35);
 }}
 
 /* ================= 6 KPI CARDS ================= */
