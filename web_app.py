@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. EXACT CSS
+# 2. FINAL CSS — FIXED SWAP BUTTON, SIDEBAR, HERO
 # ============================================================
 st.markdown("""
 <style>
@@ -43,13 +43,15 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
     padding-right: 0.85rem !important;
 }
 
-/* ================= SIDEBAR ================= */
+/* ================= FORCE DARK SIDEBAR VISIBLE ================= */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #061A3A 0%, #082452 52%, #051634 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
     width: 212px !important;
     min-width: 212px !important;
     display: block !important;
+    visibility: visible !important;
+    transform: none !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
     padding-top: 0.55rem !important;
@@ -138,12 +140,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* ================= HERO BANNER (DAYTIME ADDIS ABABA) ================= */
+/* ================= HERO BANNER (ADDIS ABABA MONUMENT) ================= */
 .hero-banner {
     border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.96) 0%, rgba(228, 244, 255, 0.88) 42%, rgba(240, 249, 255, 0.28) 70%, rgba(255, 255, 255, 0.16) 100%),
-        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(245, 251, 255, 0.95) 0%, rgba(228, 244, 255, 0.86) 44%, rgba(240, 249, 255, 0.20) 72%, rgba(255, 255, 255, 0.10) 100%),
+        url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
@@ -156,9 +158,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .hero-right {
     text-align: right; color: #0A1838; font-style: italic;
     font-weight: 800; font-size: 0.74rem; line-height: 1.16;
-    background: rgba(255, 255, 255, 0.78);
-    padding: 5px 10px; border-radius: 10px;
-    border: 1px solid rgba(147, 197, 253, 0.65);
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }
 .hero-wave {
     width: 84px; height: 6px; margin-top: 4px; margin-left: auto;
@@ -222,28 +222,30 @@ div[data-testid="stTextArea"] textarea {
 }
 .char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* FORCE CIRCULAR BLUE-PURPLE SWAP BUTTON */
-div[class*="st-key-swap_center_btn"] button,
-div.stButton > button[kind="secondary"]:has(span:contains("⇄")) {
+/* ================= FORCE CIRCULAR GRADIENT SWAP BUTTON ================= */
+div.st-key-swap_center_btn button {
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 50% !important;
-    width: 42px !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    max-width: 42px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
     padding: 0 !important;
-    font-size: 1.15rem !important;
+    font-size: 1.25rem !important;
     font-weight: 900 !important;
-    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.50) !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
     margin: 0 auto !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 }
-div[class*="st-key-swap_center_btn"] button * {
+div.st-key-swap_center_btn button p,
+div.st-key-swap_center_btn button span {
     color: #FFFFFF !important;
+    font-size: 1.25rem !important;
+    font-weight: 900 !important;
 }
 
 .stButton > button[kind="primary"] {
@@ -548,7 +550,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     st.session_state.src_lang = "am"
                     st.rerun()
 
-            in_c, swap_c, out_c = st.columns([1.1, 0.20, 1.1], vertical_alignment="center")
+            in_c, swap_c, out_c = st.columns([1.1, 0.22, 1.1], vertical_alignment="center")
 
             with in_c:
                 src_head = (
