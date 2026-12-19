@@ -18,102 +18,101 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. RICH DAYTIME ADDIS ABABA + MESKEL SQUARE MONUMENT SVG HERO
+# 2. BRIGHT SKY ADDIS ABABA HERO SVG (NO DARK GREEN BAR)
 # ============================================================
 HERO_SVG = """
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 260' preserveAspectRatio='xMidYMid slice'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='xMidYMid slice'>
   <defs>
     <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#1E90FF'/>
-      <stop offset='45%' stop-color='#6EC6FF'/>
-      <stop offset='100%' stop-color='#E8F7FF'/>
+      <stop offset='0%' stop-color='#3AA0FF'/>
+      <stop offset='50%' stop-color='#9AD8FF'/>
+      <stop offset='100%' stop-color='#E8F6FF'/>
     </linearGradient>
     <linearGradient id='mtn' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#3B7EA8'/>
-      <stop offset='100%' stop-color='#76B5D8'/>
+      <stop offset='0%' stop-color='#4D8FBF'/>
+      <stop offset='100%' stop-color='#8CC4E2'/>
     </linearGradient>
     <linearGradient id='mtn2' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#2E6B94'/>
-      <stop offset='100%' stop-color='#64A4CA'/>
+      <stop offset='0%' stop-color='#3B7AA6'/>
+      <stop offset='100%' stop-color='#78B3D4'/>
     </linearGradient>
-    <linearGradient id='grass' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#43A047'/>
-      <stop offset='100%' stop-color='#1B5E20'/>
+    <linearGradient id='park' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#63B86C'/>
+      <stop offset='100%' stop-color='#3C8F47'/>
     </linearGradient>
     <linearGradient id='mon' x1='0' y1='0' x2='1' y2='0'>
       <stop offset='0%' stop-color='#CBD5E1'/>
-      <stop offset='50%' stop-color='#F8FAFC'/>
+      <stop offset='50%' stop-color='#FFFFFF'/>
       <stop offset='100%' stop-color='#94A3B8'/>
     </linearGradient>
   </defs>
-  <rect width='1600' height='260' fill='url(#sky)'/>
-  <!-- fluffy clouds -->
-  <ellipse cx='260' cy='42' rx='105' ry='22' fill='#FFFFFF' opacity='0.90'/>
-  <ellipse cx='335' cy='32' rx='75' ry='18' fill='#FFFFFF' opacity='0.94'/>
-  <ellipse cx='515' cy='58' rx='85' ry='17' fill='#FFFFFF' opacity='0.80'/>
-  <ellipse cx='1150' cy='38' rx='120' ry='24' fill='#FFFFFF' opacity='0.90'/>
-  <ellipse cx='1245' cy='28' rx='80' ry='18' fill='#FFFFFF' opacity='0.95'/>
-  <!-- Entoto mountain range -->
-  <polygon points='360,185 620,62 890,185' fill='url(#mtn)' opacity='0.90'/>
-  <polygon points='700,190 1040,48 1360,190' fill='url(#mtn2)' opacity='0.94'/>
-  <polygon points='1080,195 1340,92 1600,195' fill='url(#mtn)' opacity='0.78'/>
-  <!-- Addis Ababa buildings -->
-  <rect x='780' y='120' width='24' height='60' fill='#CBD5E1'/>
-  <rect x='808' y='104' width='32' height='76' fill='#F1F5F9'/>
-  <rect x='844' y='114' width='26' height='66' fill='#E2E8F0'/>
-  <rect x='874' y='92' width='36' height='88' fill='#F8FAFC'/>
-  <rect x='914' y='124' width='28' height='56' fill='#CBD5E1'/>
-  <rect x='1040' y='106' width='30' height='74' fill='#E2E8F0'/>
-  <rect x='1074' y='86' width='40' height='94' fill='#F1F5F9'/>
-  <rect x='1118' y='112' width='26' height='68' fill='#CBD5E1'/>
-  <rect x='1150' y='98' width='34' height='82' fill='#F8FAFC'/>
+  <rect width='1600' height='240' fill='url(#sky)'/>
+  <ellipse cx='280' cy='38' rx='100' ry='20' fill='#FFFFFF' opacity='0.92'/>
+  <ellipse cx='350' cy='30' rx='70' ry='16' fill='#FFFFFF' opacity='0.95'/>
+  <ellipse cx='520' cy='54' rx='80' ry='15' fill='#FFFFFF' opacity='0.82'/>
+  <ellipse cx='1180' cy='36' rx='115' ry='22' fill='#FFFFFF' opacity='0.92'/>
+  <ellipse cx='1260' cy='28' rx='75' ry='16' fill='#FFFFFF' opacity='0.95'/>
+  <polygon points='380,175 620,64 870,175' fill='url(#mtn)' opacity='0.86'/>
+  <polygon points='700,178 1020,48 1340,178' fill='url(#mtn2)' opacity='0.90'/>
+  <polygon points='1060,182 1320,86 1580,182' fill='url(#mtn)' opacity='0.72'/>
+  <!-- Addis buildings -->
+  <rect x='790' y='112' width='24' height='58' fill='#DCE6F2'/>
+  <rect x='818' y='96' width='32' height='74' fill='#F8FAFC'/>
+  <rect x='854' y='106' width='26' height='64' fill='#E2E8F0'/>
+  <rect x='884' y='84' width='36' height='86' fill='#FFFFFF'/>
+  <rect x='924' y='116' width='28' height='54' fill='#CBD5E1'/>
+  <rect x='1045' y='98' width='30' height='72' fill='#E2E8F0'/>
+  <rect x='1079' y='78' width='40' height='92' fill='#F8FAFC'/>
+  <rect x='1123' y='104' width='26' height='66' fill='#CBD5E1'/>
+  <rect x='1153' y='90' width='34' height='80' fill='#FFFFFF'/>
   <!-- Meskel Square Obelisk Monument -->
-  <rect x='978' y='52' width='20' height='128' fill='url(#mon)'/>
-  <polygon points='988,18 974,60 1002,60' fill='#94A3B8'/>
-  <rect x='958' y='166' width='60' height='16' fill='#94A3B8'/>
-  <rect x='966' y='160' width='44' height='8' fill='#CBD5E1'/>
-  <!-- Greenery park -->
-  <path d='M0,182 Q380,148 780,176 T1600,170 L1600,260 L0,260 Z' fill='url(#grass)'/>
-  <!-- trees -->
-  <circle cx='700' cy='168' r='20' fill='#2E7D32'/>
-  <circle cx='728' cy='174' r='15' fill='#388E3C'/>
-  <circle cx='1018' cy='170' r='18' fill='#2E7D32'/>
-  <circle cx='1042' cy='176' r='14' fill='#388E3C'/>
+  <rect x='980' y='44' width='20' height='128' fill='url(#mon)'/>
+  <polygon points='990,12 976,52 1004,52' fill='#94A3B8'/>
+  <rect x='960' y='158' width='60' height='14' fill='#94A3B8'/>
+  <!-- Soft green park (thin, no dark bar) -->
+  <path d='M0,172 Q400,146 800,170 T1600,164 L1600,210 L0,210 Z' fill='url(#park)' opacity='0.88'/>
+  <path d='M0,188 Q500,176 1000,192 T1600,186 L1600,240 L0,240 Z' fill='#E8F6FF' opacity='0.55'/>
+  <circle cx='708' cy='164' r='16' fill='#2E8B57'/>
+  <circle cx='730' cy='170' r='12' fill='#3AA35B'/>
+  <circle cx='1024' cy='166' r='15' fill='#2E8B57'/>
+  <circle cx='1046' cy='172' r='11' fill='#3AA35B'/>
 </svg>
 """
 HERO_BG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(HERO_SVG)
 
 # ============================================================
-# 3. BOTTOM SKYLINE + WAVE SILHOUETTE SVG
+# 3. BOTTOM SKYLINE + BLUE/PURPLE WAVE SVG
 # ============================================================
 BOTTOM_SVG = """
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 60' preserveAspectRatio='none'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 70' preserveAspectRatio='none'>
   <defs>
     <linearGradient id='fw' x1='0' y1='0' x2='1' y2='0'>
-      <stop offset='0%' stop-color='#06163A'/>
-      <stop offset='45%' stop-color='#0A3B82'/>
-      <stop offset='80%' stop-color='#0E4DA4'/>
-      <stop offset='100%' stop-color='#3B82F6'/>
+      <stop offset='0%' stop-color='#08295E'/>
+      <stop offset='45%' stop-color='#0E4DA4'/>
+      <stop offset='78%' stop-color='#2563EB'/>
+      <stop offset='100%' stop-color='#7C3AED'/>
     </linearGradient>
   </defs>
-  <path d='M0,34 C260,16 520,46 820,26 C1120,8 1380,42 1600,20 L1600,60 L0,60 Z' fill='url(#fw)'/>
-  <g fill='#06163A' opacity='0.85'>
-    <rect x='1080' y='22' width='16' height='30'/>
-    <rect x='1100' y='14' width='20' height='38'/>
-    <rect x='1124' y='26' width='14' height='26'/>
-    <rect x='1142' y='10' width='18' height='42'/>
-    <rect x='1164' y='24' width='16' height='28'/>
-    <rect x='1200' y='16' width='22' height='36'/>
-    <rect x='1226' y='28' width='14' height='24'/>
-    <rect x='1260' y='12' width='18' height='40'/>
-    <polygon points='1269,0 1263,12 1275,12'/>
+  <path d='M0,42 C280,16 560,54 860,30 C1160,6 1400,48 1600,22 L1600,70 L0,70 Z' fill='url(#fw)'/>
+  <g fill='#06163A' opacity='0.80'>
+    <rect x='1040' y='28' width='16' height='34'/>
+    <rect x='1060' y='18' width='20' height='44'/>
+    <rect x='1084' y='32' width='14' height='30'/>
+    <rect x='1102' y='14' width='18' height='48'/>
+    <rect x='1124' y='30' width='16' height='32'/>
+    <rect x='1160' y='22' width='22' height='40'/>
+    <rect x='1186' y='34' width='14' height='28'/>
+    <rect x='1220' y='16' width='18' height='46'/>
+    <polygon points='1229,2 1223,16 1235,16'/>
+    <rect x='1265' y='26' width='18' height='36'/>
+    <rect x='1287' y='34' width='16' height='28'/>
   </g>
 </svg>
 """
 BOTTOM_SVG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(BOTTOM_SVG)
 
 # ============================================================
-# 4. FINAL CSS
+# 4. FINAL CSS — COOL ICY-BLUE FRAME + ROYAL NAVY SIDEBAR
 # ============================================================
 st.markdown(f"""
 <style>
@@ -124,9 +123,9 @@ html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select
 }}
 .stApp {{
     background:
-        radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.15), transparent 55%),
-        radial-gradient(700px 420px at 8% 100%, rgba(124, 58, 237, 0.10), transparent 55%),
-        #EAF3FC !important;
+        radial-gradient(1000px 520px at 88% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(800px 460px at 12% 100%, rgba(124, 58, 237, 0.12), transparent 55%),
+        linear-gradient(180deg, #E7F4FF 0%, #F2F9FF 55%, #EBF4FF 100%) !important;
     color: #0F172A !important;
 }}
 header[data-testid="stHeader"] {{ background: transparent !important; height: 0 !important; }}
@@ -134,15 +133,18 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 0 
 .block-container {{
     max-width: 100% !important;
     padding-top: 0.3rem !important;
-    padding-bottom: 0.3rem !important;
+    padding-bottom: 0.25rem !important;
     padding-left: 0.8rem !important;
     padding-right: 0.8rem !important;
 }}
 
-/* ================= SIDEBAR ================= */
+/* ================= ROYAL NAVY SIDEBAR ================= */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(180deg, #06163A 0%, #082456 52%, #051432 100%) !important;
-    border-right: 1px solid rgba(56, 189, 248, 0.28) !important;
+    background:
+        radial-gradient(240px 320px at 50% 100%, rgba(37, 99, 235, 0.45), transparent 70%),
+        linear-gradient(180deg, #07193D 0%, #0A2B5E 52%, #061430 100%) !important;
+    border-right: none !important;
+    box-shadow: 4px 0 18px rgba(4, 16, 42, 0.28) !important;
     width: 212px !important;
     min-width: 212px !important;
     display: block !important;
@@ -168,7 +170,7 @@ section[data-testid="stSidebar"] > div:first-child {{
 .side-brand-name span {{ color: #38BDF8; }}
 .side-brand-sub {{ font-size: 0.56rem; color: #93C5FD; font-weight: 600; line-height: 1.18; margin-top: 2px; }}
 
-/* COMPLETELY HIDE SIDEBAR RADIO CIRCLES (ALL STREAMLIT CLOUD DOM VARIANTS) */
+/* HIDE ALL RADIO CIRCLES IN SIDEBAR */
 section[data-testid="stSidebar"] input[type="radio"] {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
@@ -251,11 +253,11 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .hero-banner {{
     border-radius: 15px; padding: 10px 18px; margin-bottom: 6px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.94) 0%, rgba(228, 244, 255, 0.78) 38%, rgba(240, 249, 255, 0.12) 68%, rgba(255, 255, 255, 0.05) 100%),
+        linear-gradient(90deg, rgba(245, 251, 255, 0.92) 0%, rgba(228, 244, 255, 0.72) 38%, rgba(240, 249, 255, 0.08) 68%, rgba(255, 255, 255, 0.02) 100%),
         url('{HERO_BG_URL}') center/cover no-repeat;
-    background-color: #A9D8FF;
-    border: 1.5px solid #93C5FD;
-    box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
+    background-color: #9AD8FF;
+    border: 1.5px solid #7DD3FC;
+    box-shadow: 0 6px 18px rgba(12, 42, 90, 0.12);
     display: flex; justify-content: space-between; align-items: center;
     min-height: 96px;
 }}
@@ -330,7 +332,7 @@ div[data-testid="stTextArea"] textarea {{
 }}
 .char-count {{ font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }}
 
-/* ================= CIRCULAR GRADIENT SWAP BUTTON (WORKING) ================= */
+/* ================= CIRCULAR GRADIENT SWAP BUTTON ================= */
 div.st-key-swap_center_btn {{
     position: relative !important;
     width: 46px !important;
@@ -386,27 +388,29 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* Compact left-aligned Quick Examples buttons matching mockup */
+/* Quick Examples: 2 stacked lines, left text + right arrow */
 div.st-key-qe_card div[data-testid="stButton"] button {{
     background: #F8FBFF !important;
     border: 1px solid #DBEAFE !important;
     border-radius: 8px !important;
     text-align: left !important;
     justify-content: flex-start !important;
-    padding: 3px 7px !important;
+    padding: 4px 8px !important;
     height: auto !important;
-    min-height: 30px !important;
-    margin-bottom: 2px !important;
+    min-height: 38px !important;
+    margin-bottom: 3px !important;
     color: #0F172A !important;
-    font-size: 0.60rem !important;
+    font-size: 0.64rem !important;
     font-weight: 800 !important;
-    line-height: 1.15 !important;
+    line-height: 1.2 !important;
+    white-space: pre-line !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button p {{
     text-align: left !important;
-    font-size: 0.60rem !important;
-    line-height: 1.15 !important;
+    font-size: 0.64rem !important;
+    line-height: 1.2 !important;
     margin: 0 !important;
+    white-space: pre-line !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button:hover {{
     background: #EFF6FF !important;
@@ -460,19 +464,18 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* Bottom footer with Addis Ababa skyline silhouette + wave */
+/* Bottom footer wave + Addis skyline */
 .footer-wrap {{
     margin-top: 4px;
     border-radius: 10px 10px 14px 14px;
     overflow: hidden;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    background: #06163A;
+    background: #082456;
 }}
 .footer-bar {{
-    padding: 5px 14px 16px 14px;
+    padding: 5px 14px 18px 14px;
     background:
-        linear-gradient(90deg, rgba(6,22,58,0.95) 0%, rgba(10,46,104,0.88) 55%, rgba(14,77,164,0.78) 100%),
-        url('{BOTTOM_SVG_URL}') bottom/100% 34px no-repeat;
+        linear-gradient(90deg, rgba(8,36,86,0.86) 0%, rgba(14,77,164,0.72) 55%, rgba(124,58,237,0.55) 100%),
+        url('{BOTTOM_SVG_URL}') bottom/100% 38px no-repeat;
     color: #E0F2FE;
     display: flex;
     justify-content: space-between;
