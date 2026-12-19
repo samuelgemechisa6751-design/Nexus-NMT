@@ -38,7 +38,7 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
 .block-container {
     max-width: 100% !important;
     padding-top: 0.35rem !important;
-    padding-bottom: 0.45rem !important;
+    padding-bottom: 0.35rem !important;
     padding-left: 0.85rem !important;
     padding-right: 0.85rem !important;
 }
@@ -54,35 +54,36 @@ section[data-testid="stSidebar"] {
     transform: none !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
-    padding-top: 0.5rem !important;
+    padding-top: 0.45rem !important;
     padding-left: 0.55rem !important;
     padding-right: 0.55rem !important;
 }
-.side-brand-wrap { text-align: center; padding-bottom: 5px; margin-bottom: 4px; }
+.side-brand-wrap { text-align: center; padding-bottom: 4px; margin-bottom: 3px; }
 .side-brain {
-    width: 64px; height: 64px; margin: 0 auto 4px auto;
+    width: 62px; height: 62px; margin: 0 auto 4px auto;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #38BDF8, #6366F1 55%, #1E1B4B 100%);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.85rem;
+    font-size: 1.8rem;
     box-shadow: 0 0 24px rgba(56, 189, 248, 0.82);
     border: 2px solid rgba(125, 211, 252, 0.88);
 }
-.side-brand-name { font-size: 1.08rem; font-weight: 900; color: #FFFFFF; }
+.side-brand-name { font-size: 1.06rem; font-weight: 900; color: #FFFFFF; }
 .side-brand-name span { color: #38BDF8; }
-.side-brand-sub { font-size: 0.58rem; color: #93C5FD; font-weight: 600; line-height: 1.22; margin-top: 2px; }
+.side-brand-sub { font-size: 0.56rem; color: #93C5FD; font-weight: 600; line-height: 1.2; margin-top: 2px; }
 
-/* Hide sidebar radio circles */
+/* Hide ALL sidebar radio circles & dots */
 section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] { display: none !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child { display: none !important; }
+section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child { display: none !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background: transparent !important;
     border-radius: 9px !important;
-    padding: 6px 9px !important;
+    padding: 5px 8px !important;
     color: #CBD5E1 !important;
     font-weight: 600 !important;
-    font-size: 0.74rem !important;
+    font-size: 0.73rem !important;
     border: 1px solid transparent !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
@@ -93,34 +94,45 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     color: inherit !important;
-    font-size: 0.74rem !important;
+    font-size: 0.73rem !important;
 }
 
-/* Sidebar Ethiopian flag + star + text */
-.side-flag-box { margin-top: 8px; text-align: center; }
+/* Sidebar Epoch badge + flag */
+.side-epoch-box {
+    margin-top: 6px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(180,83,9,0.18));
+    border: 1px solid rgba(251,191,36,0.55);
+    text-align: center;
+}
+.side-epoch-box .t { color: #FDE047; font-weight: 900; font-size: 0.72rem; }
+.side-epoch-box .s { color: #FEF3C7; font-size: 0.58rem; font-weight: 600; margin-top: 2px; line-height: 1.15; }
+
+.side-flag-box { margin-top: 6px; text-align: center; }
 .eth-flag-big {
-    width: 100%; height: 44px; border-radius: 9px; overflow: hidden;
+    width: 100%; height: 38px; border-radius: 8px; overflow: hidden;
     border: 1.5px solid rgba(255, 255, 255, 0.42);
     background: linear-gradient(180deg, #078930 33.3%, #FCDD09 33.3% 66.6%, #DA121A 66.6% 100%);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
 }
 .eth-star {
-    width: 22px; height: 22px; border-radius: 50%;
+    width: 20px; height: 20px; border-radius: 50%;
     background: #1D4ED8; color: #FDE047;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.8rem; font-weight: 900; border: 1.5px solid #FDE047;
+    font-size: 0.75rem; font-weight: 900; border: 1.5px solid #FDE047;
 }
-.side-am { color: #FDE047; font-size: 0.70rem; font-weight: 800; margin-top: 5px; }
-.side-pride { color: #CBD5E1; font-size: 0.62rem; font-weight: 600; line-height: 1.22; margin-top: 2px; }
+.side-am { color: #FDE047; font-size: 0.66rem; font-weight: 800; margin-top: 4px; }
+.side-pride { color: #CBD5E1; font-size: 0.58rem; font-weight: 600; line-height: 1.18; margin-top: 1px; }
 
 /* ================= TOP STRIP ================= */
-.top-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.top-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
 .status-pill {
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.60);
-    color: #15803D; padding: 4px 12px; border-radius: 999px;
-    font-size: 0.68rem; font-weight: 800;
+    color: #15803D; padding: 3px 11px; border-radius: 999px;
+    font-size: 0.66rem; font-weight: 800;
 }
 .user-chip {
     display: inline-flex; align-items: center; gap: 8px;
@@ -137,28 +149,29 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* ================= HERO BANNER ================= */
+/* ================= HERO BANNER (DAYTIME ADDIS ABABA / MESKEL SQUARE) ================= */
 .hero-banner {
-    border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
+    border-radius: 15px; padding: 10px 18px; margin-bottom: 6px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.94) 0%, rgba(228, 244, 255, 0.82) 42%, rgba(240, 249, 255, 0.12) 70%, rgba(255, 255, 255, 0.05) 100%),
-        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(245, 251, 255, 0.92) 0%, rgba(228, 244, 255, 0.78) 38%, rgba(240, 249, 255, 0.10) 66%, rgba(255, 255, 255, 0.05) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Meskel_Square%2C_Addis_Ababa.jpg/1280px-Meskel_Square%2C_Addis_Ababa.jpg') center/cover no-repeat;
+    background-color: #B9E2FF;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
-    min-height: 100px;
+    min-height: 96px;
 }
-.hero-left h1 { margin: 0; font-size: 1.88rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
+.hero-left h1 { margin: 0; font-size: 1.85rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
 .hero-left h1 span { color: #2563EB; }
-.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.78rem; font-weight: 800; color: #0F172A; }
-.hero-left .sub2 { font-size: 0.66rem; font-weight: 600; color: #1E293B; }
+.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.76rem; font-weight: 800; color: #0F172A; }
+.hero-left .sub2 { font-size: 0.65rem; font-weight: 600; color: #1E293B; }
 .hero-right {
     text-align: right; color: #0A1838; font-style: italic;
-    font-weight: 800; font-size: 0.74rem; line-height: 1.16;
+    font-weight: 800; font-size: 0.72rem; line-height: 1.16;
     text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }
 .hero-wave {
-    width: 84px; height: 6px; margin-top: 4px; margin-left: auto;
+    width: 82px; height: 5px; margin-top: 3px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
 }
@@ -166,60 +179,60 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 /* ================= 6 KPI CARDS ================= */
 .kpi-grid {
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 7px; margin-bottom: 7px;
+    gap: 6px; margin-bottom: 6px;
 }
 .kpi-card {
-    background: #FFFFFF; border-radius: 11px; padding: 7px 8px;
+    background: #FFFFFF; border-radius: 10px; padding: 6px 7px;
     border: 1px solid #CFE1F5; box-shadow: 0 4px 10px rgba(15, 42, 70, 0.05);
     display: flex; align-items: center; gap: 6px; min-width: 0;
 }
 .kpi-ic {
-    width: 30px; height: 30px; border-radius: 8px;
+    width: 28px; height: 28px; border-radius: 7px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.92rem; flex-shrink: 0; background: #E0F2FE; border: 1px solid #BAE6FD;
+    font-size: 0.88rem; flex-shrink: 0; background: #E0F2FE; border: 1px solid #BAE6FD;
 }
-.kpi-lbl { font-size: 0.50rem; color: #64748B; font-weight: 800; }
-.kpi-val { font-size: 0.82rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
-.kpi-sub { font-size: 0.52rem; color: #0284C7; font-weight: 700; }
+.kpi-lbl { font-size: 0.48rem; color: #64748B; font-weight: 800; }
+.kpi-val { font-size: 0.80rem; font-weight: 900; color: #0F172A; line-height: 1.08; }
+.kpi-sub { font-size: 0.50rem; color: #0284C7; font-weight: 700; }
 
 /* ================= KEYED CONTAINERS ================= */
 div.st-key-ws_card {
     background: #FFFFFF !important;
-    border-radius: 15px !important;
-    padding: 9px 11px !important;
+    border-radius: 14px !important;
+    padding: 8px 10px !important;
     border: 1.5px solid #CFE1F5 !important;
     box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
-    margin-bottom: 7px !important;
+    margin-bottom: 6px !important;
 }
 div.st-key-qe_card {
     background: #FFFFFF !important;
-    border-radius: 15px !important;
-    padding: 9px 11px !important;
+    border-radius: 14px !important;
+    padding: 8px 10px !important;
     border: 1.5px solid #CFE1F5 !important;
     box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
-    margin-bottom: 7px !important;
+    margin-bottom: 6px !important;
 }
 
-.box-label { font-size: 0.72rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }
+.box-label { font-size: 0.70rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }
 div[data-testid="stTextArea"] label { display: none !important; }
 div[data-testid="stTextArea"] textarea {
     background: #F8FAFC !important; border: 1.5px solid #CBD5E1 !important;
     border-radius: 9px !important; color: #0F172A !important;
-    font-size: 0.82rem !important; padding: 7px 9px !important;
-    min-height: 64px !important;
+    font-size: 0.80rem !important; padding: 6px 8px !important;
+    min-height: 60px !important;
 }
 .out-box {
-    min-height: 64px; padding: 8px 10px; border-radius: 9px;
+    min-height: 60px; padding: 7px 9px; border-radius: 9px;
     background: #F1F5F9; border: 1.5px solid #CBD5E1;
-    color: #64748B; font-size: 0.82rem;
+    color: #64748B; font-size: 0.80rem;
 }
 .out-box.has-text {
     background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%);
     border-color: #93C5FD; color: #0F172A; font-weight: 700;
 }
-.char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
+.char-count { font-size: 0.56rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* ================= FIXED CIRCULAR SWAP BUTTON ================= */
+/* ================= FIXED CIRCULAR GRADIENT SWAP BUTTON ================= */
 div.st-key-swap_center_btn {
     overflow: visible !important;
     display: flex !important;
@@ -231,11 +244,11 @@ div.st-key-swap_center_btn button {
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 50% !important;
-    width: 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
     padding: 0 !important;
-    font-size: 1.25rem !important;
+    font-size: 1.2rem !important;
     font-weight: 900 !important;
     box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
     margin: 0 auto !important;
@@ -244,21 +257,21 @@ div.st-key-swap_center_btn button {
     justify-content: center !important;
     overflow: visible !important;
 }
-div.st-key-swap_center_btn button p,
-div.st-key-swap_center_btn button span,
-div.st-key-swap_center_btn button div {
+div.st-key-swap_center_btn button * {
     color: #FFFFFF !important;
-    font-size: 1.25rem !important;
+    font-size: 1.2rem !important;
     font-weight: 900 !important;
     margin: 0 !important;
     padding: 0 !important;
     line-height: 1 !important;
-    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
+/* Primary & Secondary & Download buttons */
 .stButton > button[kind="primary"] {
-    height: 32px !important; border-radius: 16px !important; border: none !important;
-    font-weight: 800 !important; font-size: 0.75rem !important; color: #FFFFFF !important;
+    height: 30px !important; border-radius: 15px !important; border: none !important;
+    font-weight: 800 !important; font-size: 0.74rem !important; color: #FFFFFF !important;
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%) !important;
     box-shadow: 0 5px 12px rgba(37, 99, 235, 0.32) !important;
 }
@@ -267,62 +280,84 @@ div.st-key-swap_center_btn button div {
     border: 1px solid #CBD5E1 !important; background: #FFFFFF !important;
     color: #1E293B !important; font-weight: 700 !important; font-size: 0.72rem !important;
 }
+div.stDownloadButton > button {
+    height: 30px !important; border-radius: 9px !important;
+    border: 1px solid #CBD5E1 !important; background: #FFFFFF !important;
+    color: #1E293B !important; font-weight: 700 !important; font-size: 0.72rem !important;
+    width: 100% !important;
+}
 
 /* Quick Examples */
 .qe-box {
-    padding: 5px 7px; border-radius: 8px; border: 1px solid #DBEAFE;
-    background: #F8FBFF; margin-bottom: 4px;
+    padding: 4px 6px; border-radius: 8px; border: 1px solid #DBEAFE;
+    background: #F8FBFF; margin-bottom: 3px;
     display: flex; justify-content: space-between; align-items: center;
 }
-.qe-en { font-size: 0.70rem; font-weight: 800; color: #0F172A; }
-.qe-am { font-size: 0.64rem; color: #475569; margin-top: 1px; }
-.qe-arrow { color: #0284C7; font-weight: 900; font-size: 0.76rem; }
+.qe-en { font-size: 0.68rem; font-weight: 800; color: #0F172A; }
+.qe-am { font-size: 0.62rem; color: #475569; margin-top: 1px; }
+.qe-arrow { color: #0284C7; font-weight: 900; font-size: 0.74rem; }
 .qe-more {
-    text-align: center; font-size: 0.64rem; font-weight: 800; color: #2563EB;
+    text-align: center; font-size: 0.62rem; font-weight: 800; color: #2563EB;
     background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 3px;
 }
 
 /* Bottom cards */
 .bottom-card {
-    background: #FFFFFF; border-radius: 13px; overflow: hidden;
+    background: #FFFFFF; border-radius: 12px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
-    height: 196px;
+    height: 182px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
-    color: #FFFFFF; padding: 5px 10px; font-size: 0.70rem; font-weight: 800;
+    color: #FFFFFF; padding: 4px 9px; font-size: 0.68rem; font-weight: 800;
     display: flex; justify-content: space-between; align-items: center;
 }
-.bc-head span.link { font-size: 0.58rem; color: #7DD3FC; font-weight: 700; }
-.bc-body { padding: 4px 7px; }
+.bc-head span.link { font-size: 0.56rem; color: #7DD3FC; font-weight: 700; }
+.bc-body { padding: 3px 6px; }
 
 .bleu-row { display: flex; justify-content: space-around; align-items: center; padding: 2px 0; }
 .bleu-ring {
-    width: 74px; height: 74px; border-radius: 50%;
+    width: 70px; height: 70px; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: conic-gradient(#0284C7 0% 78%, #E2E8F0 78% 100%);
     position: relative;
 }
 .bleu-ring.purple { background: conic-gradient(#7C3AED 0% 62%, #E2E8F0 62% 100%); }
 .bleu-ring::before {
-    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #FFFFFF;
+    content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #FFFFFF;
 }
-.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.05; }
-.bleu-ring .val { font-size: 0.88rem; font-weight: 900; color: #0F172A; }
-.bleu-ring .lbl { font-size: 0.42rem; font-weight: 800; color: #64748B; }
+.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.02; }
+.bleu-ring .val { font-size: 0.84rem; font-weight: 900; color: #0F172A; }
+.bleu-ring .lbl { font-size: 0.40rem; font-weight: 800; color: #64748B; }
 .excellent-pill {
-    margin-top: 3px; text-align: center; background: #DCFCE7; color: #15803D;
-    border: 1px solid #86EFAC; border-radius: 7px; padding: 3px;
-    font-size: 0.56rem; font-weight: 800; line-height: 1.16;
+    margin-top: 2px; text-align: center; background: #DCFCE7; color: #15803D;
+    border: 1px solid #86EFAC; border-radius: 7px; padding: 2px;
+    font-size: 0.54rem; font-weight: 800; line-height: 1.14;
 }
 
 .det-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 2.5px 6px; border-radius: 6px; background: #F8FAFC;
-    border: 1px solid #E2E8F0; margin-bottom: 2.5px; font-size: 0.59rem;
+    padding: 2px 5px; border-radius: 6px; background: #F8FAFC;
+    border: 1px solid #E2E8F0; margin-bottom: 2px; font-size: 0.57rem;
 }
 .det-k { color: #475569; font-weight: 700; }
 .det-v { color: #0F172A; font-weight: 900; }
+
+/* Bottom footer bar */
+.footer-bar {
+    margin-top: 4px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #06163A 0%, #0A2E68 55%, #0E4DA4 100%);
+    color: #E0F2FE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.66rem;
+    font-weight: 700;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.footer-bar span { color: #FDE047; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -462,6 +497,10 @@ with st.sidebar:
     )
 
     st.markdown("""
+    <div class="side-epoch-box">
+        <div class="t">🏆 Epoch 5 Completed ✔</div>
+        <div class="s">Step: 543,278<br>Fully Trained</div>
+    </div>
     <div class="side-flag-box">
         <div class="eth-flag-big"><div class="eth-star">★</div></div>
         <div class="side-am">ኢትዮጵያ ትልቅ ናት</div>
@@ -620,7 +659,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
             a1, a2, a3, a4 = st.columns([1.3, 1.4, 0.75, 0.85])
             with a1:
-                st.markdown('<div style="font-size:0.66rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+                st.markdown('<div style="font-size:0.64rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
             with a2:
                 go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
             with a3:
@@ -646,7 +685,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     with qe_col:
         with st.container(key="qe_card"):
             st.markdown("""
-            <div style="font-size:0.76rem;font-weight:900;color:#0F172A;margin-bottom:4px;">⭐ Quick Examples</div>
+            <div style="font-size:0.74rem;font-weight:900;color:#0F172A;margin-bottom:3px;">⭐ Quick Examples</div>
             <div class="qe-box">
                 <div>
                     <div class="qe-en">Hello, how are you?</div>
@@ -685,7 +724,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
     with c1:
         svg_chart = (
-            '<svg viewBox="0 0 340 132" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">'
+            '<svg viewBox="0 0 340 128" width="100%" height="124" xmlns="http://www.w3.org/2000/svg">'
             '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
             '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
             '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
@@ -696,12 +735,12 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             '<line x1="30" y1="52" x2="325" y2="52" stroke="#E2E8F0"/>'
             '<line x1="30" y1="78" x2="325" y2="78" stroke="#E2E8F0"/>'
             '<line x1="30" y1="104" x2="325" y2="104" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="122" x2="325" y2="122" stroke="#CBD5E1"/>'
+            '<line x1="30" y1="118" x2="325" y2="118" stroke="#CBD5E1"/>'
             '<text x="22" y="30" font-size="8" fill="#64748B" text-anchor="end">4</text>'
             '<text x="22" y="56" font-size="8" fill="#64748B" text-anchor="end">3</text>'
             '<text x="22" y="82" font-size="8" fill="#64748B" text-anchor="end">2</text>'
             '<text x="22" y="108" font-size="8" fill="#64748B" text-anchor="end">1</text>'
-            '<text x="22" y="126" font-size="8" fill="#64748B" text-anchor="end">0</text>'
+            '<text x="22" y="122" font-size="8" fill="#64748B" text-anchor="end">0</text>'
             '<polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="50,35 118,52 186,61 254,64 322,67"/>'
             '<circle cx="50" cy="35" r="3.5" fill="#0284C7"/>'
             '<circle cx="118" cy="52" r="3.5" fill="#0284C7"/>'
@@ -714,11 +753,11 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             '<circle cx="186" cy="49" r="3.5" fill="#9333EA"/>'
             '<circle cx="254" cy="50" r="3.5" fill="#9333EA"/>'
             '<circle cx="322" cy="51" r="3.5" fill="#9333EA"/>'
-            '<text x="50" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
-            '<text x="118" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
-            '<text x="186" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
-            '<text x="254" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
-            '<text x="322" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
+            '<text x="50" y="126" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
+            '<text x="118" y="126" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
+            '<text x="186" y="126" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
+            '<text x="254" y="126" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
+            '<text x="322" y="126" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
             '</svg>'
         )
         chart_html = (
@@ -758,7 +797,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     with c3:
         st.markdown("""
         <div class="bottom-card">
-            <div class="bc-head"><span>📋 Model Details</span></div>
+            <div class="bc-head"><span>⚙️ Model Details</span></div>
             <div class="bc-body">
                 <div class="det-row"><span class="det-k">Architecture</span><span class="det-v">Transformer (6L + 6L)</span></div>
                 <div class="det-row"><span class="det-k">Model Size</span><span class="det-v">44M core / 105.6M total</span></div>
@@ -770,13 +809,20 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         </div>
         """, unsafe_allow_html=True)
 
+    st.markdown("""
+    <div class="footer-bar">
+        <div>● Nexus NMT v1.0 &nbsp;|&nbsp; <span>Epoch 5 • Step 543,278</span></div>
+        <div>Made with ❤️ for a Multilingual Ethiopia</div>
+    </div>
+    """, unsafe_allow_html=True)
+
 elif "Analytics" in nav or "Model Info" in nav:
     st.markdown("## 🧠 Nexus-NMT — Model & Training Details")
     st.markdown("""
     - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder layers)
     - **Model Dimension**: 512 (8 Attention Heads, 64 d_k per head)
     - **Vocabulary**: 40,000 Shared Byte-BPE tokens
-    - **Model Size**: ~44M Transformer core / 105.6M total trainable (incl. shared embeddings & output projection)
+    - **Model Size**: ~44M Transformer core / 105.6M total trainable
     - **Epochs Completed**: 5 / 5 (Fully Trained)
     - **Final Step**: 543,278
     - **Precision**: Pure FP32
@@ -788,10 +834,8 @@ elif "Analytics" in nav or "Model Info" in nav:
     - **Max Sequence Length**: 128 tokens
     - **Gradient Clipping**: 1.0
     - **Hardware**: Google Colab T4 GPU (15 GB VRAM)
-    - **Training Duration**: >1 week wall-clock across intermittent runs (6+ disconnects survived via 1,000-step checkpointing)
-    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines via 11 rule filters + semantic cleaning)
+    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines)
     - **BLEU**: 19.43 (AM→EN), 10.29 (EN→AM) on 10,000 test sentences
-    - **Stopping Verification**: Epoch 6 tested — no improvement in validation loss or 10k BLEU; fully annealed Epoch 5 selected.
     """)
 
 elif "History" in nav:
@@ -805,9 +849,9 @@ elif "History" in nav:
 elif "Settings" in nav:
     st.markdown("## ⚙️ Settings")
     st.markdown("""
-    - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am` (Hugging Face Hub)
+    - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am`
     - **Inference Device**: CPU (Streamlit Cloud)
-    - **Decoding Strategy**: Greedy argmax with special-token masking & EOS blocking for first 3 tokens
+    - **Decoding Strategy**: Greedy argmax with special-token masking
     - **Max Decoding Length**: 128 tokens
     - **UI Theme**: Nexus Light Blue / Dark Navy Sidebar
     """)
