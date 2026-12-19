@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. CSS — FIXED FOR STREAMLIT DOM
+# 2. EXACT CSS
 # ============================================================
 st.markdown("""
 <style>
@@ -37,8 +37,8 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden !important; }
 .block-container {
     max-width: 100% !important;
-    padding-top: 0.4rem !important;
-    padding-bottom: 0.6rem !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.5rem !important;
     padding-left: 0.85rem !important;
     padding-right: 0.85rem !important;
 }
@@ -47,8 +47,8 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #061A3A 0%, #082452 52%, #051634 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
-    width: 215px !important;
-    min-width: 215px !important;
+    width: 212px !important;
+    min-width: 212px !important;
     display: block !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
@@ -70,7 +70,7 @@ section[data-testid="stSidebar"] > div:first-child {
 .side-brand-name span { color: #38BDF8; }
 .side-brand-sub { font-size: 0.58rem; color: #93C5FD; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-/* Hide radio circle in sidebar */
+/* Hide sidebar radio circles */
 section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] {
     display: none !important;
 }
@@ -138,12 +138,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* ================= HERO BANNER ================= */
+/* ================= HERO BANNER (DAYTIME ADDIS ABABA) ================= */
 .hero-banner {
     border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
     background:
-        linear-gradient(90deg, rgba(240, 249, 255, 0.94) 0%, rgba(220, 241, 255, 0.80) 38%, rgba(255, 255, 255, 0.10) 68%, rgba(255, 255, 255, 0.05) 100%),
-        url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(245, 251, 255, 0.96) 0%, rgba(228, 244, 255, 0.88) 42%, rgba(240, 249, 255, 0.28) 70%, rgba(255, 255, 255, 0.16) 100%),
+        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
@@ -152,10 +152,13 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .hero-left h1 { margin: 0; font-size: 1.85rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
 .hero-left h1 span { color: #2563EB; }
 .hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.78rem; font-weight: 800; color: #0F172A; }
-.hero-left .sub2 { font-size: 0.66rem; font-weight: 600; color: #334155; }
+.hero-left .sub2 { font-size: 0.66rem; font-weight: 600; color: #1E293B; }
 .hero-right {
     text-align: right; color: #0A1838; font-style: italic;
     font-weight: 800; font-size: 0.74rem; line-height: 1.16;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 5px 10px; border-radius: 10px;
+    border: 1px solid rgba(147, 197, 253, 0.65);
 }
 .hero-wave {
     width: 84px; height: 6px; margin-top: 4px; margin-left: auto;
@@ -182,7 +185,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .kpi-val { font-size: 0.85rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
 .kpi-sub { font-size: 0.54rem; color: #0284C7; font-weight: 700; }
 
-/* ================= KEYED CONTAINERS AS CARDS ================= */
+/* ================= KEYED CONTAINERS ================= */
 div.st-key-ws_card {
     background: #FFFFFF !important;
     border-radius: 15px !important;
@@ -219,20 +222,28 @@ div[data-testid="stTextArea"] textarea {
 }
 .char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* Circular gradient swap button */
-div.st-key-swap_center_btn button {
+/* FORCE CIRCULAR BLUE-PURPLE SWAP BUTTON */
+div[class*="st-key-swap_center_btn"] button,
+div.stButton > button[kind="secondary"]:has(span:contains("⇄")) {
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 50% !important;
-    width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
     padding: 0 !important;
     font-size: 1.15rem !important;
     font-weight: 900 !important;
-    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.48) !important;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.50) !important;
     margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+div[class*="st-key-swap_center_btn"] button * {
+    color: #FFFFFF !important;
 }
 
 .stButton > button[kind="primary"] {
@@ -265,7 +276,7 @@ div.st-key-swap_center_btn button {
 .bottom-card {
     background: #FFFFFF; border-radius: 13px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
-    height: 196px;
+    height: 192px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
@@ -297,8 +308,8 @@ div.st-key-swap_center_btn button {
 
 .det-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 3px 6px; border-radius: 6px; background: #F8FAFC;
-    border: 1px solid #E2E8F0; margin-bottom: 2.5px; font-size: 0.60rem;
+    padding: 2.5px 6px; border-radius: 6px; background: #F8FAFC;
+    border: 1px solid #E2E8F0; margin-bottom: 2.5px; font-size: 0.59rem;
 }
 .det-k { color: #475569; font-weight: 700; }
 .det-v { color: #0F172A; font-weight: 900; }
@@ -540,7 +551,15 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             in_c, swap_c, out_c = st.columns([1.1, 0.20, 1.1], vertical_alignment="center")
 
             with in_c:
-                src_head = "🇬🇧 Enter English Text" if st.session_state.src_lang == "en" else "🇪🇹 የአማርኛ ጽሑፍ ያስገቡ"
+                src_head = (
+                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
+                    'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
+                    'Enter English Text'
+                    if st.session_state.src_lang == "en" else
+                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
+                    'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
+                    'የአማርኛ ጽሑፍ ያስገቡ'
+                )
                 st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
                 user_in = st.text_area(
                     "Source",
@@ -562,7 +581,15 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     st.rerun()
 
             with out_c:
-                tgt_head = "🇪🇹 አማርኛ ውጤት" if st.session_state.src_lang == "en" else "🇬🇧 English Result"
+                tgt_head = (
+                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
+                    'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
+                    'አማርኛ ውጤት'
+                    if st.session_state.src_lang == "en" else
+                    '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
+                    'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
+                    'English Result'
+                )
                 st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
                 out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
                 st.markdown(
