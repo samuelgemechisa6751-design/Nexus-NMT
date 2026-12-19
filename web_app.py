@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. EXACT 6-KPI MOCKUP CSS
+# 2. EXACT FINAL CSS
 # ============================================================
 st.markdown("""
 <style>
@@ -28,8 +28,8 @@ html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select
 }
 .stApp {
     background:
-        radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
-        radial-gradient(700px 420px at 8% 100%, rgba(124, 58, 237, 0.12), transparent 55%),
+        radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.15), transparent 55%),
+        radial-gradient(700px 420px at 8% 100%, rgba(124, 58, 237, 0.10), transparent 55%),
         #EAF3FC !important;
     color: #0F172A !important;
 }
@@ -137,12 +137,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* ================= HERO BANNER (MESKEL SQUARE / ADDIS ABABA) ================= */
+/* ================= HERO BANNER ================= */
 .hero-banner {
     border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
     background:
-        linear-gradient(90deg, rgba(245, 251, 255, 0.95) 0%, rgba(228, 244, 255, 0.85) 40%, rgba(240, 249, 255, 0.16) 68%, rgba(255, 255, 255, 0.08) 100%),
-        url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(245, 251, 255, 0.94) 0%, rgba(228, 244, 255, 0.82) 42%, rgba(240, 249, 255, 0.12) 70%, rgba(255, 255, 255, 0.05) 100%),
+        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
@@ -219,7 +219,13 @@ div[data-testid="stTextArea"] textarea {
 }
 .char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
-/* ================= FORCE CIRCULAR BLUE-PURPLE SWAP BUTTON ================= */
+/* ================= FIXED CIRCULAR SWAP BUTTON ================= */
+div.st-key-swap_center_btn {
+    overflow: visible !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
 div.st-key-swap_center_btn button {
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
     color: #FFFFFF !important;
@@ -228,7 +234,6 @@ div.st-key-swap_center_btn button {
     width: 44px !important;
     height: 44px !important;
     min-height: 44px !important;
-    max-width: 44px !important;
     padding: 0 !important;
     font-size: 1.25rem !important;
     font-weight: 900 !important;
@@ -237,12 +242,18 @@ div.st-key-swap_center_btn button {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    overflow: visible !important;
 }
 div.st-key-swap_center_btn button p,
-div.st-key-swap_center_btn button span {
+div.st-key-swap_center_btn button span,
+div.st-key-swap_center_btn button div {
     color: #FFFFFF !important;
     font-size: 1.25rem !important;
     font-weight: 900 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    overflow: visible !important;
 }
 
 .stButton > button[kind="primary"] {
@@ -275,7 +286,7 @@ div.st-key-swap_center_btn button span {
 .bottom-card {
     background: #FFFFFF; border-radius: 13px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
-    height: 192px;
+    height: 196px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
@@ -413,12 +424,15 @@ if "output_text" not in st.session_state:
     st.session_state.output_text = ""
 if "confidence" not in st.session_state:
     st.session_state.confidence = None
+if "history" not in st.session_state:
+    st.session_state.history = []
 
 def run_translation(text, to_amharic):
     out, conf = translate_text(text, to_amharic=to_amharic)
     st.session_state.input_text = text
     st.session_state.output_text = out
     st.session_state.confidence = conf
+    st.session_state.history.insert(0, {"src": text, "tgt": out, "lang": "en" if to_amharic else "am"})
 
 # ============================================================
 # 6. SIDEBAR
@@ -456,7 +470,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 7. MAIN VIEW
+# 7. MAIN VIEWS
 # ============================================================
 if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     st.markdown("""
@@ -488,9 +502,6 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     </div>
     """, unsafe_allow_html=True)
 
-    # ========================================================
-    # 6 KPI CARDS (MATCHING SCREENSHOT)
-    # ========================================================
     st.markdown("""
     <div class="kpi-grid">
         <div class="kpi-card">
@@ -558,17 +569,17 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     st.session_state.src_lang = "am"
                     st.rerun()
 
-            in_c, swap_c, out_c = st.columns([1.1, 0.22, 1.1], vertical_alignment="center")
+            in_c, swap_c, out_c = st.columns([1.08, 0.34, 1.08], vertical_alignment="center")
 
             with in_c:
                 src_head = (
                     '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
                     'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
-                    'Enter English Text'
+                    'English Text'
                     if st.session_state.src_lang == "en" else
                     '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
                     'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
-                    'የአማርኛ ጽሑፍ ያስገቡ'
+                    'የአማርኛ ጽሑፍ'
                 )
                 st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
                 user_in = st.text_area(
@@ -594,11 +605,11 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 tgt_head = (
                     '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
                     'background:linear-gradient(180deg,#078930 33%,#FCDD09 33% 66%,#DA121A 66%);vertical-align:middle;margin-right:5px;"></span>'
-                    'አማርኛ ውጤት'
+                    'Amharic Translation'
                     if st.session_state.src_lang == "en" else
                     '<span style="display:inline-block;width:14px;height:10px;border-radius:2px;'
                     'background:linear-gradient(180deg,#012169 50%,#C8102E 50%);vertical-align:middle;margin-right:5px;"></span>'
-                    'English Result'
+                    'English Translation'
                 )
                 st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
                 out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
@@ -607,7 +618,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     unsafe_allow_html=True,
                 )
 
-            a1, a2, a3 = st.columns([1.2, 1.4, 0.8])
+            a1, a2, a3, a4 = st.columns([1.3, 1.4, 0.75, 0.85])
             with a1:
                 st.markdown('<div style="font-size:0.66rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
             with a2:
@@ -618,6 +629,15 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     st.session_state.output_text = ""
                     st.session_state.confidence = None
                     st.rerun()
+            with a4:
+                st.download_button(
+                    "⬇ Download",
+                    data=(st.session_state.output_text or "").encode("utf-8"),
+                    file_name="nexus_nmt_translation.txt",
+                    mime="text/plain",
+                    use_container_width=True,
+                    key="btn_download_ws",
+                )
 
             if go and user_in.strip():
                 run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
@@ -730,7 +750,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                         </span>
                     </div>
                 </div>
-                <div class="excellent-pill">✔ Results from 10,000 test sentences<br>(sacredBLEU 13m)</div>
+                <div class="excellent-pill">✔ Matches NLLB on AM→EN<br>with 13.6× fewer parameters</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -738,22 +758,25 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     with c3:
         st.markdown("""
         <div class="bottom-card">
-            <div class="bc-head"><span>📋 Training Details</span></div>
+            <div class="bc-head"><span>📋 Model Details</span></div>
             <div class="bc-body">
-                <div class="det-row"><span class="det-k">📅 Epochs Completed</span><span class="det-v">5 / 5</span></div>
-                <div class="det-row"><span class="det-k">⏱ Final Step</span><span class="det-v">543,278</span></div>
-                <div class="det-row"><span class="det-k">🎯 Precision</span><span class="det-v">FP32</span></div>
-                <div class="det-row"><span class="det-k">📉 Final Validation Loss</span><span class="det-v">2.96</span></div>
-                <div class="det-row"><span class="det-k">📈 Final Training Loss</span><span class="det-v">3.58</span></div>
-                <div class="det-row"><span class="det-k">⚙️ Optimizer</span><span class="det-v">AdamW (β₁=0.9, β₂=0.98)</span></div>
-                <div class="det-row"><span class="det-k">📊 LR Schedule</span><span class="det-v">4K warmup + cosine decay</span></div>
+                <div class="det-row"><span class="det-k">Architecture</span><span class="det-v">Transformer (6L + 6L)</span></div>
+                <div class="det-row"><span class="det-k">Model Size</span><span class="det-v">44M core / 105.6M total</span></div>
+                <div class="det-row"><span class="det-k">Tokenizer</span><span class="det-v">40K BPE</span></div>
+                <div class="det-row"><span class="det-k">Precision</span><span class="det-v">FP32</span></div>
+                <div class="det-row"><span class="det-k">LR Schedule</span><span class="det-v">4K warmup + cosine decay</span></div>
+                <div class="det-row"><span class="det-k">Optimizer</span><span class="det-v">AdamW (β₁=0.9, β₂=0.98)</span></div>
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-elif "Model Info" in nav or "Analytics" in nav or "About" in nav:
-    st.markdown("## 🧠 Nexus-NMT — Verified Training Summary")
+elif "Analytics" in nav or "Model Info" in nav:
+    st.markdown("## 🧠 Nexus-NMT — Model & Training Details")
     st.markdown("""
+    - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder layers)
+    - **Model Dimension**: 512 (8 Attention Heads, 64 d_k per head)
+    - **Vocabulary**: 40,000 Shared Byte-BPE tokens
+    - **Model Size**: ~44M Transformer core / 105.6M total trainable (incl. shared embeddings & output projection)
     - **Epochs Completed**: 5 / 5 (Fully Trained)
     - **Final Step**: 543,278
     - **Precision**: Pure FP32
@@ -765,8 +788,38 @@ elif "Model Info" in nav or "Analytics" in nav or "About" in nav:
     - **Max Sequence Length**: 128 tokens
     - **Gradient Clipping**: 1.0
     - **Hardware**: Google Colab T4 GPU (15 GB VRAM)
-    - **Duration**: >1 week wall-clock across intermittent runs (6+ disconnects survived via 1,000-step checkpointing)
-    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines)
-    - **Model Size**: ~44M core / 105.6M total trainable parameters
+    - **Training Duration**: >1 week wall-clock across intermittent runs (6+ disconnects survived via 1,000-step checkpointing)
+    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines via 11 rule filters + semantic cleaning)
     - **BLEU**: 19.43 (AM→EN), 10.29 (EN→AM) on 10,000 test sentences
+    - **Stopping Verification**: Epoch 6 tested — no improvement in validation loss or 10k BLEU; fully annealed Epoch 5 selected.
+    """)
+
+elif "History" in nav:
+    st.markdown("## 🕘 Translation History")
+    if not st.session_state.history:
+        st.info("No translations yet. Go to Dashboard and translate a sentence to see it here.")
+    else:
+        for item in st.session_state.history[:20]:
+            st.markdown(f"**Source ({item.get('lang','en').upper()})**: {item['src']}  \n**Translation**: {item['tgt']}")
+
+elif "Settings" in nav:
+    st.markdown("## ⚙️ Settings")
+    st.markdown("""
+    - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am` (Hugging Face Hub)
+    - **Inference Device**: CPU (Streamlit Cloud)
+    - **Decoding Strategy**: Greedy argmax with special-token masking & EOS blocking for first 3 tokens
+    - **Max Decoding Length**: 128 tokens
+    - **UI Theme**: Nexus Light Blue / Dark Navy Sidebar
+    """)
+
+elif "About" in nav:
+    st.markdown("## ℹ️ About Nexus-NMT")
+    st.markdown("""
+    **Nexus-NMT** is a custom Transformer Neural Machine Translation system trained from scratch for **English ⇄ Amharic**.
+
+    - Built with PyTorch (`NexusNMT` in `model.py`)
+    - Shared 40K Byte-BPE tokenizer with `<2am>` and `<2en>` direction tags
+    - Trained on 2,897,258 cleaned parallel sentences on Google Colab T4 (FP32)
+    - Deployed on Streamlit Cloud with Hugging Face Hub weights (`samuel-nexus/nexus-nmt-en-am`)
+    - **Owner**: Samuel Gemechisa
     """)
