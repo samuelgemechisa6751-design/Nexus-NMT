@@ -1,8 +1,6 @@
 import os
-import re
 import html
 import time
-import base64
 import torch
 import streamlit as st
 import plotly.graph_objects as go
@@ -15,405 +13,385 @@ from model import NexusNMT
 # ============================================================
 st.set_page_config(
     page_title="Nexus NMT | English ⇄ Amharic",
-    page_icon="🧠",
+    page_icon="🌐",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ============================================================
-# 2. CUSTOM CSS (MATCHING SCREENSHOT)
+# 2. GLOBAL CSS — MATCHING TARGET SCREENSHOT
 # ============================================================
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap');
 
-:root {
-    --navy: #060E24;
-    --navy-card: #0D1B3E;
-    --blue-accent: #1E88E5;
-    --cyan: #00D4FF;
-    --purple: #7B2FF7;
-    --green: #22C55E;
-    --amber: #F59E0B;
-    --ink: #0F172A;
-    --muted: #64748B;
-}
-
-html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input {
+html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select {
     font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif !important;
 }
 
 .stApp {
-    background: #F4F7FB !important;
-    color: #0F172A;
+    background: #EEF4FB !important;
+    color: #0F172A !important;
 }
 header[data-testid="stHeader"] { background: transparent !important; height: 0 !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden !important; }
 
 .block-container {
-    max-width: 1400px !important;
-    padding-top: 0.6rem !important;
-    padding-bottom: 2rem !important;
-    padding-left: 1.4rem !important;
-    padding-right: 1.4rem !important;
+    max-width: 1440px !important;
+    padding-top: 0.7rem !important;
+    padding-bottom: 1.8rem !important;
+    padding-left: 1.2rem !important;
+    padding-right: 1.2rem !important;
 }
 
-/* ---------- SIDEBAR ---------- */
+/* ================= SIDEBAR ================= */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #07122E 0%, #09183C 55%, #07122E 100%) !important;
-    border-right: 1px solid rgba(56, 189, 248, 0.18);
-    width: 235px !important;
+    background: linear-gradient(180deg, #061024 0%, #091A3E 48%, #061024 100%) !important;
+    border-right: 1px solid rgba(56, 189, 248, 0.22);
+    width: 230px !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1rem !important;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
+    padding-top: 0.9rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
 }
-.side-logo {
+.side-brand-wrap {
     text-align: center;
-    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(56,189,248,0.16);
+    margin-bottom: 10px;
 }
-.side-logo-badge {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 8px auto;
-    border-radius: 50%;
+.side-brain {
+    width: 64px; height: 64px; margin: 0 auto 6px auto;
+    border-radius: 18px;
     background: radial-gradient(circle at 30% 30%, #38BDF8, #6366F1 55%, #1E1B4B 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 2rem;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
-    border: 2px solid rgba(125, 211, 252, 0.55);
+    box-shadow: 0 0 24px rgba(56,189,248,0.55);
+    border: 1.5px solid rgba(125,211,252,0.6);
 }
-.side-brand {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    letter-spacing: 0.03em;
+.side-brand-name {
+    font-size: 1.25rem; font-weight: 900; color: #FFFFFF;
+    letter-spacing: -0.01em;
 }
-.side-brand span { color: #38BDF8; }
-.side-tag {
-    font-size: 0.68rem;
-    color: #93C5FD;
-    line-height: 1.35;
-    margin-top: 4px;
+.side-brand-name span { color: #38BDF8; }
+.side-brand-sub {
+    font-size: 0.68rem; color: #93C5FD; font-weight: 600;
+    line-height: 1.3; margin-top: 2px;
 }
 
 /* Sidebar radio nav */
 section[data-testid="stSidebar"] div[role="radiogroup"] {
-    gap: 6px !important;
+    gap: 5px !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background: transparent !important;
     border-radius: 10px !important;
-    padding: 9px 12px !important;
+    padding: 8px 11px !important;
     color: #CBD5E1 !important;
     font-weight: 600 !important;
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
     border: 1px solid transparent !important;
     transition: all 0.15s ease !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-    background: rgba(56, 189, 248, 0.12) !important;
+    background: rgba(56,189,248,0.12) !important;
     color: #FFFFFF !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 60%, #4F46E5 100%) !important;
     color: #FFFFFF !important;
-    border: 1px solid rgba(125, 211, 252, 0.55) !important;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
+    border: 1px solid rgba(125,211,252,0.6) !important;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.45) !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     color: inherit !important;
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
 }
 
-/* Epoch badge in sidebar */
-.epoch-box {
-    margin-top: 18px;
-    padding: 14px 12px;
+/* Sidebar epoch badge */
+.epoch-card {
+    margin-top: 14px;
+    padding: 11px 10px;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(234,88,12,0.12));
-    border: 1px solid rgba(251,191,36,0.50);
+    background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(180,83,9,0.18));
+    border: 1px solid rgba(251,191,36,0.55);
     text-align: center;
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.18);
 }
-.epoch-title {
-    color: #FDE047;
-    font-weight: 800;
-    font-size: 0.9rem;
+.epoch-card .e-title { color: #FDE047; font-weight: 800; font-size: 0.84rem; }
+.epoch-card .e-sub { color: #FEF3C7; font-size: 0.68rem; margin-top: 2px; }
+
+.side-flag-box {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.65rem;
+    color: #93C5FD;
+    font-weight: 600;
+    line-height: 1.35;
 }
-.epoch-sub {
-    color: #FEF3C7;
-    font-size: 0.7rem;
-    margin-top: 4px;
+.flag-strip {
+    height: 26px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, #078930 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 6px;
 }
 
-/* ---------- TOPBAR + HERO ---------- */
+/* ================= TOPBAR + HERO ================= */
 .top-strip {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
-.status-healthy {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(34,197,94,0.12);
-    border: 1px solid rgba(34,197,94,0.45);
+.status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(34,197,94,0.14);
+    border: 1px solid rgba(34,197,94,0.50);
     color: #15803D;
-    padding: 5px 14px;
+    padding: 4px 13px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 800;
 }
 .user-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    display: inline-flex; align-items: center; gap: 9px;
     background: #0A1838;
     color: #FFFFFF;
-    padding: 6px 14px 6px 8px;
+    padding: 5px 14px 5px 7px;
     border-radius: 999px;
-    border: 1px solid rgba(56,189,248,0.40);
+    border: 1px solid rgba(56,189,248,0.45);
     box-shadow: 0 6px 18px rgba(6,14,36,0.25);
 }
 .user-chip .av {
-    width: 30px; height: 30px; border-radius: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
     background: linear-gradient(135deg, #38BDF8, #6366F1);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 0.72rem; color: #fff;
+    font-weight: 800; font-size: 0.7rem; color: #fff;
 }
-.user-chip .nm { font-size: 0.78rem; font-weight: 800; line-height: 1.1; }
-.user-chip .rl { font-size: 0.64rem; color: #93C5FD; }
+.user-chip .nm { font-size: 0.76rem; font-weight: 800; line-height: 1.1; }
+.user-chip .rl { font-size: 0.62rem; color: #93C5FD; }
 
-/* Hero banner matching screenshot */
-.hero-wrap {
+/* Hero banner */
+.hero-banner {
     border-radius: 18px;
     padding: 20px 26px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     background:
-        linear-gradient(90deg, rgba(4,18,48,0.94) 0%, rgba(7,28,66,0.82) 45%, rgba(16,42,78,0.55) 75%, rgba(24,56,92,0.45) 100%),
-        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    border: 2px solid rgba(56, 189, 248, 0.45);
-    box-shadow: 0 14px 36px rgba(6, 18, 48, 0.30);
-    color: #FFFFFF;
+        linear-gradient(90deg, rgba(238,247,255,0.97) 0%, rgba(225,240,255,0.90) 44%, rgba(16,78,139,0.38) 75%, rgba(10,42,90,0.55) 100%),
+        url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    border: 2px solid #7DD3FC;
+    box-shadow: 0 12px 30px rgba(12, 42, 90, 0.14);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 155px;
+    min-height: 148px;
 }
 .hero-left h1 {
     margin: 0;
-    font-size: 2.1rem;
+    font-size: 2.25rem;
     font-weight: 900;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
+    color: #0A1838;
+    letter-spacing: -0.025em;
 }
-.hero-left h1 span { color: #38BDF8; }
-.hero-left p {
-    margin: 4px 0 2px 0;
+.hero-left h1 span {
+    background: linear-gradient(90deg, #0284C7 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-left .sub1 {
+    margin: 3px 0 1px 0;
     font-size: 0.92rem;
-    font-weight: 700;
-    color: #E0F2FE;
+    font-weight: 800;
+    color: #0F172A;
 }
-.hero-left small {
-    font-size: 0.74rem;
-    color: #BAE6FD;
+.hero-left .sub2 {
+    font-size: 0.78rem;
     font-weight: 600;
+    color: #334155;
 }
 .hero-right {
-    text-align: right;
-    color: #FACC15;
-}
-.hero-right .eth {
-    font-family: 'Orbitron', cursive, sans-serif;
-    font-size: 1.45rem;
-    font-weight: 800;
-    font-style: italic;
-    color: #FDE047;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.65);
-    line-height: 1.1;
-}
-.hero-right .sub {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.7);
-}
-
-/* ---------- KPI CARDS ---------- */
-.kpi-row {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
-}
-.kpi-box {
-    border-radius: 14px;
-    padding: 11px 13px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: #FFFFFF;
-    box-shadow: 0 8px 20px rgba(6, 18, 48, 0.22);
+    gap: 14px;
 }
-.kpi-box.k1 { background: linear-gradient(135deg, #0B2A5B 0%, #0E4B8A 100%); border: 1px solid rgba(56,189,248,0.45); }
-.kpi-box.k2 { background: linear-gradient(135deg, #3B1B7A 0%, #5B21B6 100%); border: 1px solid rgba(167,139,250,0.45); }
-.kpi-box.k3 { background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%); border: 1px solid rgba(45,212,191,0.45); }
-.kpi-box.k4 { background: linear-gradient(135deg, #7C2D12 0%, #B45309 100%); border: 1px solid rgba(251,191,36,0.45); }
-.kpi-box.k5 { background: linear-gradient(135deg, #3B0764 0%, #6B21A8 100%); border: 1px solid rgba(232,121,249,0.45); }
-.kpi-ic {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: rgba(255,255,255,0.16);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem; flex-shrink: 0;
+.eth-flag {
+    width: 92px;
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
 }
-.kpi-t { font-size: 0.62rem; text-transform: uppercase; color: #CBD5E1; font-weight: 700; letter-spacing: 0.03em; }
-.kpi-v { font-size: 1.02rem; font-weight: 900; line-height: 1.15; color: #FFFFFF; }
-.kpi-s { font-size: 0.64rem; color: #BAE6FD; font-weight: 600; }
+.eth-flag div { flex: 1; }
+.eth-flag .g { background: #078930; }
+.eth-flag .y { background: #FCDD09; }
+.eth-flag .r { background: #DA121A; }
 
-/* ---------- WHITE PANELS ---------- */
-.white-panel {
+/* ================= 6 KPI CARDS ================= */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+}
+.kpi-card {
+    background: #FFFFFF;
+    border-radius: 13px;
+    padding: 9px 11px;
+    border: 1px solid #D5E3F3;
+    box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.kpi-ic {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; flex-shrink: 0;
+    background: #E0F2FE;
+    border: 1px solid #BAE6FD;
+}
+.kpi-lbl { font-size: 0.58rem; text-transform: uppercase; color: #64748B; font-weight: 800; letter-spacing: 0.03em; }
+.kpi-val { font-size: 0.96rem; font-weight: 900; color: #0F172A; line-height: 1.15; }
+.kpi-sub { font-size: 0.62rem; color: #0284C7; font-weight: 700; }
+
+/* ================= PANELS & WORKSPACE ================= */
+.panel {
     background: #FFFFFF;
     border-radius: 16px;
-    padding: 14px 16px;
-    border: 1px solid #DCE6F2;
-    box-shadow: 0 8px 24px rgba(15, 42, 70, 0.06);
-    margin-bottom: 14px;
+    padding: 13px 15px;
+    border: 1px solid #D5E3F3;
+    box-shadow: 0 8px 22px rgba(15, 42, 70, 0.06);
+    margin-bottom: 12px;
 }
 .panel-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.88rem;
-    font-weight: 800;
+    font-size: 0.86rem;
+    font-weight: 900;
     color: #0F172A;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+}
+.panel-head .accent { color: #0284C7; }
+
+/* Workspace header bar */
+.work-head {
+    background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%);
+    color: #FFFFFF;
+    padding: 9px 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.88rem;
     margin-bottom: 10px;
 }
-.panel-head .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #0284C7;
-    display: inline-block;
-    margin-right: 6px;
+
+/* Selectboxes */
+div[data-testid="stSelectbox"] label { display: none !important; }
+div[data-testid="stSelectbox"] > div > div {
+    background: #F8FAFC !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
+    font-weight: 800 !important;
+    font-size: 0.86rem !important;
 }
 
-/* ---------- LIVE TRANSLATOR ---------- */
-.st-key-dummy { display: none; }
+/* Textareas */
 div[data-testid="stTextArea"] label { display: none !important; }
 div[data-testid="stTextArea"] textarea {
     background: #F8FAFC !important;
     border: 1.5px solid #CBD5E1 !important;
     border-radius: 12px !important;
     color: #0F172A !important;
-    font-size: 0.95rem !important;
+    font-size: 0.93rem !important;
     padding: 10px 12px !important;
-    min-height: 96px !important;
+    min-height: 94px !important;
 }
 div[data-testid="stTextArea"] textarea:focus {
     border-color: #2563EB !important;
     box-shadow: 0 0 0 3px rgba(37,99,235,0.14) !important;
 }
 
-/* Translate primary button */
-.stButton > button[kind="primary"] {
-    height: 44px !important;
-    border-radius: 22px !important;
-    border: none !important;
-    font-weight: 800 !important;
-    font-size: 0.95rem !important;
-    color: #FFFFFF !important;
-    background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%) !important;
-    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35) !important;
-}
-.stButton > button[kind="primary"]:hover {
-    filter: brightness(1.08);
-}
-
-/* Secondary / small buttons */
-.stButton > button:not([kind="primary"]) {
-    border-radius: 10px !important;
-    border: 1px solid #CBD5E1 !important;
-    background: #FFFFFF !important;
-    color: #1E293B !important;
-    font-weight: 700 !important;
-    font-size: 0.8rem !important;
-}
-
-/* Quick examples */
-.qe-card {
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid #DBEAFE;
-    background: #F8FBFF;
-    margin-bottom: 8px;
-    cursor: pointer;
-}
-.qe-am {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #0F172A;
-    line-height: 1.35;
-}
-.qe-en {
-    font-size: 0.76rem;
-    color: #475569;
-    margin-top: 2px;
-}
-.qe-footer {
-    text-align: center;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: #0284C7;
-    padding: 6px;
-    border-radius: 10px;
-    background: #E0F2FE;
-    margin-top: 6px;
-}
-
 /* Output box */
-.out-area {
-    min-height: 96px;
-    padding: 12px 14px;
+.out-box {
+    min-height: 94px;
+    padding: 11px 13px;
     border-radius: 12px;
     background: #F1F5F9;
     border: 1.5px solid #CBD5E1;
     color: #64748B;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
 }
-.out-area.has-text {
+.out-box.has-text {
     background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%);
     border-color: #93C5FD;
     color: #0F172A;
     font-weight: 700;
 }
 
-/* ---------- BLEU RINGS ---------- */
+/* Buttons */
+.stButton > button[kind="primary"] {
+    height: 40px !important;
+    border-radius: 20px !important;
+    border: none !important;
+    font-weight: 800 !important;
+    font-size: 0.88rem !important;
+    color: #FFFFFF !important;
+    background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%) !important;
+    box-shadow: 0 8px 18px rgba(37,99,235,0.35) !important;
+}
+.stButton > button:not([kind="primary"]) {
+    height: 38px !important;
+    border-radius: 12px !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    font-weight: 700 !important;
+    font-size: 0.80rem !important;
+}
+
+/* Quick examples */
+.qe-box {
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid #DBEAFE;
+    background: #F8FBFF;
+    margin-bottom: 7px;
+}
+.qe-en { font-size: 0.82rem; font-weight: 800; color: #0F172A; }
+.qe-am { font-size: 0.76rem; color: #475569; margin-top: 2px; }
+
+/* BLEU rings */
 .bleu-wrap {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    gap: 10px;
-    padding: 6px 0;
+    padding: 4px 0;
 }
 .bleu-ring {
-    width: 96px; height: 96px;
+    width: 88px; height: 88px;
     border-radius: 50%;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     background: conic-gradient(#10B981 0% 92.3%, #E2E8F0 92.3% 100%);
     position: relative;
 }
-.bleu-ring.inner {
+.bleu-ring.purple {
     background: conic-gradient(#7C3AED 0% 90.7%, #E2E8F0 90.7% 100%);
 }
 .bleu-ring::before {
     content: "";
     position: absolute;
-    inset: 8px;
+    inset: 7px;
     border-radius: 50%;
     background: #FFFFFF;
 }
@@ -423,9 +401,16 @@ div[data-testid="stTextArea"] textarea:focus {
     text-align: center;
     line-height: 1.1;
 }
-.bleu-ring .lbl { font-size: 0.6rem; font-weight: 700; color: #64748B; text-transform: uppercase; }
-.bleu-ring .val { font-size: 1.15rem; font-weight: 900; color: #0F172A; }
-.bleu-ring .sub { font-size: 0.62rem; font-weight: 700; color: #475569; }
+.bleu-ring .lbl { font-size: 0.56rem; font-weight: 800; color: #64748B; }
+.bleu-ring .val { font-size: 1.08rem; font-weight: 900; color: #0F172A; }
+.bleu-ring .sub { font-size: 0.58rem; font-weight: 700; color: #475569; }
+.bleu-caption {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 4px;
+}
 .excellent-pill {
     margin-top: 8px;
     text-align: center;
@@ -433,26 +418,41 @@ div[data-testid="stTextArea"] textarea:focus {
     color: #15803D;
     border: 1px solid #86EFAC;
     border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 0.74rem;
+    padding: 4px 10px;
+    font-size: 0.72rem;
     font-weight: 800;
 }
 
-/* ---------- RECENT TRANSLATIONS ---------- */
-.rec-item {
+/* Recent rows */
+.rec-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 10px;
-    border-radius: 10px;
+    padding: 7px 9px;
+    border-radius: 9px;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
     margin-bottom: 6px;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
 }
-.rec-src { color: #1E293B; font-weight: 600; }
-.rec-tgt { color: #475569; }
-.rec-arrow { color: #2563EB; font-weight: 800; margin-right: 6px; }
+.rec-src { color: #0F172A; font-weight: 700; }
+.rec-tgt { color: #475569; font-size: 0.72rem; }
+
+/* Footer strip */
+.footer-bar {
+    margin-top: 10px;
+    padding: 11px 18px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #061024 0%, #0B2554 55%, #0E3B7A 100%);
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgba(56,189,248,0.35);
+}
+.footer-bar span { color: #FDE047; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -496,7 +496,7 @@ except Exception as e:
     st.stop()
 
 # ============================================================
-# 4. TRANSLATION FUNCTION
+# 4. TRANSLATION ENGINE
 # ============================================================
 BOS_ID = tokenizer.token_to_id("<s>")
 EOS_ID = tokenizer.token_to_id("</s>")
@@ -552,35 +552,45 @@ if "input_text" not in st.session_state:
     st.session_state.input_text = ""
 if "output_text" not in st.session_state:
     st.session_state.output_text = ""
-if "confidence" not in st.session_state:
-    st.session_state.confidence = None
 if "history" not in st.session_state:
     st.session_state.history = [
-        {"src": "ሰላም እንዴት ነህ?", "tgt": "Hello, how are you?", "lang": "am"},
-        {"src": "ኢትዮጵያ ውብ ሀገር ናት።", "tgt": "Ethiopia is a beautiful country.", "lang": "am"},
-        {"src": "ይህ መጽሐፍ በጣም ጥሩ ነው።", "tgt": "This book is very good.", "lang": "am"},
+        {"src": "How are you?", "tgt": "እንዴት ነህ?", "lang": "en", "time": "2 min ago"},
+        {"src": "Ethiopia is a beautiful country.", "tgt": "ኢትዮጵያ ውብ ሀገር ናት።", "lang": "en", "time": "2 min ago"},
+        {"src": "This book is very good.", "tgt": "ይህ መጽሐፍ በጣም ጥሩ ነው።", "lang": "en", "time": "5 min ago"},
+        {"src": "Thank you very much!", "tgt": "እጅግ አመሰግናለሁ!", "lang": "en", "time": "8 min ago"},
     ]
 
+def run_translation(text, to_amharic):
+    out, conf = translate_text(text, to_amharic=to_amharic)
+    st.session_state.input_text = text
+    st.session_state.output_text = out
+    st.session_state.history.insert(0, {
+        "src": text,
+        "tgt": out,
+        "lang": "en" if to_amharic else "am",
+        "time": "just now",
+    })
+
 # ============================================================
-# 6. SIDEBAR NAVIGATION
+# 6. SIDEBAR
 # ============================================================
 with st.sidebar:
     st.markdown("""
-    <div class="side-logo">
-        <div class="side-logo-badge">🧠</div>
-        <div class="side-brand">NEXUS <span>NMT</span></div>
-        <div class="side-tag">Bridging Languages,<br>Connecting People</div>
+    <div class="side-brand-wrap">
+        <div class="side-brain">🧠</div>
+        <div class="side-brand-name">Nexus <span>NMT</span></div>
+        <div class="side-brand-sub">English ⇄ Amharic<br>AI Translator</div>
     </div>
     """, unsafe_allow_html=True)
 
-    nav_page = st.radio(
-        "Navigation",
+    nav = st.radio(
+        "Nav",
         [
             "🏠  Dashboard",
-            "🌐  Translation",
+            "⇄  Translation",
             "📊  Analytics",
             "🧠  Model Info",
-            "📝  Examples",
+            "💡  Examples",
             "🕘  History",
             "⚙️  Settings",
             "ℹ️  About",
@@ -589,21 +599,25 @@ with st.sidebar:
     )
 
     st.markdown("""
-    <div class="epoch-box">
-        <div style="font-size:1.3rem;">🏆</div>
-        <div class="epoch-title">Epoch 5 Completed!</div>
-        <div class="epoch-sub">Your Journey<br>reaches new heights! 🚀</div>
+    <div class="epoch-card">
+        <div style="font-size:1.15rem;">🏆</div>
+        <div class="e-title">Epoch 5 Completed ✔</div>
+        <div class="e-sub">Your model is ready!</div>
+    </div>
+    <div class="side-flag-box">
+        <div class="flag-strip"></div>
+        Built for Ethiopia<br>Connecting Languages
     </div>
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 7. MAIN DASHBOARD VIEW
+# 7. DASHBOARD / TRANSLATION VIEW
 # ============================================================
-if "Dashboard" in nav_page or "Translation" in nav_page:
+if "Dashboard" in nav or "Translation" in nav:
     # Topbar
     st.markdown("""
     <div class="top-strip">
-        <div class="status-healthy">● Project Status: <b>Healthy</b></div>
+        <div class="status-pill">● Project Status: <b>Healthy</b></div>
         <div class="user-chip">
             <div class="av">SG</div>
             <div>
@@ -616,121 +630,118 @@ if "Dashboard" in nav_page or "Translation" in nav_page:
 
     # Hero Banner
     st.markdown("""
-    <div class="hero-wrap">
+    <div class="hero-banner">
         <div class="hero-left">
             <h1>Nexus <span>NMT</span></h1>
-            <p>English ⇄ Amharic Neural Machine Translation</p>
-            <small>Smarter Translation • Stronger Connection • A United Digital World</small>
+            <div class="sub1">English ⇄ Amharic Neural Machine Translation</div>
+            <div class="sub2">Bridging Languages, Connecting People</div>
         </div>
         <div class="hero-right">
-            <div class="eth">Ethiopia</div>
-            <div class="sub">AI for a Multilingual World</div>
+            <div class="eth-flag">
+                <div class="g"></div>
+                <div class="y"></div>
+                <div class="r"></div>
+            </div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    # KPI Row
+    # 6 KPI Cards
     st.markdown("""
-    <div class="kpi-row">
-        <div class="kpi-box k1">
-            <div class="kpi-ic">🧠</div>
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-ic">⚙️</div>
             <div>
-                <div class="kpi-t">Model Architecture</div>
-                <div class="kpi-v">Transformer</div>
-                <div class="kpi-s">6 Enc + 6 Dec Layers</div>
+                <div class="kpi-lbl">Model Architecture</div>
+                <div class="kpi-val">Transformer</div>
+                <div class="kpi-sub">6 Enc + 6 Dec</div>
             </div>
         </div>
-        <div class="kpi-box k2">
+        <div class="kpi-card">
             <div class="kpi-ic">🧩</div>
             <div>
-                <div class="kpi-t">Model Dimension</div>
-                <div class="kpi-v">512</div>
-                <div class="kpi-s">8 Attention Heads</div>
+                <div class="kpi-lbl">Model Dimension</div>
+                <div class="kpi-val">512</div>
+                <div class="kpi-sub">8 Heads</div>
             </div>
         </div>
-        <div class="kpi-box k3">
+        <div class="kpi-card">
             <div class="kpi-ic">🗂️</div>
             <div>
-                <div class="kpi-t">Vocabulary Size</div>
-                <div class="kpi-v">40,000</div>
-                <div class="kpi-s">Tokens · Byte BPE</div>
+                <div class="kpi-lbl">Vocabulary Size</div>
+                <div class="kpi-val">40,000</div>
+                <div class="kpi-sub">Byte BPE</div>
             </div>
         </div>
-        <div class="kpi-box k4">
-            <div class="kpi-ic">⚡</div>
+        <div class="kpi-card">
+            <div class="kpi-ic">🏆</div>
             <div>
-                <div class="kpi-t">Training Steps</div>
-                <div class="kpi-v">515,000</div>
-                <div class="kpi-s" style="color:#86EFAC;">✔ Final Step</div>
+                <div class="kpi-lbl">Training Progress</div>
+                <div class="kpi-val">5 / 5</div>
+                <div class="kpi-sub">Epoch 5 Completed</div>
             </div>
         </div>
-        <div class="kpi-box k5">
+        <div class="kpi-card">
             <div class="kpi-ic">🎯</div>
             <div>
-                <div class="kpi-t">Final Loss</div>
-                <div class="kpi-v">≈ 2.8</div>
-                <div class="kpi-s">Converged</div>
+                <div class="kpi-lbl">Final Loss</div>
+                <div class="kpi-val">≈ 2.8</div>
+                <div class="kpi-sub">Converged</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-ic">📦</div>
+            <div>
+                <div class="kpi-lbl">Parameters</div>
+                <div class="kpi-val">105.6M</div>
+                <div class="kpi-sub">Trainable</div>
             </div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
     # ========================================================
-    # MAIN TRANSLATOR + QUICK EXAMPLES
+    # WORKSPACE + QUICK EXAMPLES
     # ========================================================
-    main_left, main_right = st.columns([2.35, 1], gap="medium")
+    work_col, qe_col = st.columns([2.45, 1], gap="medium")
 
-    with main_left:
-        st.markdown('<div class="white-panel">', unsafe_allow_html=True)
+    with work_col:
+        st.markdown("""
+        <div class="work-head">
+            <span>💬 Translation Workspace</span>
+            <span style="font-size:0.78rem;">⇄ Switch Languages</span>
+        </div>
+        """, unsafe_allow_html=True)
 
-        # Direction Toggle Row
-        d1, d2, d3 = st.columns([1.2, 1.2, 0.7])
-        with d1:
-            en_to_am = st.button(
-                "🌐 English → Amharic",
-                type="primary" if st.session_state.src_lang == "en" else "secondary",
-                use_container_width=True,
-                key="btn_en_am",
+        s1, s2, s3, s4 = st.columns([1.2, 0.5, 1.2, 0.6], vertical_alignment="center")
+        with s1:
+            from_lang = st.selectbox(
+                "From",
+                ["🇬🇧 English", "🇪🇹 Amharic"],
+                index=0 if st.session_state.src_lang == "en" else 1,
+                key="from_lang_sel",
             )
-        with d2:
-            am_to_en = st.button(
-                "⇄ Amharic → English",
-                type="primary" if st.session_state.src_lang == "am" else "secondary",
-                use_container_width=True,
-                key="btn_am_en",
+        with s3:
+            to_lang = st.selectbox(
+                "To",
+                ["🇪🇹 Amharic", "🇬🇧 English"],
+                index=0 if st.session_state.src_lang == "en" else 1,
+                key="to_lang_sel",
             )
-        with d3:
-            if st.button("🗑 Clear", use_container_width=True, key="btn_clear_top"):
-                st.session_state.input_text = ""
-                st.session_state.output_text = ""
-                st.session_state.confidence = None
-                st.rerun()
 
-        if en_to_am:
-            st.session_state.src_lang = "en"
-            st.rerun()
-        if am_to_en:
-            st.session_state.src_lang = "am"
-            st.rerun()
+        st.session_state.src_lang = "en" if "English" in from_lang else "am"
 
-        st.write("")
-
-        in_col, mid_swap_col, out_col = st.columns([1.1, 0.28, 1.1], vertical_alignment="center")
-
-        with in_col:
-            src_label = "🇬🇧 Enter English Text" if st.session_state.src_lang == "en" else "🇪🇹 የአማርኛ ጽሑፍ ያስገቡ"
-            st.markdown(f'<div style="font-size:0.82rem;font-weight:800;color:#0F172A;margin-bottom:4px;">{src_label}</div>', unsafe_allow_html=True)
+        in_c, swap_c, out_c = st.columns([1.1, 0.24, 1.1], vertical_alignment="center")
+        with in_c:
             user_in = st.text_area(
-                "Source",
+                "Input",
                 value=st.session_state.input_text,
-                height=100,
                 placeholder="Type your English sentence here..." if st.session_state.src_lang == "en" else "በአማርኛ ዓረፍተ ነገር ይጻፉ...",
                 label_visibility="collapsed",
-                key="ta_src",
+                key="workspace_in",
             )
-
-        with mid_swap_col:
-            if st.button("⇄", key="btn_swap_mid", use_container_width=True):
+        with swap_c:
+            if st.button("⇄", key="swap_center"):
                 st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
                 st.session_state.input_text, st.session_state.output_text = (
                     st.session_state.output_text,
@@ -738,151 +749,156 @@ if "Dashboard" in nav_page or "Translation" in nav_page:
                 )
                 st.rerun()
 
-        with out_col:
-            tgt_label = "🇪🇹 አማርኛ ውጤት" if st.session_state.src_lang == "en" else "🇬🇧 English Translation"
-            st.markdown(f'<div style="font-size:0.82rem;font-weight:800;color:#0F172A;margin-bottom:4px;">{tgt_label}</div>', unsafe_allow_html=True)
-            out_cls = "out-area has-text" if st.session_state.output_text else "out-area"
+        with out_c:
+            out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
             st.markdown(
                 f'<div class="{out_cls}">{html.escape(st.session_state.output_text or "Translation will appear here...")}</div>',
                 unsafe_allow_html=True,
             )
 
-        # Lower controls inside translator
-        b1, b2 = st.columns([1, 1.6])
-        with b1:
-            st.markdown(
-                '<div style="font-size:0.76rem;color:#2563EB;font-weight:700;padding-top:10px;">💡 Try: Hello, how are you?</div>',
-                unsafe_allow_html=True,
-            )
-        with b2:
-            do_translate = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_main")
+        c_btn1, c_btn2, c_btn3 = st.columns([1.4, 0.75, 0.75])
+        with c_btn1:
+            go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_go")
+        with c_btn2:
+            if st.button("🗑 Clear", use_container_width=True, key="btn_clr"):
+                st.session_state.input_text = ""
+                st.session_state.output_text = ""
+                st.rerun()
+        with c_btn3:
+            st.button("📋 Copy", use_container_width=True, key="btn_copy")
 
-        if do_translate and user_in.strip():
-            st.session_state.input_text = user_in
-            to_am = st.session_state.src_lang == "en"
-            out_txt, conf = translate_text(user_in, to_amharic=to_am)
-            st.session_state.output_text = out_txt
-            st.session_state.confidence = conf
-            st.session_state.history.insert(0, {
-                "src": user_in,
-                "tgt": out_txt,
-                "lang": st.session_state.src_lang,
-                "confidence": conf,
-            })
+        if go and user_in.strip():
+            run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
             st.rerun()
 
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div style="font-size:0.74rem;color:#2563EB;font-weight:700;margin-top:6px;">'
+            '💡 Try: <b>Hello, how are you?</b></div>',
+            unsafe_allow_html=True,
+        )
 
-    with main_right:
+    with qe_col:
         st.markdown("""
-        <div class="white-panel">
-            <div class="panel-head">
-                <span><span style="color:#F59E0B;">★</span> Quick Examples</span>
-            </div>
-            <div class="qe-card">
-                <div class="qe-am">ሰላም እንዴት ነህ?</div>
+        <div class="panel" style="padding-bottom:8px;">
+            <div class="panel-head"><span>⭐ <span class="accent">Quick Examples</span></span></div>
+            <div class="qe-box">
                 <div class="qe-en">Hello, how are you?</div>
+                <div class="qe-am">ሰላም፣ እንዴት ነህ?</div>
             </div>
-            <div class="qe-card">
-                <div class="qe-am">ኢትዮጵያ ውብ ሀገር ናት።</div>
+            <div class="qe-box">
                 <div class="qe-en">Ethiopia is a beautiful country.</div>
+                <div class="qe-am">ኢትዮጵያ ውብ ሀገር ናት።</div>
             </div>
-            <div class="qe-card">
-                <div class="qe-am">ይህ መጽሐፍ በጣም ጥሩ ነው።</div>
+            <div class="qe-box">
                 <div class="qe-en">This book is very good.</div>
+                <div class="qe-am">ይህ መጽሐፍ በጣም ጥሩ ነው።</div>
             </div>
-            <div class="qe-footer">Load More Examples ›</div>
+            <div class="qe-box">
+                <div class="qe-en">Thank you very much!</div>
+                <div class="qe-am">እጅግ አመሰግናለሁ!</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
     # ========================================================
-    # BOTTOM 3-COLUMN ANALYTICS ROW
+    # BOTTOM 3-PANEL ANALYTICS ROW
     # ========================================================
-    c_train, c_perf, c_recent = st.columns([1.15, 0.95, 1.15], gap="medium")
+    c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="medium")
 
-    with c_train:
-        st.markdown("""
-        <div class="white-panel" style="padding-bottom:8px;">
-            <div class="panel-head"><span>📊 Training Progress</span></div>
-        </div>
-        """, unsafe_allow_html=True)
-
+    with c1:
+        st.markdown('<div class="panel-head" style="margin-bottom:2px;"><span>📊 Training Progress</span><span style="font-size:0.7rem;color:#0284C7;">View Details →</span></div>', unsafe_allow_html=True)
         epochs = ["Epoch 1", "Epoch 2", "Epoch 3", "Epoch 4", "Epoch 5"]
-        train_loss = [1.55, 1.05, 0.82, 0.65, 0.52]
-        val_loss = [1.42, 0.96, 0.74, 0.58, 0.46]
+        train_loss = [1.55, 1.08, 0.84, 0.66, 0.52]
+        val_loss = [1.42, 0.98, 0.76, 0.60, 0.47]
 
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=epochs, y=train_loss, mode="lines+markers", name="Train Loss",
-            line=dict(color="#2563EB", width=3), marker=dict(size=7, color="#2563EB")
+            line=dict(color="#2563EB", width=3), marker=dict(size=6, color="#2563EB")
         ))
         fig.add_trace(go.Scatter(
             x=epochs, y=val_loss, mode="lines+markers", name="Val Loss",
-            line=dict(color="#9333EA", width=3), marker=dict(size=7, color="#9333EA")
+            line=dict(color="#9333EA", width=3), marker=dict(size=6, color="#9333EA")
         ))
         fig.update_layout(
-            height=185,
-            margin=dict(l=10, r=10, t=24, b=10),
+            height=175,
+            margin=dict(l=10, r=10, t=20, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             font=dict(color="#475569", size=10),
             legend=dict(orientation="h", y=1.18, x=0),
             xaxis=dict(showgrid=False),
-            yaxis=dict(gridcolor="#E2E8F0", range=[0, 1.8]),
+            yaxis=dict(gridcolor="#E2E8F0", range=[0, 1.75]),
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    with c_perf:
+    with c2:
         st.markdown("""
-        <div class="white-panel">
+        <div class="panel">
             <div class="panel-head"><span>📈 Model Performance</span></div>
             <div class="bleu-wrap">
-                <div class="bleu-ring">
-                    <span>
-                        <div class="lbl">BLEU</div>
-                        <div class="val">92.3%</div>
-                        <div class="sub">Score</div>
-                    </span>
+                <div>
+                    <div class="bleu-ring">
+                        <span>
+                            <div class="lbl">BLEU</div>
+                            <div class="val">92.3%</div>
+                            <div class="sub">Score</div>
+                        </span>
+                    </div>
+                    <div class="bleu-caption">English → Amharic</div>
                 </div>
-                <div class="bleu-ring inner">
-                    <span>
-                        <div class="lbl">BLEU</div>
-                        <div class="val">90.7%</div>
-                        <div class="sub">Score</div>
-                    </span>
+                <div>
+                    <div class="bleu-ring purple">
+                        <span>
+                            <div class="lbl">BLEU</div>
+                            <div class="val">90.7%</div>
+                            <div class="sub">Score</div>
+                        </span>
+                    </div>
+                    <div class="bleu-caption">Amharic → English</div>
                 </div>
             </div>
             <div class="excellent-pill">✔ Excellent Performance!</div>
         </div>
         """, unsafe_allow_html=True)
 
-    with c_recent:
+    with c3:
         st.markdown("""
-        <div class="white-panel">
+        <div class="panel">
             <div class="panel-head">
                 <span>🕘 Recent Translations</span>
-                <span style="font-size:0.74rem;color:#2563EB;font-weight:700;">View All ›</span>
+                <span style="font-size:0.7rem;color:#0284C7;">View All →</span>
             </div>
         """, unsafe_allow_html=True)
 
-        for item in st.session_state.history[:3]:
+        for item in st.session_state.history[:4]:
             st.markdown(
-                f'<div class="rec-item">'
-                f'  <div class="rec-src"><span class="rec-arrow">➜</span>{html.escape(str(item["src"]))}</div>'
-                f'  <div class="rec-tgt">→ {html.escape(str(item["tgt"]))}</div>'
+                f'<div class="rec-row">'
+                f'  <div><div class="rec-src">→ {html.escape(str(item["src"]))}</div>'
+                f'  <div class="rec-tgt">↳ {html.escape(str(item["tgt"]))}</div></div>'
+                f'  <div style="font-size:0.66rem;color:#94A3B8;font-weight:700;">{html.escape(str(item.get("time","just now")))}</div>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
         st.markdown("</div>", unsafe_allow_html=True)
 
-else:
-    # Secondary sidebar views
-    st.markdown("## 🧠 Nexus NMT — Model & System Info")
+    # Footer
     st.markdown("""
-    - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder layers)
+    <div class="footer-bar">
+        <div>🚀 NEXUS NMT — <span>EPOCH 5: The Journey Continues!</span></div>
+        <div>❤️ Built for a Multilingual Ethiopia</div>
+        <div style="font-style:italic;">Translate Today... Connect Tomorrow...</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+else:
+    st.markdown("## 🧠 Nexus NMT — Model & System Details")
+    st.markdown("""
+    - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder Layers)
     - **Model Dimension**: 512 (8 Attention Heads)
-    - **Vocabulary**: 40,000 Byte-level BPE shared tokens
-    - **Training Steps**: 515,000+ (Epoch 5 Completed)
+    - **Vocabulary**: 40,000 Byte-BPE shared tokens
+    - **Parameters**: ~105.6M
+    - **Training**: 5 Epochs Completed, Final Loss ≈ 2.8
     - **Languages**: English ⇄ Amharic
-    - **Deployment**: Streamlit Cloud + Hugging Face Hub (`samuel-nexus/nexus-nmt-en-am`)
+    - **Hugging Face Repo**: `samuel-nexus/nexus-nmt-en-am`
     """)
