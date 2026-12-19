@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. MONOLITHIC MOCKUP CSS
+# 2. CSS — FIXED FOR STREAMLIT DOM
 # ============================================================
 st.markdown("""
 <style>
@@ -28,7 +28,7 @@ html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select
 }
 .stApp {
     background:
-        radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.15), transparent 55%),
+        radial-gradient(900px 480px at 90% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
         radial-gradient(700px 420px at 8% 100%, rgba(124, 58, 237, 0.10), transparent 55%),
         #EAF3FC !important;
     color: #0F172A !important;
@@ -43,15 +43,13 @@ header[data-testid="stHeader"] { background: transparent !important; height: 0 !
     padding-right: 0.85rem !important;
 }
 
-/* ================= FORCE DARK BLUE SIDEBAR ================= */
+/* ================= SIDEBAR ================= */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #061A3A 0%, #082452 52%, #051634 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
     width: 215px !important;
     min-width: 215px !important;
     display: block !important;
-    visibility: visible !important;
-    transform: none !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
     padding-top: 0.55rem !important;
@@ -72,11 +70,14 @@ section[data-testid="stSidebar"] > div:first-child {
 .side-brand-name span { color: #38BDF8; }
 .side-brand-sub { font-size: 0.58rem; color: #93C5FD; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-/* Hide default radio circles */
-section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
-section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+/* Hide radio circle in sidebar */
+section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] {
     display: none !important;
 }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+    display: none !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background: transparent !important;
     border-radius: 9px !important;
@@ -85,10 +86,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {
     font-weight: 600 !important;
     font-size: 0.74rem !important;
     border: 1px solid transparent !important;
-}
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-    background: rgba(56, 189, 248, 0.14) !important;
-    color: #FFFFFF !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
@@ -141,12 +138,12 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
 .user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* ================= HERO BANNER (MESKEL SQUARE) ================= */
+/* ================= HERO BANNER ================= */
 .hero-banner {
     border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
     background:
         linear-gradient(90deg, rgba(240, 249, 255, 0.94) 0%, rgba(220, 241, 255, 0.80) 38%, rgba(255, 255, 255, 0.10) 68%, rgba(255, 255, 255, 0.05) 100%),
-        url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
@@ -185,12 +182,24 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .kpi-val { font-size: 0.85rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
 .kpi-sub { font-size: 0.54rem; color: #0284C7; font-weight: 700; }
 
-/* ================= WORKSPACE CARD ================= */
-.ws-card {
-    background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
-    border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
-    margin-bottom: 7px;
+/* ================= KEYED CONTAINERS AS CARDS ================= */
+div.st-key-ws_card {
+    background: #FFFFFF !important;
+    border-radius: 15px !important;
+    padding: 9px 11px !important;
+    border: 1.5px solid #CFE1F5 !important;
+    box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
+    margin-bottom: 7px !important;
 }
+div.st-key-qe_card {
+    background: #FFFFFF !important;
+    border-radius: 15px !important;
+    padding: 9px 11px !important;
+    border: 1.5px solid #CFE1F5 !important;
+    box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
+    margin-bottom: 7px !important;
+}
+
 .box-label { font-size: 0.72rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }
 div[data-testid="stTextArea"] label { display: none !important; }
 div[data-testid="stTextArea"] textarea {
@@ -211,7 +220,7 @@ div[data-testid="stTextArea"] textarea {
 .char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
 
 /* Circular gradient swap button */
-div[class*="st-key-swap_center_btn"] button {
+div.st-key-swap_center_btn button {
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
@@ -224,7 +233,6 @@ div[class*="st-key-swap_center_btn"] button {
     font-weight: 900 !important;
     box-shadow: 0 6px 14px rgba(99, 102, 241, 0.48) !important;
     margin: 0 auto !important;
-    display: block !important;
 }
 
 .stButton > button[kind="primary"] {
@@ -239,12 +247,7 @@ div[class*="st-key-swap_center_btn"] button {
     color: #1E293B !important; font-weight: 700 !important; font-size: 0.72rem !important;
 }
 
-/* ================= QUICK EXAMPLES ================= */
-.qe-card {
-    background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
-    border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
-    margin-bottom: 7px;
-}
+/* Quick Examples */
 .qe-box {
     padding: 5px 7px; border-radius: 8px; border: 1px solid #DBEAFE;
     background: #F8FBFF; margin-bottom: 4px;
@@ -258,11 +261,11 @@ div[class*="st-key-swap_center_btn"] button {
     background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 3px;
 }
 
-/* ================= BOTTOM 3 CARDS ================= */
+/* Bottom cards */
 .bottom-card {
     background: #FFFFFF; border-radius: 13px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
-    height: 200px;
+    height: 196px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
@@ -270,11 +273,11 @@ div[class*="st-key-swap_center_btn"] button {
     display: flex; justify-content: space-between; align-items: center;
 }
 .bc-head span.link { font-size: 0.58rem; color: #7DD3FC; font-weight: 700; }
-.bc-body { padding: 5px 7px; }
+.bc-body { padding: 4px 7px; }
 
 .bleu-row { display: flex; justify-content: space-around; align-items: center; padding: 2px 0; }
 .bleu-ring {
-    width: 76px; height: 76px; border-radius: 50%;
+    width: 74px; height: 74px; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: conic-gradient(#0284C7 0% 78%, #E2E8F0 78% 100%);
     position: relative;
@@ -283,19 +286,19 @@ div[class*="st-key-swap_center_btn"] button {
 .bleu-ring::before {
     content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #FFFFFF;
 }
-.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.06; }
-.bleu-ring .val { font-size: 0.90rem; font-weight: 900; color: #0F172A; }
-.bleu-ring .lbl { font-size: 0.44rem; font-weight: 800; color: #64748B; }
+.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.05; }
+.bleu-ring .val { font-size: 0.88rem; font-weight: 900; color: #0F172A; }
+.bleu-ring .lbl { font-size: 0.42rem; font-weight: 800; color: #64748B; }
 .excellent-pill {
     margin-top: 3px; text-align: center; background: #DCFCE7; color: #15803D;
     border: 1px solid #86EFAC; border-radius: 7px; padding: 3px;
-    font-size: 0.58rem; font-weight: 800; line-height: 1.18;
+    font-size: 0.56rem; font-weight: 800; line-height: 1.16;
 }
 
 .det-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 3px 6px; border-radius: 6px; background: #F8FAFC;
-    border: 1px solid #E2E8F0; margin-bottom: 3px; font-size: 0.62rem;
+    border: 1px solid #E2E8F0; margin-bottom: 2.5px; font-size: 0.60rem;
 }
 .det-k { color: #475569; font-weight: 700; }
 .det-v { color: #0F172A; font-weight: 900; }
@@ -523,72 +526,69 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     work_col, qe_col = st.columns([2.35, 1], gap="small")
 
     with work_col:
-        st.markdown('<div class="ws-card">', unsafe_allow_html=True)
+        with st.container(key="ws_card"):
+            d1, d2, _ = st.columns([1.1, 1.15, 1.75])
+            with d1:
+                if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
+                    st.session_state.src_lang = "en"
+                    st.rerun()
+            with d2:
+                if st.button("⇄ Amharic → English", type="primary" if st.session_state.src_lang == "am" else "secondary", use_container_width=True, key="dir_am_en"):
+                    st.session_state.src_lang = "am"
+                    st.rerun()
 
-        d1, d2, _ = st.columns([1.1, 1.15, 1.75])
-        with d1:
-            if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
-                st.session_state.src_lang = "en"
-                st.rerun()
-        with d2:
-            if st.button("⇄ Amharic → English", type="primary" if st.session_state.src_lang == "am" else "secondary", use_container_width=True, key="dir_am_en"):
-                st.session_state.src_lang = "am"
-                st.rerun()
+            in_c, swap_c, out_c = st.columns([1.1, 0.20, 1.1], vertical_alignment="center")
 
-        in_c, swap_c, out_c = st.columns([1.1, 0.20, 1.1], vertical_alignment="center")
-
-        with in_c:
-            src_head = "🇬🇧 Enter English Text" if st.session_state.src_lang == "en" else "🇪🇹 የአማርኛ ጽሑፍ ያስገቡ"
-            st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
-            user_in = st.text_area(
-                "Source",
-                value=st.session_state.input_text,
-                placeholder="Type your English sentence here..." if st.session_state.src_lang == "en" else "በአማርኛ ዓረፍተ ነገር ይጻፉ...",
-                max_chars=200,
-                label_visibility="collapsed",
-                key="ta_src_main",
-            )
-            st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
-
-        with swap_c:
-            if st.button("⇄", key="swap_center_btn", use_container_width=True):
-                st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
-                st.session_state.input_text, st.session_state.output_text = (
-                    st.session_state.output_text,
-                    st.session_state.input_text,
+            with in_c:
+                src_head = "🇬🇧 Enter English Text" if st.session_state.src_lang == "en" else "🇪🇹 የአማርኛ ጽሑፍ ያስገቡ"
+                st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
+                user_in = st.text_area(
+                    "Source",
+                    value=st.session_state.input_text,
+                    placeholder="Type your English sentence here..." if st.session_state.src_lang == "en" else "በአማርኛ ዓረፍተ ነገር ይጻፉ...",
+                    max_chars=200,
+                    label_visibility="collapsed",
+                    key="ta_src_main",
                 )
+                st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
+
+            with swap_c:
+                if st.button("⇄", key="swap_center_btn", use_container_width=True):
+                    st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
+                    st.session_state.input_text, st.session_state.output_text = (
+                        st.session_state.output_text,
+                        st.session_state.input_text,
+                    )
+                    st.rerun()
+
+            with out_c:
+                tgt_head = "🇪🇹 አማርኛ ውጤት" if st.session_state.src_lang == "en" else "🇬🇧 English Result"
+                st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
+                out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
+                st.markdown(
+                    f'<div class="{out_cls}">{html.escape(st.session_state.output_text or "Translation will appear here...")}</div>',
+                    unsafe_allow_html=True,
+                )
+
+            a1, a2, a3 = st.columns([1.2, 1.4, 0.8])
+            with a1:
+                st.markdown('<div style="font-size:0.66rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+            with a2:
+                go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
+            with a3:
+                if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
+                    st.session_state.input_text = ""
+                    st.session_state.output_text = ""
+                    st.session_state.confidence = None
+                    st.rerun()
+
+            if go and user_in.strip():
+                run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
                 st.rerun()
-
-        with out_c:
-            tgt_head = "🇪🇹 አማርኛ ውጤት" if st.session_state.src_lang == "en" else "🇬🇧 English Result"
-            st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
-            out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
-            st.markdown(
-                f'<div class="{out_cls}">{html.escape(st.session_state.output_text or "Translation will appear here...")}</div>',
-                unsafe_allow_html=True,
-            )
-
-        a1, a2, a3 = st.columns([1.2, 1.4, 0.8])
-        with a1:
-            st.markdown('<div style="font-size:0.66rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
-        with a2:
-            go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
-        with a3:
-            if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
-                st.session_state.input_text = ""
-                st.session_state.output_text = ""
-                st.session_state.confidence = None
-                st.rerun()
-
-        if go and user_in.strip():
-            run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
-            st.rerun()
-
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with qe_col:
-        st.markdown("""
-        <div class="qe-card">
+        with st.container(key="qe_card"):
+            st.markdown("""
             <div style="font-size:0.76rem;font-weight:900;color:#0F172A;margin-bottom:4px;">⭐ Quick Examples</div>
             <div class="qe-box">
                 <div>
@@ -619,15 +619,16 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 <div class="qe-arrow">→</div>
             </div>
             <div class="qe-more">View More Examples →</div>
-        </div>
-        """, unsafe_allow_html=True)
+            """, unsafe_allow_html=True)
 
+    # ========================================================
     # BOTTOM 3 CARDS
+    # ========================================================
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
 
     with c1:
         svg_chart = (
-            '<svg viewBox="0 0 340 140" width="100%" height="132" xmlns="http://www.w3.org/2000/svg">'
+            '<svg viewBox="0 0 340 132" width="100%" height="128" xmlns="http://www.w3.org/2000/svg">'
             '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
             '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
             '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
@@ -656,11 +657,11 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             '<circle cx="186" cy="49" r="3.5" fill="#9333EA"/>'
             '<circle cx="254" cy="50" r="3.5" fill="#9333EA"/>'
             '<circle cx="322" cy="51" r="3.5" fill="#9333EA"/>'
-            '<text x="50" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
-            '<text x="118" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
-            '<text x="186" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
-            '<text x="254" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
-            '<text x="322" y="134" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
+            '<text x="50" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
+            '<text x="118" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
+            '<text x="186" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
+            '<text x="254" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
+            '<text x="322" y="130" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
             '</svg>'
         )
         chart_html = (
