@@ -24,17 +24,17 @@ HERO_SVG = """
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='xMidYMid slice'>
   <defs>
     <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#58B8FF'/>
-      <stop offset='55%' stop-color='#B8E6FF'/>
-      <stop offset='100%' stop-color='#EAF8FF'/>
+      <stop offset='0%' stop-color='#4FB3FF'/>
+      <stop offset='55%' stop-color='#B6E5FF'/>
+      <stop offset='100%' stop-color='#EDF8FF'/>
     </linearGradient>
     <linearGradient id='mtn' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#4A90C2'/>
-      <stop offset='100%' stop-color='#7BB9DC'/>
+      <stop offset='0%' stop-color='#4589BC'/>
+      <stop offset='100%' stop-color='#77B5D9'/>
     </linearGradient>
     <linearGradient id='mtn2' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#3D7CA8'/>
-      <stop offset='100%' stop-color='#69A9CE'/>
+      <stop offset='0%' stop-color='#3874A0'/>
+      <stop offset='100%' stop-color='#66A4C8'/>
     </linearGradient>
     <linearGradient id='grass' x1='0' y1='0' x2='0' y2='1'>
       <stop offset='0%' stop-color='#4CAF50'/>
@@ -42,17 +42,14 @@ HERO_SVG = """
     </linearGradient>
   </defs>
   <rect width='1600' height='240' fill='url(#sky)'/>
-  <!-- clouds -->
-  <ellipse cx='280' cy='45' rx='95' ry='22' fill='#FFFFFF' opacity='0.85'/>
-  <ellipse cx='340' cy='36' rx='70' ry='18' fill='#FFFFFF' opacity='0.90'/>
-  <ellipse cx='520' cy='58' rx='80' ry='18' fill='#FFFFFF' opacity='0.75'/>
-  <ellipse cx='1180' cy='42' rx='110' ry='24' fill='#FFFFFF' opacity='0.85'/>
-  <ellipse cx='1260' cy='32' rx='75' ry='18' fill='#FFFFFF' opacity='0.90'/>
-  <!-- Entoto mountains -->
+  <ellipse cx='280' cy='42' rx='95' ry='20' fill='#FFFFFF' opacity='0.88'/>
+  <ellipse cx='340' cy='34' rx='70' ry='16' fill='#FFFFFF' opacity='0.92'/>
+  <ellipse cx='520' cy='56' rx='80' ry='16' fill='#FFFFFF' opacity='0.78'/>
+  <ellipse cx='1180' cy='40' rx='110' ry='22' fill='#FFFFFF' opacity='0.88'/>
+  <ellipse cx='1260' cy='30' rx='75' ry='16' fill='#FFFFFF' opacity='0.92'/>
   <polygon points='420,170 650,68 880,170' fill='url(#mtn)' opacity='0.88'/>
   <polygon points='720,170 1020,54 1320,170' fill='url(#mtn2)' opacity='0.92'/>
   <polygon points='1050,175 1310,86 1580,175' fill='url(#mtn)' opacity='0.72'/>
-  <!-- City skyline mid-ground -->
   <rect x='790' y='115' width='26' height='55' fill='#E2E8F0'/>
   <rect x='820' y='98' width='34' height='72' fill='#F1F5F9'/>
   <rect x='858' y='108' width='28' height='62' fill='#CBD5E1'/>
@@ -61,13 +58,10 @@ HERO_SVG = """
   <rect x='1045' y='102' width='32' height='68' fill='#E2E8F0'/>
   <rect x='1080' y='84' width='42' height='86' fill='#F1F5F9'/>
   <rect x='1125' y='110' width='28' height='60' fill='#CBD5E1'/>
-  <!-- Meskel Square Obelisk / Monument -->
   <rect x='968' y='50' width='18' height='120' fill='#CBD5E1'/>
   <polygon points='977,20 964,58 990,58' fill='#94A3B8'/>
   <rect x='952' y='158' width='50' height='14' fill='#94A3B8'/>
-  <!-- Green park foreground -->
   <path d='M0,175 Q400,145 800,170 T1600,165 L1600,240 L0,240 Z' fill='url(#grass)'/>
-  <!-- Trees -->
   <circle cx='710' cy='162' r='18' fill='#2E7D32'/>
   <circle cx='735' cy='168' r='14' fill='#388E3C'/>
   <circle cx='1010' cy='164' r='16' fill='#2E7D32'/>
@@ -132,17 +126,10 @@ section[data-testid="stSidebar"] > div:first-child {{
 .side-brand-name span {{ color: #38BDF8; }}
 .side-brand-sub {{ font-size: 0.56rem; color: #93C5FD; font-weight: 600; line-height: 1.18; margin-top: 2px; }}
 
-/* HIDE ONLY THE RADIO CIRCLE DOT, KEEP TEXT */
+/* HIDE ONLY RADIO CIRCLE, KEEP LABEL TEXT VISIBLE */
 section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] {{ display: none !important; }}
-section[data-testid="stSidebar"] div[role="radiogroup"] label > div:not([data-testid="stMarkdownContainer"]) {{
-    display: none !important;
-}}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{
-    display: none !important;
-}}
-section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{
-    display: none !important;
-}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
+section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 3px !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     background: transparent !important;
@@ -153,6 +140,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     font-size: 0.73rem !important;
     border: 1px solid transparent !important;
     margin-left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
@@ -163,6 +152,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     color: inherit !important;
     font-size: 0.73rem !important;
+    display: block !important;
+    visibility: visible !important;
 }}
 
 /* Sidebar epoch + flag */
@@ -214,7 +205,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .user-chip .nm {{ font-size: 0.66rem; font-weight: 800; line-height: 1.08; }}
 .user-chip .rl {{ font-size: 0.52rem; color: #93C5FD; }}
 
-/* ================= HERO BANNER (SELF-CONTAINED SVG DAYTIME ADDIS ABABA) ================= */
+/* ================= HERO BANNER ================= */
 .hero-banner {{
     border-radius: 15px; padding: 10px 18px; margin-bottom: 6px;
     background:
@@ -297,43 +288,41 @@ div[data-testid="stTextArea"] textarea {{
 }}
 .char-count {{ font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }}
 
-/* ================= GUARANTEED CIRCULAR GRADIENT SWAP BUTTON WITH ::after ================= */
+/* ================= GUARANTEED CIRCULAR GRADIENT SWAP BUTTON ================= */
 div.st-key-swap_center_btn {{
-    overflow: visible !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
+    position: relative !important;
+    width: 46px !important;
+    height: 46px !important;
     margin: 0 auto !important;
+    overflow: visible !important;
+}}
+div.st-key-swap_center_btn::before {{
+    content: "⇄" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 1.3rem !important;
+    font-weight: 900 !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
 }}
 div.st-key-swap_center_btn button {{
-    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
-    color: transparent !important;
-    font-size: 0 !important;
-    border: 2px solid #FFFFFF !important;
-    border-radius: 50% !important;
-    width: 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    max-width: 44px !important;
-    padding: 0 !important;
-    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     position: relative !important;
-}}
-div.st-key-swap_center_btn button * {{
-    display: none !important;
-}}
-div.st-key-swap_center_btn button::after {{
-    content: "⇄" !important;
-    display: block !important;
-    color: #FFFFFF !important;
-    font-size: 1.25rem !important;
-    font-weight: 900 !important;
-    line-height: 1 !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+    z-index: 2 !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }}
 
 /* Primary, Secondary & Download buttons */
@@ -355,18 +344,24 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* Quick Examples */
-.qe-box {{
-    padding: 4px 6px; border-radius: 8px; border: 1px solid #DBEAFE;
-    background: #F8FBFF; margin-bottom: 3px;
-    display: flex; justify-content: space-between; align-items: center;
+/* Quick Examples clickable buttons */
+div.st-key-qe_card div[data-testid="stButton"] button {{
+    background: #F8FBFF !important;
+    border: 1px solid #DBEAFE !important;
+    border-radius: 8px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    padding: 4px 8px !important;
+    height: auto !important;
+    min-height: 38px !important;
+    margin-bottom: 3px !important;
+    color: #0F172A !important;
+    font-size: 0.66rem !important;
+    font-weight: 800 !important;
 }}
-.qe-en {{ font-size: 0.66rem; font-weight: 800; color: #0F172A; }}
-.qe-am {{ font-size: 0.60rem; color: #475569; margin-top: 1px; }}
-.qe-arrow {{ color: #0284C7; font-weight: 900; font-size: 0.72rem; }}
-.qe-more {{
-    text-align: center; font-size: 0.60rem; font-weight: 800; color: #2563EB;
-    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 2px;
+div.st-key-qe_card div[data-testid="stButton"] button:hover {{
+    background: #EFF6FF !important;
+    border-color: #93C5FD !important;
 }}
 
 /* Bottom cards */
@@ -411,7 +406,7 @@ div.stDownloadButton > button {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* Footer bar */
+/* Footer bar with bottom gradient wave */
 .footer-bar {{
     margin-top: 4px;
     padding: 5px 14px;
@@ -700,13 +695,14 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
 
             with swap_c:
-                if st.button("⇄", key="swap_center_btn", use_container_width=True):
-                    st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
-                    st.session_state.input_text, st.session_state.output_text = (
-                        st.session_state.output_text,
-                        st.session_state.input_text,
-                    )
-                    st.rerun()
+                with st.container(key="swap_center_btn"):
+                    if st.button("⇄", key="swap_btn_inner", use_container_width=True):
+                        st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
+                        st.session_state.input_text, st.session_state.output_text = (
+                            st.session_state.output_text,
+                            st.session_state.input_text,
+                        )
+                        st.rerun()
 
             with out_c:
                 tgt_head = (
@@ -752,38 +748,19 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
     with qe_col:
         with st.container(key="qe_card"):
-            st.markdown("""
-            <div style="font-size:0.72rem;font-weight:900;color:#0F172A;margin-bottom:3px;">⭐ Quick Examples</div>
-            <div class="qe-box">
-                <div>
-                    <div class="qe-en">Hello, how are you?</div>
-                    <div class="qe-am">ሰላም፣ እንዴት ነህ?</div>
-                </div>
-                <div class="qe-arrow">→</div>
-            </div>
-            <div class="qe-box">
-                <div>
-                    <div class="qe-en">Ethiopia is a beautiful country.</div>
-                    <div class="qe-am">ኢትዮጵያ ውብ ሀገር ናት።</div>
-                </div>
-                <div class="qe-arrow">→</div>
-            </div>
-            <div class="qe-box">
-                <div>
-                    <div class="qe-en">This book is very good.</div>
-                    <div class="qe-am">ይህ መጽሐፍ በጣም ጥሩ ነው።</div>
-                </div>
-                <div class="qe-arrow">→</div>
-            </div>
-            <div class="qe-box">
-                <div>
-                    <div class="qe-en">Thank you very much!</div>
-                    <div class="qe-am">እጅግ አመሰግናለሁ!</div>
-                </div>
-                <div class="qe-arrow">→</div>
-            </div>
-            <div class="qe-more">View More Examples →</div>
-            """, unsafe_allow_html=True)
+            st.markdown('<div style="font-size:0.72rem;font-weight:900;color:#0F172A;margin-bottom:3px;">⭐ Quick Examples</div>', unsafe_allow_html=True)
+            examples = [
+                ("Hello, how are you?", "ሰላም፣ እንዴት ነህ?"),
+                ("Ethiopia is a beautiful country.", "ኢትዮጵያ ውብ ሀገር ናት።"),
+                ("This book is very good.", "ይህ መጽሐፍ በጣም ጥሩ ነው።"),
+                ("Thank you very much!", "እጅግ አመሰግናለሁ!"),
+            ]
+            for idx, (en_txt, am_txt) in enumerate(examples):
+                if st.button(f"**{en_txt}**\n\n{am_txt}  →", key=f"qe_btn_{idx}", use_container_width=True):
+                    st.session_state.input_text = en_txt
+                    run_translation(en_txt, to_amharic=True)
+                    st.rerun()
+            st.markdown('<div class="qe-more">View More Examples →</div>', unsafe_allow_html=True)
 
     # ========================================================
     # BOTTOM 3 CARDS
