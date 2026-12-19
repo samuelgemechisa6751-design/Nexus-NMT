@@ -661,9 +661,4 @@ with hist_col:
         _, clear_col = st.columns([4, 1.3])
         with clear_col:
             st.button(
-                "🗑 Clear",
-                key="clear_all_hist",
-                on_click=clear_history,
-                help="Clear all history",
-                use_container_width=True,
-            )
+                "
