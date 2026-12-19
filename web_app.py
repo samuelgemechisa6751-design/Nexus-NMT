@@ -3,10 +3,15 @@ import html
 import time
 import torch
 import streamlit as st
-import plotly.graph_objects as go
 from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
 from model import NexusNMT
+
+try:
+    import plotly.graph_objects as go
+    HAS_PLOTLY = True
+except Exception:
+    HAS_PLOTLY = False
 
 # ============================================================
 # 1. PAGE CONFIG
@@ -280,7 +285,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 }
 .panel-head .accent { color: #0284C7; }
 
-/* Workspace header bar */
 .work-head {
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%);
     color: #FFFFFF;
@@ -294,7 +298,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     margin-bottom: 10px;
 }
 
-/* Selectboxes */
 div[data-testid="stSelectbox"] label { display: none !important; }
 div[data-testid="stSelectbox"] > div > div {
     background: #F8FAFC !important;
@@ -305,7 +308,6 @@ div[data-testid="stSelectbox"] > div > div {
     font-size: 0.86rem !important;
 }
 
-/* Textareas */
 div[data-testid="stTextArea"] label { display: none !important; }
 div[data-testid="stTextArea"] textarea {
     background: #F8FAFC !important;
@@ -321,7 +323,6 @@ div[data-testid="stTextArea"] textarea:focus {
     box-shadow: 0 0 0 3px rgba(37,99,235,0.14) !important;
 }
 
-/* Output box */
 .out-box {
     min-height: 94px;
     padding: 11px 13px;
@@ -338,7 +339,6 @@ div[data-testid="stTextArea"] textarea:focus {
     font-weight: 700;
 }
 
-/* Buttons */
 .stButton > button[kind="primary"] {
     height: 40px !important;
     border-radius: 20px !important;
@@ -359,7 +359,6 @@ div[data-testid="stTextArea"] textarea:focus {
     font-size: 0.80rem !important;
 }
 
-/* Quick examples */
 .qe-box {
     padding: 9px 11px;
     border-radius: 11px;
@@ -370,7 +369,6 @@ div[data-testid="stTextArea"] textarea:focus {
 .qe-en { font-size: 0.82rem; font-weight: 800; color: #0F172A; }
 .qe-am { font-size: 0.76rem; color: #475569; margin-top: 2px; }
 
-/* BLEU rings */
 .bleu-wrap {
     display: flex;
     justify-content: space-around;
@@ -423,7 +421,6 @@ div[data-testid="stTextArea"] textarea:focus {
     font-weight: 800;
 }
 
-/* Recent rows */
 .rec-row {
     display: flex;
     justify-content: space-between;
@@ -438,7 +435,6 @@ div[data-testid="stTextArea"] textarea:focus {
 .rec-src { color: #0F172A; font-weight: 700; }
 .rec-tgt { color: #475569; font-size: 0.72rem; }
 
-/* Footer strip */
 .footer-bar {
     margin-top: 10px;
     padding: 11px 18px;
@@ -614,7 +610,6 @@ with st.sidebar:
 # 7. DASHBOARD / TRANSLATION VIEW
 # ============================================================
 if "Dashboard" in nav or "Translation" in nav:
-    # Topbar
     st.markdown("""
     <div class="top-strip">
         <div class="status-pill">● Project Status: <b>Healthy</b></div>
@@ -628,7 +623,6 @@ if "Dashboard" in nav or "Translation" in nav:
     </div>
     """, unsafe_allow_html=True)
 
-    # Hero Banner
     st.markdown("""
     <div class="hero-banner">
         <div class="hero-left">
@@ -646,7 +640,6 @@ if "Dashboard" in nav or "Translation" in nav:
     </div>
     """, unsafe_allow_html=True)
 
-    # 6 KPI Cards
     st.markdown("""
     <div class="kpi-grid">
         <div class="kpi-card">
@@ -700,9 +693,6 @@ if "Dashboard" in nav or "Translation" in nav:
     </div>
     """, unsafe_allow_html=True)
 
-    # ========================================================
-    # WORKSPACE + QUICK EXAMPLES
-    # ========================================================
     work_col, qe_col = st.columns([2.45, 1], gap="medium")
 
     with work_col:
@@ -800,9 +790,6 @@ if "Dashboard" in nav or "Translation" in nav:
         </div>
         """, unsafe_allow_html=True)
 
-    # ========================================================
-    # BOTTOM 3-PANEL ANALYTICS ROW
-    # ========================================================
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="medium")
 
     with c1:
@@ -811,26 +798,32 @@ if "Dashboard" in nav or "Translation" in nav:
         train_loss = [1.55, 1.08, 0.84, 0.66, 0.52]
         val_loss = [1.42, 0.98, 0.76, 0.60, 0.47]
 
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(
-            x=epochs, y=train_loss, mode="lines+markers", name="Train Loss",
-            line=dict(color="#2563EB", width=3), marker=dict(size=6, color="#2563EB")
-        ))
-        fig.add_trace(go.Scatter(
-            x=epochs, y=val_loss, mode="lines+markers", name="Val Loss",
-            line=dict(color="#9333EA", width=3), marker=dict(size=6, color="#9333EA")
-        ))
-        fig.update_layout(
-            height=175,
-            margin=dict(l=10, r=10, t=20, b=10),
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#475569", size=10),
-            legend=dict(orientation="h", y=1.18, x=0),
-            xaxis=dict(showgrid=False),
-            yaxis=dict(gridcolor="#E2E8F0", range=[0, 1.75]),
-        )
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            if HAS_PLOTLY:
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(
+                    x=epochs, y=train_loss, mode="lines+markers", name="Train Loss",
+                    line=dict(color="#2563EB", width=3), marker=dict(size=6, color="#2563EB")
+                ))
+                fig.add_trace(go.Scatter(
+                    x=epochs, y=val_loss, mode="lines+markers", name="Val Loss",
+                    line=dict(color="#9333EA", width=3), marker=dict(size=6, color="#9333EA")
+                ))
+                fig.update_layout(
+                    height=175,
+                    margin=dict(l=10, r=10, t=20, b=10),
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    font=dict(color="#475569", size=10),
+                    legend=dict(orientation="h", y=1.18, x=0),
+                    xaxis=dict(showgrid=False),
+                    yaxis=dict(gridcolor="#E2E8F0", range=[0, 1.75]),
+                )
+                st.plotly_chart(fig, use_container_width=True)
+            else:
+                st.line_chart({"Train Loss": train_loss, "Val Loss": val_loss})
+        except Exception:
+            st.line_chart({"Train Loss": train_loss, "Val Loss": val_loss})
 
     with c2:
         st.markdown("""
@@ -882,7 +875,6 @@ if "Dashboard" in nav or "Translation" in nav:
             )
         st.markdown("</div>", unsafe_allow_html=True)
 
-    # Footer
     st.markdown("""
     <div class="footer-bar">
         <div>🚀 NEXUS NMT — <span>EPOCH 5: The Journey Continues!</span></div>
