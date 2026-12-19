@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. CSS — FIXED SIDEBAR RADIO, WORKSPACE CARD, CHART CARD
+# 2. MONOLITHIC MOCKUP CSS
 # ============================================================
 st.markdown("""
 <style>
@@ -35,21 +35,23 @@ html, body, [class*="css"], .stApp, .stMarkdown, textarea, button, input, select
 }
 header[data-testid="stHeader"] { background: transparent !important; height: 0 !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden !important; }
-
 .block-container {
     max-width: 100% !important;
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.7rem !important;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.6rem !important;
     padding-left: 0.85rem !important;
     padding-right: 0.85rem !important;
 }
 
-/* ================= DARK BLUE SIDEBAR ================= */
+/* ================= FORCE DARK BLUE SIDEBAR ================= */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #061A3A 0%, #082452 52%, #051634 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
-    width: 210px !important;
-    min-width: 210px !important;
+    width: 215px !important;
+    min-width: 215px !important;
+    display: block !important;
+    visibility: visible !important;
+    transform: none !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
     padding-top: 0.55rem !important;
@@ -70,7 +72,7 @@ section[data-testid="stSidebar"] > div:first-child {
 .side-brand-name span { color: #38BDF8; }
 .side-brand-sub { font-size: 0.58rem; color: #93C5FD; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-/* HIDE RADIO CIRCLES IN SIDEBAR */
+/* Hide default radio circles */
 section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px !important; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
     display: none !important;
@@ -81,7 +83,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {
     padding: 6px 9px !important;
     color: #CBD5E1 !important;
     font-weight: 600 !important;
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     border: 1px solid transparent !important;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
@@ -96,7 +98,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     color: inherit !important;
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
 }
 
 /* Sidebar flag */
@@ -116,13 +118,13 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .side-am { color: #FDE047; font-size: 0.70rem; font-weight: 800; margin-top: 5px; }
 .side-pride { color: #CBD5E1; font-size: 0.62rem; font-weight: 600; line-height: 1.22; margin-top: 2px; }
 
-/* TOP STRIP */
-.top-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+/* ================= TOP STRIP ================= */
+.top-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .status-pill {
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.55);
     color: #15803D; padding: 4px 12px; border-radius: 999px;
-    font-size: 0.70rem; font-weight: 800;
+    font-size: 0.68rem; font-weight: 800;
 }
 .user-chip {
     display: inline-flex; align-items: center; gap: 8px;
@@ -134,38 +136,41 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     width: 24px; height: 24px; border-radius: 50%;
     background: linear-gradient(135deg, #38BDF8, #6366F1);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 0.66rem; color: #fff;
+    font-weight: 800; font-size: 0.65rem; color: #fff;
 }
-.user-chip .nm { font-size: 0.70rem; font-weight: 800; line-height: 1.1; }
-.user-chip .rl { font-size: 0.56rem; color: #93C5FD; }
+.user-chip .nm { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
+.user-chip .rl { font-size: 0.54rem; color: #93C5FD; }
 
-/* HERO */
+/* ================= HERO BANNER (MESKEL SQUARE) ================= */
 .hero-banner {
-    border-radius: 16px; padding: 12px 18px; margin-bottom: 7px;
+    border-radius: 16px; padding: 11px 18px; margin-bottom: 7px;
     background:
-        linear-gradient(90deg, rgba(240, 249, 255, 0.96) 0%, rgba(220, 241, 255, 0.88) 40%, rgba(255, 255, 255, 0.14) 72%, rgba(255, 255, 255, 0.10) 100%),
-        url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(90deg, rgba(240, 249, 255, 0.94) 0%, rgba(220, 241, 255, 0.80) 38%, rgba(255, 255, 255, 0.10) 68%, rgba(255, 255, 255, 0.05) 100%),
+        url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
-    min-height: 102px;
+    min-height: 100px;
 }
-.hero-left h1 { margin: 0; font-size: 1.9rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
+.hero-left h1 { margin: 0; font-size: 1.85rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }
 .hero-left h1 span { color: #2563EB; }
-.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.80rem; font-weight: 800; color: #0F172A; }
-.hero-left .sub2 { font-size: 0.68rem; font-weight: 600; color: #334155; }
+.hero-left .sub1 { margin: 2px 0 1px 0; font-size: 0.78rem; font-weight: 800; color: #0F172A; }
+.hero-left .sub2 { font-size: 0.66rem; font-weight: 600; color: #334155; }
 .hero-right {
     text-align: right; color: #0A1838; font-style: italic;
-    font-weight: 800; font-size: 0.76rem; line-height: 1.18;
+    font-weight: 800; font-size: 0.74rem; line-height: 1.16;
 }
 .hero-wave {
-    width: 88px; height: 6px; margin-top: 4px; margin-left: auto;
+    width: 84px; height: 6px; margin-top: 4px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
 }
 
-/* KPI */
-.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
+/* ================= 5 KPI CARDS ================= */
+.kpi-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px; margin-bottom: 7px;
+}
 .kpi-card {
     background: #FFFFFF; border-radius: 11px; padding: 7px 9px;
     border: 1px solid #CFE1F5; box-shadow: 0 4px 10px rgba(15, 42, 70, 0.05);
@@ -177,10 +182,10 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     font-size: 0.95rem; flex-shrink: 0; background: #E0F2FE; border: 1px solid #BAE6FD;
 }
 .kpi-lbl { font-size: 0.54rem; color: #64748B; font-weight: 800; }
-.kpi-val { font-size: 0.86rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
-.kpi-sub { font-size: 0.55rem; color: #0284C7; font-weight: 700; }
+.kpi-val { font-size: 0.85rem; font-weight: 900; color: #0F172A; line-height: 1.1; }
+.kpi-sub { font-size: 0.54rem; color: #0284C7; font-weight: 700; }
 
-/* WORKSPACE CARD */
+/* ================= WORKSPACE CARD ================= */
 .ws-card {
     background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
     border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
@@ -192,10 +197,10 @@ div[data-testid="stTextArea"] textarea {
     background: #F8FAFC !important; border: 1.5px solid #CBD5E1 !important;
     border-radius: 9px !important; color: #0F172A !important;
     font-size: 0.82rem !important; padding: 7px 9px !important;
-    min-height: 66px !important;
+    min-height: 64px !important;
 }
 .out-box {
-    min-height: 66px; padding: 8px 10px; border-radius: 9px;
+    min-height: 64px; padding: 8px 10px; border-radius: 9px;
     background: #F1F5F9; border: 1.5px solid #CBD5E1;
     color: #64748B; font-size: 0.82rem;
 }
@@ -203,11 +208,28 @@ div[data-testid="stTextArea"] textarea {
     background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%);
     border-color: #93C5FD; color: #0F172A; font-weight: 700;
 }
-.char-count { font-size: 0.60rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
+.char-count { font-size: 0.58rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }
+
+/* Circular gradient swap button */
+div[class*="st-key-swap_center_btn"] button {
+    background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.48) !important;
+    margin: 0 auto !important;
+    display: block !important;
+}
 
 .stButton > button[kind="primary"] {
     height: 32px !important; border-radius: 16px !important; border: none !important;
-    font-weight: 800 !important; font-size: 0.76rem !important; color: #FFFFFF !important;
+    font-weight: 800 !important; font-size: 0.75rem !important; color: #FFFFFF !important;
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%) !important;
     box-shadow: 0 5px 12px rgba(37, 99, 235, 0.32) !important;
 }
@@ -217,7 +239,7 @@ div[data-testid="stTextArea"] textarea {
     color: #1E293B !important; font-weight: 700 !important; font-size: 0.72rem !important;
 }
 
-/* QUICK EXAMPLES */
+/* ================= QUICK EXAMPLES ================= */
 .qe-card {
     background: #FFFFFF; border-radius: 15px; padding: 9px 11px;
     border: 1.5px solid #CFE1F5; box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06);
@@ -236,23 +258,23 @@ div[data-testid="stTextArea"] textarea {
     background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 3px;
 }
 
-/* BOTTOM 3 CARDS */
+/* ================= BOTTOM 3 CARDS ================= */
 .bottom-card {
     background: #FFFFFF; border-radius: 13px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
-    height: 205px;
+    height: 200px;
 }
 .bc-head {
     background: linear-gradient(90deg, #0A254F 0%, #0E3F82 55%, #0A254F 100%);
-    color: #FFFFFF; padding: 6px 10px; font-size: 0.72rem; font-weight: 800;
+    color: #FFFFFF; padding: 5px 10px; font-size: 0.70rem; font-weight: 800;
     display: flex; justify-content: space-between; align-items: center;
 }
-.bc-head span.link { font-size: 0.60rem; color: #7DD3FC; font-weight: 700; }
-.bc-body { padding: 6px 8px; }
+.bc-head span.link { font-size: 0.58rem; color: #7DD3FC; font-weight: 700; }
+.bc-body { padding: 5px 7px; }
 
 .bleu-row { display: flex; justify-content: space-around; align-items: center; padding: 2px 0; }
 .bleu-ring {
-    width: 78px; height: 78px; border-radius: 50%;
+    width: 76px; height: 76px; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: conic-gradient(#0284C7 0% 78%, #E2E8F0 78% 100%);
     position: relative;
@@ -261,19 +283,19 @@ div[data-testid="stTextArea"] textarea {
 .bleu-ring::before {
     content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #FFFFFF;
 }
-.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.08; }
-.bleu-ring .val { font-size: 0.92rem; font-weight: 900; color: #0F172A; }
-.bleu-ring .lbl { font-size: 0.46rem; font-weight: 800; color: #64748B; }
+.bleu-ring span { position: relative; z-index: 1; text-align: center; line-height: 1.06; }
+.bleu-ring .val { font-size: 0.90rem; font-weight: 900; color: #0F172A; }
+.bleu-ring .lbl { font-size: 0.44rem; font-weight: 800; color: #64748B; }
 .excellent-pill {
-    margin-top: 4px; text-align: center; background: #DCFCE7; color: #15803D;
-    border: 1px solid #86EFAC; border-radius: 8px; padding: 3px;
-    font-size: 0.60rem; font-weight: 800; line-height: 1.2;
+    margin-top: 3px; text-align: center; background: #DCFCE7; color: #15803D;
+    border: 1px solid #86EFAC; border-radius: 7px; padding: 3px;
+    font-size: 0.58rem; font-weight: 800; line-height: 1.18;
 }
 
 .det-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 3px 6px; border-radius: 6px; background: #F8FAFC;
-    border: 1px solid #E2E8F0; margin-bottom: 3px; font-size: 0.64rem;
+    border: 1px solid #E2E8F0; margin-bottom: 3px; font-size: 0.62rem;
 }
 .det-k { color: #475569; font-weight: 700; }
 .det-v { color: #0F172A; font-weight: 900; }
@@ -548,7 +570,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
 
         a1, a2, a3 = st.columns([1.2, 1.4, 0.8])
         with a1:
-            st.markdown('<div style="font-size:0.68rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+            st.markdown('<div style="font-size:0.66rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
         with a2:
             go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
         with a3:
@@ -567,7 +589,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     with qe_col:
         st.markdown("""
         <div class="qe-card">
-            <div style="font-size:0.78rem;font-weight:900;color:#0F172A;margin-bottom:4px;">⭐ Quick Examples</div>
+            <div style="font-size:0.76rem;font-weight:900;color:#0F172A;margin-bottom:4px;">⭐ Quick Examples</div>
             <div class="qe-box">
                 <div>
                     <div class="qe-en">Hello, how are you?</div>
@@ -600,14 +622,12 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         </div>
         """, unsafe_allow_html=True)
 
-    # ========================================================
-    # BOTTOM 3 CARDS — EACH RENDERED IN ONE SINGLE HTML BLOCK
-    # ========================================================
+    # BOTTOM 3 CARDS
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
 
     with c1:
         svg_chart = (
-            '<svg viewBox="0 0 340 140" width="100%" height="136" xmlns="http://www.w3.org/2000/svg">'
+            '<svg viewBox="0 0 340 140" width="100%" height="132" xmlns="http://www.w3.org/2000/svg">'
             '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
             '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
             '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
