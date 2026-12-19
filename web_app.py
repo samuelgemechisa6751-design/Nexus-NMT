@@ -80,7 +80,7 @@ HERO_SVG = """
 # 3. FULL-BLEED CURVED WAVE + GLOWING ADDIS SKYLINE FOOTER SVG
 # ============================================================
 FOOTER_WAVE_SVG = """
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 95' preserveAspectRatio='none'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 100' preserveAspectRatio='none'>
   <defs>
     <linearGradient id='waveGrad' x1='0' y1='0' x2='1' y2='0'>
       <stop offset='0%' stop-color='#04163D'/>
@@ -95,74 +95,62 @@ FOOTER_WAVE_SVG = """
       <stop offset='100%' stop-color='#A78BFA' stop-opacity='0.75'/>
     </linearGradient>
   </defs>
-
-  <!-- soft glowing upper wave edge -->
-  <path d='M0,38 C260,10 520,58 820,30 C1120,4 1380,52 1600,18 L1600,95 L0,95 Z'
+  <path d='M0,38 C260,10 520,58 820,30 C1120,4 1380,52 1600,18 L1600,100 L0,100 Z'
         fill='url(#waveEdge)' opacity='0.35'/>
-
-  <!-- main curved blue-to-purple wave -->
-  <path d='M0,46 C280,18 560,62 860,34 C1160,8 1400,56 1600,24 L1600,95 L0,95 Z'
+  <path d='M0,46 C280,18 560,62 860,34 C1160,8 1400,56 1600,24 L1600,100 L0,100 Z'
         fill='url(#waveGrad)'/>
-
-  <!-- glowing Addis Ababa skyline silhouette on right -->
   <g fill='#041230' opacity='0.92'>
-    <!-- distant mountains -->
-    <polygon points='960,78 1060,48 1160,78'/>
-    <polygon points='1120,80 1240,42 1360,80'/>
-    <polygon points='1320,82 1450,48 1580,82'/>
-    <!-- buildings -->
-    <rect x='980' y='54' width='16' height='36'/>
-    <rect x='1000' y='42' width='20' height='48'/>
-    <rect x='1024' y='58' width='14' height='32'/>
-    <rect x='1042' y='36' width='18' height='54'/>
-    <rect x='1064' y='52' width='16' height='38'/>
-    <rect x='1094' y='46' width='22' height='44'/>
-    <rect x='1120' y='60' width='14' height='30'/>
-    <rect x='1148' y='34' width='18' height='56'/>
-    <polygon points='1157,14 1151,34 1163,34'/>
-    <rect x='1172' y='54' width='16' height='36'/>
-    <rect x='1200' y='48' width='20' height='42'/>
-    <rect x='1224' y='62' width='14' height='28'/>
-    <rect x='1252' y='40' width='18' height='50'/>
-    <polygon points='1261,20 1255,40 1267,40'/>
-    <rect x='1278' y='56' width='16' height='34'/>
-    <rect x='1310' y='52' width='22' height='38'/>
-    <rect x='1338' y='64' width='14' height='26'/>
-    <rect x='1370' y='48' width='18' height='42'/>
-    <rect x='1400' y='58' width='20' height='32'/>
-    <rect x='1440' y='46' width='18' height='44'/>
-    <rect x='1470' y='60' width='16' height='30'/>
-    <rect x='1510' y='50' width='20' height='40'/>
+    <polygon points='960,82 1060,52 1160,82'/>
+    <polygon points='1120,84 1240,46 1360,84'/>
+    <polygon points='1320,86 1450,52 1580,86'/>
+    <rect x='980' y='58' width='16' height='36'/>
+    <rect x='1000' y='46' width='20' height='48'/>
+    <rect x='1024' y='62' width='14' height='32'/>
+    <rect x='1042' y='40' width='18' height='54'/>
+    <rect x='1064' y='56' width='16' height='38'/>
+    <rect x='1094' y='50' width='22' height='44'/>
+    <rect x='1120' y='64' width='14' height='30'/>
+    <rect x='1148' y='38' width='18' height='56'/>
+    <polygon points='1157,18 1151,38 1163,38'/>
+    <rect x='1172' y='58' width='16' height='36'/>
+    <rect x='1200' y='52' width='20' height='42'/>
+    <rect x='1224' y='66' width='14' height='28'/>
+    <rect x='1252' y='44' width='18' height='50'/>
+    <polygon points='1261,24 1255,44 1267,44'/>
+    <rect x='1278' y='60' width='16' height='34'/>
+    <rect x='1310' y='56' width='22' height='38'/>
+    <rect x='1338' y='68' width='14' height='26'/>
+    <rect x='1370' y='52' width='18' height='42'/>
+    <rect x='1400' y='62' width='20' height='32'/>
+    <rect x='1440' y='50' width='18' height='44'/>
+    <rect x='1470' y='64' width='16' height='30'/>
+    <rect x='1510' y='54' width='20' height='40'/>
   </g>
-
-  <!-- glowing cyan windows -->
   <g fill='#67E8F9' opacity='0.85'>
-    <rect x='1004' y='48' width='4' height='4'/>
-    <rect x='1010' y='48' width='4' height='4'/>
-    <rect x='1046' y='42' width='4' height='4'/>
-    <rect x='1052' y='42' width='4' height='4'/>
-    <rect x='1046' y='52' width='4' height='4'/>
-    <rect x='1100' y='52' width='4' height='4'/>
-    <rect x='1108' y='52' width='4' height='4'/>
-    <rect x='1152' y='40' width='4' height='4'/>
-    <rect x='1158' y='40' width='4' height='4'/>
-    <rect x='1152' y='50' width='4' height='4'/>
-    <rect x='1206' y='54' width='4' height='4'/>
-    <rect x='1214' y='54' width='4' height='4'/>
-    <rect x='1256' y='48' width='4' height='4'/>
-    <rect x='1262' y='48' width='4' height='4'/>
-    <rect x='1316' y='58' width='4' height='4'/>
-    <rect x='1324' y='58' width='4' height='4'/>
-    <rect x='1374' y='54' width='4' height='4'/>
-    <rect x='1380' y='54' width='4' height='4'/>
-    <rect x='1446' y='52' width='4' height='4'/>
-    <rect x='1454' y='52' width='4' height='4'/>
-    <rect x='1516' y='56' width='4' height='4'/>
-    <rect x='1524' y='56' width='4' height='4'/>
+    <rect x='1004' y='52' width='4' height='4'/>
+    <rect x='1010' y='52' width='4' height='4'/>
+    <rect x='1046' y='46' width='4' height='4'/>
+    <rect x='1052' y='46' width='4' height='4'/>
+    <rect x='1046' y='56' width='4' height='4'/>
+    <rect x='1100' y='56' width='4' height='4'/>
+    <rect x='1108' y='56' width='4' height='4'/>
+    <rect x='1152' y='44' width='4' height='4'/>
+    <rect x='1158' y='44' width='4' height='4'/>
+    <rect x='1152' y='54' width='4' height='4'/>
+    <rect x='1206' y='58' width='4' height='4'/>
+    <rect x='1214' y='58' width='4' height='4'/>
+    <rect x='1256' y='52' width='4' height='4'/>
+    <rect x='1262' y='52' width='4' height='4'/>
+    <rect x='1316' y='62' width='4' height='4'/>
+    <rect x='1324' y='62' width='4' height='4'/>
+    <rect x='1374' y='58' width='4' height='4'/>
+    <rect x='1380' y='58' width='4' height='4'/>
+    <rect x='1446' y='56' width='4' height='4'/>
+    <rect x='1454' y='56' width='4' height='4'/>
+    <rect x='1516' y='60' width='4' height='4'/>
+    <rect x='1524' y='60' width='4' height='4'/>
   </g>
-
-  <!-- purple/magenta bottom-right glow -->
-  <path d='M1200,95 C1360,68 1500,74 1600,64 L1600,95 Z' fill='#A855F7' opacity='0.40'/>
+  <path d='M1200,100 C1360,72 1500,78 1600,68 L1600,100 Z' fill='#A855F7' opacity='0.40'/>
 </svg>
 """
 
@@ -196,7 +184,7 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 0 
     padding-right: 0.75rem !important;
 }}
 
-/* ================= ROYAL NAVY SIDEBAR WITH BOTTOM WAVE GLOW ================= */
+/* ================= ROYAL NAVY SIDEBAR ================= */
 section[data-testid="stSidebar"] {{
     background:
         radial-gradient(220px 280px at 50% 100%, rgba(37, 99, 235, 0.55), transparent 72%),
@@ -210,43 +198,47 @@ section[data-testid="stSidebar"] {{
     transform: none !important;
 }}
 section[data-testid="stSidebar"] > div:first-child {{
-    padding-top: 0.45rem !important;
+    padding-top: 0.4rem !important;
     padding-left: 0.5rem !important;
     padding-right: 0.5rem !important;
     padding-bottom: 0 !important;
 }}
-.side-brand-wrap {{ text-align: center; padding-bottom: 4px; margin-bottom: 3px; }}
+.side-brand-wrap {{ text-align: center; padding-bottom: 3px; margin-bottom: 2px; }}
 .side-brain {{
-    width: 62px; height: 62px; margin: 0 auto 4px auto;
+    width: 60px; height: 60px; margin: 0 auto 4px auto;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #38BDF8, #6366F1 55%, #1E1B4B 100%);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.8rem;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.85);
+    font-size: 1.75rem;
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.88), 0 0 0 4px rgba(56, 189, 248, 0.16);
     border: 2px solid rgba(125, 211, 252, 0.90);
 }}
-.side-brand-name {{ font-size: 1.06rem; font-weight: 900; color: #FFFFFF; }}
+.side-brand-name {{ font-size: 1.04rem; font-weight: 900; color: #FFFFFF; }}
 .side-brand-name span {{ color: #38BDF8; }}
-.side-brand-sub {{ font-size: 0.56rem; color: #93C5FD; font-weight: 600; line-height: 1.18; margin-top: 2px; }}
+.side-brand-sub {{ font-size: 0.55rem; color: #93C5FD; font-weight: 600; line-height: 1.16; margin-top: 2px; }}
 
-/* Hide all sidebar radio circles */
+/* HIDE EVERY RADIO CIRCLE VARIANT, ZERO PADDING OFFSET */
 section[data-testid="stSidebar"] input[type="radio"] {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label::before {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > span:first-child {{ display: none !important; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:not([data-testid="stMarkdownContainer"]) {{
+    display: none !important;
+}}
 
-section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 3px !important; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 2px !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     background: transparent !important;
     border-radius: 9px !important;
-    padding: 5px 8px !important;
+    padding: 4px 8px !important;
     color: #CBD5E1 !important;
     font-weight: 600 !important;
-    font-size: 0.73rem !important;
+    font-size: 0.72rem !important;
     border: 1px solid transparent !important;
     margin-left: 0 !important;
+    padding-left: 8px !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
@@ -256,34 +248,35 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     color: inherit !important;
-    font-size: 0.73rem !important;
+    font-size: 0.72rem !important;
+    margin: 0 !important;
 }}
 
-/* Sidebar epoch + flag */
+/* Sidebar epoch + flag visible at bottom */
 .side-epoch-box {{
-    margin-top: 5px; padding: 6px 8px; border-radius: 10px;
+    margin-top: 5px; padding: 5px 7px; border-radius: 9px;
     background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(180,83,9,0.18));
     border: 1px solid rgba(251,191,36,0.55);
     text-align: center;
 }}
-.side-epoch-box .t {{ color: #FDE047; font-weight: 900; font-size: 0.70rem; }}
-.side-epoch-box .s {{ color: #FEF3C7; font-size: 0.56rem; font-weight: 600; margin-top: 2px; line-height: 1.14; }}
+.side-epoch-box .t {{ color: #FDE047; font-weight: 900; font-size: 0.66rem; }}
+.side-epoch-box .s {{ color: #FEF3C7; font-size: 0.54rem; font-weight: 600; margin-top: 1px; line-height: 1.12; }}
 
-.side-flag-box {{ margin-top: 5px; text-align: center; }}
+.side-flag-box {{ margin-top: 5px; text-align: center; padding-bottom: 6px; }}
 .eth-flag-big {{
-    width: 100%; height: 36px; border-radius: 8px; overflow: hidden;
+    width: 100%; height: 32px; border-radius: 7px; overflow: hidden;
     border: 1.5px solid rgba(255, 255, 255, 0.42);
     background: linear-gradient(180deg, #078930 33.3%, #FCDD09 33.3% 66.6%, #DA121A 66.6% 100%);
     display: flex; align-items: center; justify-content: center;
 }}
 .eth-star {{
-    width: 19px; height: 19px; border-radius: 50%;
+    width: 17px; height: 17px; border-radius: 50%;
     background: #1D4ED8; color: #FDE047;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.72rem; font-weight: 900; border: 1.5px solid #FDE047;
+    font-size: 0.66rem; font-weight: 900; border: 1.5px solid #FDE047;
 }}
-.side-am {{ color: #FDE047; font-size: 0.65rem; font-weight: 800; margin-top: 4px; }}
-.side-pride {{ color: #CBD5E1; font-size: 0.56rem; font-weight: 600; line-height: 1.16; margin-top: 1px; }}
+.side-am {{ color: #FDE047; font-size: 0.62rem; font-weight: 800; margin-top: 3px; }}
+.side-pride {{ color: #CBD5E1; font-size: 0.54rem; font-weight: 600; line-height: 1.14; margin-top: 1px; }}
 
 /* ================= TOP STRIP ================= */
 .top-strip {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }}
@@ -330,12 +323,13 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }}
 .hero-wave {{
-    width: 84px; height: 6px; margin-top: 3px; margin-left: auto;
+    width: 84px; height: 7px; margin-top: 3px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
+    box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.45);
 }}
 
-/* ================= 6 KPI CARDS ================= */
+/* ================= 6 KPI CARDS WITH COLORED ICONS ================= */
 .kpi-grid {{
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px; margin-bottom: 6px;
@@ -348,8 +342,15 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .kpi-ic {{
     width: 27px; height: 27px; border-radius: 7px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; flex-shrink: 0; background: #E0F2FE; border: 1px solid #BAE6FD;
+    font-size: 0.85rem; flex-shrink: 0;
+    border: 1px solid transparent;
 }}
+.kpi-ic.c1 {{ background: #DBEAFE; border-color: #93C5FD; }}
+.kpi-ic.c2 {{ background: #EDE9FE; border-color: #C4B5FD; }}
+.kpi-ic.c3 {{ background: #D1FAE5; border-color: #6EE7B7; }}
+.kpi-ic.c4 {{ background: #FEF3C7; border-color: #FCD34D; }}
+.kpi-ic.c5 {{ background: #FCE7F3; border-color: #F9A8D4; }}
+.kpi-ic.c6 {{ background: #E0F2FE; border-color: #7DD3FC; }}
 .kpi-lbl {{ font-size: 0.46rem; color: #64748B; font-weight: 800; }}
 .kpi-val {{ font-size: 0.78rem; font-weight: 900; color: #0F172A; line-height: 1.06; }}
 .kpi-sub {{ font-size: 0.48rem; color: #0284C7; font-weight: 700; }}
@@ -447,27 +448,35 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* Quick Examples: 2 stacked lines */
+/* Quick Examples: strictly left-aligned 2 lines + arrow right */
 div.st-key-qe_card div[data-testid="stButton"] button {{
     background: #F8FBFF !important;
     border: 1px solid #DBEAFE !important;
     border-radius: 8px !important;
     text-align: left !important;
     justify-content: flex-start !important;
+    align-items: flex-start !important;
     padding: 4px 8px !important;
     height: auto !important;
-    min-height: 38px !important;
+    min-height: 36px !important;
     margin-bottom: 3px !important;
     color: #0F172A !important;
-    font-size: 0.64rem !important;
+    font-size: 0.62rem !important;
     font-weight: 800 !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
     white-space: pre-line !important;
+}}
+div.st-key-qe_card div[data-testid="stButton"] button > div,
+div.st-key-qe_card div[data-testid="stButton"] button > div > div,
+div.st-key-qe_card div[data-testid="stButton"] button [data-testid="stMarkdownContainer"] {{
+    text-align: left !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button p {{
     text-align: left !important;
-    font-size: 0.64rem !important;
-    line-height: 1.2 !important;
+    font-size: 0.62rem !important;
+    line-height: 1.22 !important;
     margin: 0 !important;
     white-space: pre-line !important;
 }}
@@ -523,7 +532,7 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* ================= FULL-BLEED CURVED WAVE FOOTER (NO BOX BORDER) ================= */
+/* ================= FULL-BLEED CURVED WAVE FOOTER (TALLER, TEXT CENTERED) ================= */
 .footer-wrap {{
     margin-top: 6px;
     margin-left: -0.75rem;
@@ -534,8 +543,8 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
     position: relative;
 }}
 .footer-bar {{
-    min-height: 58px;
-    padding: 14px 26px 20px 26px;
+    min-height: 68px;
+    padding: 8px 26px 18px 26px;
     background: url('{FOOTER_BG_URL}') bottom/100% 100% no-repeat !important;
     color: #E0F2FE;
     display: flex;
@@ -692,7 +701,7 @@ with st.sidebar:
     <div class="side-flag-box">
         <div class="eth-flag-big"><div class="eth-star">★</div></div>
         <div class="side-am">ኢትዮጵያ ትልቅ ናት</div>
-        <div class="side-pride">Ethiopia<br>Our Pride ♡</div>
+        <div class="side-pride">Ethiopia<br>Our Pride ❤</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -732,7 +741,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     st.markdown("""
     <div class="kpi-grid">
         <div class="kpi-card">
-            <div class="kpi-ic">⚙️</div>
+            <div class="kpi-ic c1">⚙️</div>
             <div>
                 <div class="kpi-lbl">Parameters</div>
                 <div class="kpi-val">105.6M</div>
@@ -740,7 +749,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-ic">🧩</div>
+            <div class="kpi-ic c2">🧩</div>
             <div>
                 <div class="kpi-lbl">Model Dimension</div>
                 <div class="kpi-val">512</div>
@@ -748,7 +757,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-ic">🗂️</div>
+            <div class="kpi-ic c3">🗂️</div>
             <div>
                 <div class="kpi-lbl">Vocabulary</div>
                 <div class="kpi-val">40,000</div>
@@ -756,7 +765,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-ic">🏆</div>
+            <div class="kpi-ic c4">🏆</div>
             <div>
                 <div class="kpi-lbl">Training</div>
                 <div class="kpi-val">5 / 5</div>
@@ -764,7 +773,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-ic">🎯</div>
+            <div class="kpi-ic c5">🎯</div>
             <div>
                 <div class="kpi-lbl">Final Validation Loss</div>
                 <div class="kpi-val">2.96</div>
@@ -772,7 +781,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-ic">⏱️</div>
+            <div class="kpi-ic c6">⏱️</div>
             <div>
                 <div class="kpi-lbl">Final Step</div>
                 <div class="kpi-val">543,278</div>
@@ -881,7 +890,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 ("Thank you very much!", "እጅግ አመሰግናለሁ!"),
             ]
             for idx, (en_txt, am_txt) in enumerate(examples):
-                if st.button(f"{en_txt}\n{am_txt}  →", key=f"qe_btn_{idx}", use_container_width=True):
+                if st.button(f"{en_txt}\n{am_txt}                                              →", key=f"qe_btn_{idx}", use_container_width=True):
                     st.session_state.input_text = en_txt
                     run_translation(en_txt, to_amharic=True)
                     st.rerun()
