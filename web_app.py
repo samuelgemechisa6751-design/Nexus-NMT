@@ -326,7 +326,6 @@ if "confidence" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 
-# Normalize history safely
 _normalized = []
 for _item in st.session_state.history:
     if isinstance(_item, dict):
@@ -349,7 +348,6 @@ def _apply_language_change(new_src_lang):
     if new_src_lang != st.session_state.src_lang:
         prev_in = st.session_state.get("input_box", "")
         prev_out = st.session_state.get("output_text", "")
-
         st.session_state.src_lang = new_src_lang
 
         if new_src_lang == "am":
@@ -358,7 +356,6 @@ def _apply_language_change(new_src_lang):
         else:
             st.session_state.input_box = prev_out if prev_out else "Hello, how are you?"
             st.session_state.output_text = prev_in
-
         st.session_state.confidence = None
 
 def on_from_change():
@@ -657,8 +654,12 @@ with hist_col:
                     use_container_width=True,
                 )
 
-        # Small right-aligned Clear button
         _, clear_col = st.columns([4, 1.3])
         with clear_col:
             st.button(
-                "
+                "🗑 Clear",
+                key="clear_all_hist",
+                on_click=clear_history,
+                help="Clear all history",
+                use_container_width=True,
+            )
