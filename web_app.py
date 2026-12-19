@@ -18,60 +18,102 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. SELF-CONTAINED DAYTIME ADDIS ABABA SVG HERO BACKGROUND
+# 2. RICH DAYTIME ADDIS ABABA + MESKEL SQUARE MONUMENT SVG HERO
 # ============================================================
 HERO_SVG = """
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='xMidYMid slice'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 260' preserveAspectRatio='xMidYMid slice'>
   <defs>
     <linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#4FB3FF'/>
-      <stop offset='55%' stop-color='#B6E5FF'/>
-      <stop offset='100%' stop-color='#EDF8FF'/>
+      <stop offset='0%' stop-color='#1E90FF'/>
+      <stop offset='45%' stop-color='#6EC6FF'/>
+      <stop offset='100%' stop-color='#E8F7FF'/>
     </linearGradient>
     <linearGradient id='mtn' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#4589BC'/>
-      <stop offset='100%' stop-color='#77B5D9'/>
+      <stop offset='0%' stop-color='#3B7EA8'/>
+      <stop offset='100%' stop-color='#76B5D8'/>
     </linearGradient>
     <linearGradient id='mtn2' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#3874A0'/>
-      <stop offset='100%' stop-color='#66A4C8'/>
+      <stop offset='0%' stop-color='#2E6B94'/>
+      <stop offset='100%' stop-color='#64A4CA'/>
     </linearGradient>
     <linearGradient id='grass' x1='0' y1='0' x2='0' y2='1'>
-      <stop offset='0%' stop-color='#4CAF50'/>
+      <stop offset='0%' stop-color='#43A047'/>
       <stop offset='100%' stop-color='#1B5E20'/>
     </linearGradient>
+    <linearGradient id='mon' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#CBD5E1'/>
+      <stop offset='50%' stop-color='#F8FAFC'/>
+      <stop offset='100%' stop-color='#94A3B8'/>
+    </linearGradient>
   </defs>
-  <rect width='1600' height='240' fill='url(#sky)'/>
-  <ellipse cx='280' cy='42' rx='95' ry='20' fill='#FFFFFF' opacity='0.88'/>
-  <ellipse cx='340' cy='34' rx='70' ry='16' fill='#FFFFFF' opacity='0.92'/>
-  <ellipse cx='520' cy='56' rx='80' ry='16' fill='#FFFFFF' opacity='0.78'/>
-  <ellipse cx='1180' cy='40' rx='110' ry='22' fill='#FFFFFF' opacity='0.88'/>
-  <ellipse cx='1260' cy='30' rx='75' ry='16' fill='#FFFFFF' opacity='0.92'/>
-  <polygon points='420,170 650,68 880,170' fill='url(#mtn)' opacity='0.88'/>
-  <polygon points='720,170 1020,54 1320,170' fill='url(#mtn2)' opacity='0.92'/>
-  <polygon points='1050,175 1310,86 1580,175' fill='url(#mtn)' opacity='0.72'/>
-  <rect x='790' y='115' width='26' height='55' fill='#E2E8F0'/>
-  <rect x='820' y='98' width='34' height='72' fill='#F1F5F9'/>
-  <rect x='858' y='108' width='28' height='62' fill='#CBD5E1'/>
-  <rect x='890' y='88' width='38' height='82' fill='#E2E8F0'/>
-  <rect x='932' y='118' width='30' height='52' fill='#F8FAFC'/>
-  <rect x='1045' y='102' width='32' height='68' fill='#E2E8F0'/>
-  <rect x='1080' y='84' width='42' height='86' fill='#F1F5F9'/>
-  <rect x='1125' y='110' width='28' height='60' fill='#CBD5E1'/>
-  <rect x='968' y='50' width='18' height='120' fill='#CBD5E1'/>
-  <polygon points='977,20 964,58 990,58' fill='#94A3B8'/>
-  <rect x='952' y='158' width='50' height='14' fill='#94A3B8'/>
-  <path d='M0,175 Q400,145 800,170 T1600,165 L1600,240 L0,240 Z' fill='url(#grass)'/>
-  <circle cx='710' cy='162' r='18' fill='#2E7D32'/>
-  <circle cx='735' cy='168' r='14' fill='#388E3C'/>
-  <circle cx='1010' cy='164' r='16' fill='#2E7D32'/>
-  <circle cx='1032' cy='170' r='13' fill='#388E3C'/>
+  <rect width='1600' height='260' fill='url(#sky)'/>
+  <!-- fluffy clouds -->
+  <ellipse cx='260' cy='42' rx='105' ry='22' fill='#FFFFFF' opacity='0.90'/>
+  <ellipse cx='335' cy='32' rx='75' ry='18' fill='#FFFFFF' opacity='0.94'/>
+  <ellipse cx='515' cy='58' rx='85' ry='17' fill='#FFFFFF' opacity='0.80'/>
+  <ellipse cx='1150' cy='38' rx='120' ry='24' fill='#FFFFFF' opacity='0.90'/>
+  <ellipse cx='1245' cy='28' rx='80' ry='18' fill='#FFFFFF' opacity='0.95'/>
+  <!-- Entoto mountain range -->
+  <polygon points='360,185 620,62 890,185' fill='url(#mtn)' opacity='0.90'/>
+  <polygon points='700,190 1040,48 1360,190' fill='url(#mtn2)' opacity='0.94'/>
+  <polygon points='1080,195 1340,92 1600,195' fill='url(#mtn)' opacity='0.78'/>
+  <!-- Addis Ababa buildings -->
+  <rect x='780' y='120' width='24' height='60' fill='#CBD5E1'/>
+  <rect x='808' y='104' width='32' height='76' fill='#F1F5F9'/>
+  <rect x='844' y='114' width='26' height='66' fill='#E2E8F0'/>
+  <rect x='874' y='92' width='36' height='88' fill='#F8FAFC'/>
+  <rect x='914' y='124' width='28' height='56' fill='#CBD5E1'/>
+  <rect x='1040' y='106' width='30' height='74' fill='#E2E8F0'/>
+  <rect x='1074' y='86' width='40' height='94' fill='#F1F5F9'/>
+  <rect x='1118' y='112' width='26' height='68' fill='#CBD5E1'/>
+  <rect x='1150' y='98' width='34' height='82' fill='#F8FAFC'/>
+  <!-- Meskel Square Obelisk Monument -->
+  <rect x='978' y='52' width='20' height='128' fill='url(#mon)'/>
+  <polygon points='988,18 974,60 1002,60' fill='#94A3B8'/>
+  <rect x='958' y='166' width='60' height='16' fill='#94A3B8'/>
+  <rect x='966' y='160' width='44' height='8' fill='#CBD5E1'/>
+  <!-- Greenery park -->
+  <path d='M0,182 Q380,148 780,176 T1600,170 L1600,260 L0,260 Z' fill='url(#grass)'/>
+  <!-- trees -->
+  <circle cx='700' cy='168' r='20' fill='#2E7D32'/>
+  <circle cx='728' cy='174' r='15' fill='#388E3C'/>
+  <circle cx='1018' cy='170' r='18' fill='#2E7D32'/>
+  <circle cx='1042' cy='176' r='14' fill='#388E3C'/>
 </svg>
 """
 HERO_BG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(HERO_SVG)
 
 # ============================================================
-# 3. FINAL CSS
+# 3. BOTTOM SKYLINE + WAVE SILHOUETTE SVG
+# ============================================================
+BOTTOM_SVG = """
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 60' preserveAspectRatio='none'>
+  <defs>
+    <linearGradient id='fw' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#06163A'/>
+      <stop offset='45%' stop-color='#0A3B82'/>
+      <stop offset='80%' stop-color='#0E4DA4'/>
+      <stop offset='100%' stop-color='#3B82F6'/>
+    </linearGradient>
+  </defs>
+  <path d='M0,34 C260,16 520,46 820,26 C1120,8 1380,42 1600,20 L1600,60 L0,60 Z' fill='url(#fw)'/>
+  <g fill='#06163A' opacity='0.85'>
+    <rect x='1080' y='22' width='16' height='30'/>
+    <rect x='1100' y='14' width='20' height='38'/>
+    <rect x='1124' y='26' width='14' height='26'/>
+    <rect x='1142' y='10' width='18' height='42'/>
+    <rect x='1164' y='24' width='16' height='28'/>
+    <rect x='1200' y='16' width='22' height='36'/>
+    <rect x='1226' y='28' width='14' height='24'/>
+    <rect x='1260' y='12' width='18' height='40'/>
+    <polygon points='1269,0 1263,12 1275,12'/>
+  </g>
+</svg>
+"""
+BOTTOM_SVG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(BOTTOM_SVG)
+
+# ============================================================
+# 4. FINAL CSS
 # ============================================================
 st.markdown(f"""
 <style>
@@ -101,8 +143,8 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 0 
 section[data-testid="stSidebar"] {{
     background: linear-gradient(180deg, #06163A 0%, #082456 52%, #051432 100%) !important;
     border-right: 1px solid rgba(56, 189, 248, 0.28) !important;
-    width: 210px !important;
-    min-width: 210px !important;
+    width: 212px !important;
+    min-width: 212px !important;
     display: block !important;
     visibility: visible !important;
     transform: none !important;
@@ -122,14 +164,18 @@ section[data-testid="stSidebar"] > div:first-child {{
     box-shadow: 0 0 24px rgba(56, 189, 248, 0.85);
     border: 2px solid rgba(125, 211, 252, 0.90);
 }}
-.side-brand-name {{ font-size: 1.05rem; font-weight: 900; color: #FFFFFF; }}
+.side-brand-name {{ font-size: 1.06rem; font-weight: 900; color: #FFFFFF; }}
 .side-brand-name span {{ color: #38BDF8; }}
 .side-brand-sub {{ font-size: 0.56rem; color: #93C5FD; font-weight: 600; line-height: 1.18; margin-top: 2px; }}
 
-/* HIDE ONLY RADIO CIRCLE, KEEP LABEL TEXT VISIBLE */
-section[data-testid="stSidebar"] div[role="radiogroup"] input[type="radio"] {{ display: none !important; }}
+/* COMPLETELY HIDE SIDEBAR RADIO CIRCLES (ALL STREAMLIT CLOUD DOM VARIANTS) */
+section[data-testid="stSidebar"] input[type="radio"] {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label::before {{ display: none !important; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > span:first-child {{ display: none !important; }}
+
 section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 3px !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     background: transparent !important;
@@ -140,8 +186,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label {{
     font-size: 0.73rem !important;
     border: 1px solid transparent !important;
     margin-left: 0 !important;
-    display: flex !important;
-    align-items: center !important;
 }}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 65%, #4F46E5 100%) !important;
@@ -152,8 +196,6 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     color: inherit !important;
     font-size: 0.73rem !important;
-    display: block !important;
-    visibility: visible !important;
 }}
 
 /* Sidebar epoch + flag */
@@ -215,7 +257,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     border: 1.5px solid #93C5FD;
     box-shadow: 0 6px 18px rgba(12, 42, 90, 0.10);
     display: flex; justify-content: space-between; align-items: center;
-    min-height: 94px;
+    min-height: 96px;
 }}
 .hero-left h1 {{ margin: 0; font-size: 1.85rem; font-weight: 900; color: #0A1838; letter-spacing: -0.03em; }}
 .hero-left h1 span {{ color: #2563EB; }}
@@ -227,7 +269,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }}
 .hero-wave {{
-    width: 80px; height: 5px; margin-top: 3px; margin-left: auto;
+    width: 84px; height: 6px; margin-top: 3px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
 }}
@@ -288,7 +330,7 @@ div[data-testid="stTextArea"] textarea {{
 }}
 .char-count {{ font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }}
 
-/* ================= GUARANTEED CIRCULAR GRADIENT SWAP BUTTON ================= */
+/* ================= CIRCULAR GRADIENT SWAP BUTTON (WORKING) ================= */
 div.st-key-swap_center_btn {{
     position: relative !important;
     width: 46px !important;
@@ -344,24 +386,36 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* Quick Examples clickable buttons */
+/* Compact left-aligned Quick Examples buttons matching mockup */
 div.st-key-qe_card div[data-testid="stButton"] button {{
     background: #F8FBFF !important;
     border: 1px solid #DBEAFE !important;
     border-radius: 8px !important;
     text-align: left !important;
     justify-content: flex-start !important;
-    padding: 4px 8px !important;
+    padding: 3px 7px !important;
     height: auto !important;
-    min-height: 38px !important;
-    margin-bottom: 3px !important;
+    min-height: 30px !important;
+    margin-bottom: 2px !important;
     color: #0F172A !important;
-    font-size: 0.66rem !important;
+    font-size: 0.60rem !important;
     font-weight: 800 !important;
+    line-height: 1.15 !important;
+}}
+div.st-key-qe_card div[data-testid="stButton"] button p {{
+    text-align: left !important;
+    font-size: 0.60rem !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button:hover {{
     background: #EFF6FF !important;
     border-color: #93C5FD !important;
+}}
+.qe-more {{
+    text-align: center; font-size: 0.58rem; font-weight: 800; color: #2563EB;
+    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 2px;
+    margin-top: 2px;
 }}
 
 /* Bottom cards */
@@ -406,26 +460,32 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* Footer bar with bottom gradient wave */
-.footer-bar {{
+/* Bottom footer with Addis Ababa skyline silhouette + wave */
+.footer-wrap {{
     margin-top: 4px;
-    padding: 5px 14px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #06163A 0%, #0A2E68 55%, #0E4DA4 100%);
+    border-radius: 10px 10px 14px 14px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: #06163A;
+}}
+.footer-bar {{
+    padding: 5px 14px 16px 14px;
+    background:
+        linear-gradient(90deg, rgba(6,22,58,0.95) 0%, rgba(10,46,104,0.88) 55%, rgba(14,77,164,0.78) 100%),
+        url('{BOTTOM_SVG_URL}') bottom/100% 34px no-repeat;
     color: #E0F2FE;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.64rem;
     font-weight: 700;
-    border: 1px solid rgba(56, 189, 248, 0.35);
 }}
 .footer-bar span {{ color: #FDE047; }}
 </style>
 """, unsafe_allow_html=True)
 
 # ============================================================
-# 4. LOAD MODEL
+# 5. LOAD MODEL
 # ============================================================
 hf_token = st.secrets.get("HF_TOKEN", os.environ.get("HF_TOKEN", None))
 
@@ -464,7 +524,7 @@ except Exception as e:
     st.stop()
 
 # ============================================================
-# 5. TRANSLATION ENGINE
+# 6. TRANSLATION ENGINE
 # ============================================================
 BOS_ID = tokenizer.token_to_id("<s>")
 EOS_ID = tokenizer.token_to_id("</s>")
@@ -512,7 +572,7 @@ def translate_text(text, to_amharic=True, max_len=128):
     return (out if out else "[Empty]"), conf
 
 # ============================================================
-# 6. SESSION STATE
+# 7. SESSION STATE
 # ============================================================
 if "src_lang" not in st.session_state:
     st.session_state.src_lang = "en"
@@ -533,7 +593,7 @@ def run_translation(text, to_amharic):
     st.session_state.history.insert(0, {"src": text, "tgt": out, "lang": "en" if to_amharic else "am"})
 
 # ============================================================
-# 7. SIDEBAR
+# 8. SIDEBAR
 # ============================================================
 with st.sidebar:
     st.markdown("""
@@ -572,7 +632,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # ============================================================
-# 8. MAIN VIEWS
+# 9. MAIN VIEWS
 # ============================================================
 if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
     st.markdown("""
@@ -756,7 +816,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                 ("Thank you very much!", "እጅግ አመሰግናለሁ!"),
             ]
             for idx, (en_txt, am_txt) in enumerate(examples):
-                if st.button(f"**{en_txt}**\n\n{am_txt}  →", key=f"qe_btn_{idx}", use_container_width=True):
+                if st.button(f"{en_txt}\n{am_txt}  →", key=f"qe_btn_{idx}", use_container_width=True):
                     st.session_state.input_text = en_txt
                     run_translation(en_txt, to_amharic=True)
                     st.rerun()
@@ -855,9 +915,11 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         """, unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="footer-bar">
-        <div>● Nexus NMT v1.0 &nbsp;|&nbsp; <span>Epoch 5 • Step 543,278</span></div>
-        <div>Made with ❤️ for a Multilingual Ethiopia</div>
+    <div class="footer-wrap">
+        <div class="footer-bar">
+            <div>● Nexus NMT v1.0 &nbsp;|&nbsp; <span>Epoch 5 • Step 543,278</span></div>
+            <div>Made with ❤️ for a Multilingual Ethiopia</div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
