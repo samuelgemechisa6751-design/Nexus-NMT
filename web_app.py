@@ -416,14 +416,6 @@ div.st-key-ws_card {{
     box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
     margin-bottom: 6px !important;
 }}
-div.st-key-qe_card {{
-    background: #FFFFFF !important;
-    border-radius: 14px !important;
-    padding: 8px 10px !important;
-    border: 1.5px solid #CFE1F5 !important;
-    box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
-    margin-bottom: 6px !important;
-}}
 
 .box-label {{ font-size: 0.68rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }}
 div[data-testid="stTextArea"] label {{ display: none !important; }}
@@ -483,35 +475,7 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* QUICK EXAMPLES */
-div.st-key-qe_card div[data-testid="stButton"] button {{
-    background: #F8FBFF !important; border: 1px solid #DBEAFE !important;
-    border-radius: 8px !important; text-align: left !important;
-    justify-content: flex-start !important; align-items: flex-start !important;
-    padding: 4px 8px !important; height: auto !important; min-height: 36px !important;
-    margin-bottom: 3px !important; color: #0F172A !important;
-    font-size: 0.62rem !important; font-weight: 800 !important;
-    line-height: 1.22 !important; white-space: pre-line !important;
-}}
-div.st-key-qe_card div[data-testid="stButton"] button > div,
-div.st-key-qe_card div[data-testid="stButton"] button > div > div,
-div.st-key-qe_card div[data-testid="stButton"] button [data-testid="stMarkdownContainer"] {{
-    text-align: left !important; justify-content: flex-start !important; width: 100% !important;
-}}
-div.st-key-qe_card div[data-testid="stButton"] button p {{
-    text-align: left !important; font-size: 0.62rem !important;
-    line-height: 1.22 !important; margin: 0 !important; white-space: pre-line !important;
-}}
-div.st-key-qe_card div[data-testid="stButton"] button:hover {{
-    background: #EFF6FF !important; border-color: #93C5FD !important;
-}}
-.qe-more {{
-    text-align: center; font-size: 0.58rem; font-weight: 800; color: #2563EB;
-    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; padding: 2px;
-    margin-top: 2px;
-}}
-
-/* BOTTOM 3 CARDS (MOVED TO MODEL INFO) */
+/* BOTTOM 3 CARDS (UNDER MODEL INFO) */
 .bottom-card {{
     background: #FFFFFF; border-radius: 12px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
@@ -743,7 +707,6 @@ with st.sidebar:
 # 9. MAIN VIEWS
 # ============================================================
 if "Model Info" in nav or "Analytics" in nav:
-    # ==== MOVED LOWER ANALYTICS BLOCK UNDER MODEL INFO / ANALYTICS ====
     st.markdown("## 🧠 Nexus-NMT — Model Information & Performance")
 
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
@@ -887,7 +850,7 @@ elif "About" in nav:
     """)
 
 else:
-    # ==== DASHBOARD / TRANSLATE / EXAMPLES (CLEANER, NO BOTTOM ANALYTICS) ====
+    # ==== DASHBOARD / TRANSLATE / EXAMPLES ====
     st.markdown("""
     <div class="top-strip">
         <div class="status-pill">✔ Model Status: Ready</div>
@@ -970,102 +933,84 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    work_col, qe_col = st.columns([2.35, 1], gap="small")
-
-    with work_col:
-        with st.container(key="ws_card"):
-            d1, d2, _ = st.columns([1.1, 1.15, 1.75])
-            with d1:
-                if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
-                    st.session_state.src_lang = "en"
-                    st.rerun()
-            with d2:
-                if st.button("⇄ Amharic → English", type="primary" if st.session_state.src_lang == "am" else "secondary", use_container_width=True, key="dir_am_en"):
-                    st.session_state.src_lang = "am"
-                    st.rerun()
-
-            in_c, swap_c, out_c = st.columns([1.08, 0.34, 1.08], vertical_alignment="center")
-
-            with in_c:
-                src_head = (
-                    f'{UK_FLAG_SVG} English Text'
-                    if st.session_state.src_lang == "en" else
-                    f'{ETH_FLAG_SVG} የአማርኛ ጽሑፍ'
-                )
-                st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
-                user_in = st.text_area(
-                    "Source",
-                    value=st.session_state.input_text,
-                    placeholder="Type your English sentence here..." if st.session_state.src_lang == "en" else "በአማርኛ ዓረፍተ ነገር ይጻፉ...",
-                    max_chars=200,
-                    label_visibility="collapsed",
-                    key="ta_src_main",
-                )
-                st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
-
-            with swap_c:
-                with st.container(key="swap_center_btn"):
-                    if st.button("⇄", key="swap_btn_inner", use_container_width=True):
-                        st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
-                        st.session_state.input_text, st.session_state.output_text = (
-                            st.session_state.output_text,
-                            st.session_state.input_text,
-                        )
-                        st.rerun()
-
-            with out_c:
-                tgt_head = (
-                    f'{ETH_FLAG_SVG} Amharic Translation'
-                    if st.session_state.src_lang == "en" else
-                    f'{UK_FLAG_SVG} English Translation'
-                )
-                st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
-                out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
-                st.markdown(
-                    f'<div class="{out_cls}">{html.escape(st.session_state.output_text or "Translation will appear here...")}</div>',
-                    unsafe_allow_html=True,
-                )
-
-            a1, a2, a3, a4 = st.columns([1.3, 1.4, 0.75, 0.85])
-            with a1:
-                st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
-            with a2:
-                go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
-            with a3:
-                if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
-                    st.session_state.input_text = ""
-                    st.session_state.output_text = ""
-                    st.session_state.confidence = None
-                    st.rerun()
-            with a4:
-                st.download_button(
-                    "⬇ Download",
-                    data=(st.session_state.output_text or "").encode("utf-8"),
-                    file_name="nexus_nmt_translation.txt",
-                    mime="text/plain",
-                    use_container_width=True,
-                    key="btn_download_ws",
-                )
-
-            if go and user_in.strip():
-                run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
+    # FULL-WIDTH TRANSLATION WORKSPACE (Quick Examples REMOVED)
+    with st.container(key="ws_card"):
+        d1, d2, _ = st.columns([1.1, 1.15, 1.75])
+        with d1:
+            if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
+                st.session_state.src_lang = "en"
+                st.rerun()
+        with d2:
+            if st.button("⇄ Amharic → English", type="primary" if st.session_state.src_lang == "am" else "secondary", use_container_width=True, key="dir_am_en"):
+                st.session_state.src_lang = "am"
                 st.rerun()
 
-    with qe_col:
-        with st.container(key="qe_card"):
-            st.markdown('<div style="font-size:0.72rem;font-weight:900;color:#0F172A;margin-bottom:3px;">⭐ Quick Examples</div>', unsafe_allow_html=True)
-            examples = [
-                ("Hello, how are you?", "ሰላም፣ እንዴት ነህ?"),
-                ("Ethiopia is a beautiful country.", "ኢትዮጵያ ውብ ሀገር ናት።"),
-                ("This book is very good.", "ይህ መጽሐፍ በጣም ጥሩ ነው።"),
-                ("Thank you very much!", "እጅግ አመሰግናለሁ!"),
-            ]
-            for idx, (en_txt, am_txt) in enumerate(examples):
-                if st.button(f"{en_txt}\n{am_txt}                                              →", key=f"qe_btn_{idx}", use_container_width=True):
-                    st.session_state.input_text = en_txt
-                    run_translation(en_txt, to_amharic=True)
+        in_c, swap_c, out_c = st.columns([1.08, 0.34, 1.08], vertical_alignment="center")
+
+        with in_c:
+            src_head = (
+                f'{UK_FLAG_SVG} English Text'
+                if st.session_state.src_lang == "en" else
+                f'{ETH_FLAG_SVG} የአማርኛ ጽሑፍ'
+            )
+            st.markdown(f'<div class="box-label">{src_head}</div>', unsafe_allow_html=True)
+            user_in = st.text_area(
+                "Source",
+                value=st.session_state.input_text,
+                placeholder="Type your English sentence here..." if st.session_state.src_lang == "en" else "በአማርኛ ዓረፍተ ነገር ይጻፉ...",
+                max_chars=200,
+                label_visibility="collapsed",
+                key="ta_src_main",
+            )
+            st.markdown(f'<div class="char-count">{len(user_in)}/200</div>', unsafe_allow_html=True)
+
+        with swap_c:
+            with st.container(key="swap_center_btn"):
+                if st.button("⇄", key="swap_btn_inner", use_container_width=True):
+                    st.session_state.src_lang = "am" if st.session_state.src_lang == "en" else "en"
+                    st.session_state.input_text, st.session_state.output_text = (
+                        st.session_state.output_text,
+                        st.session_state.input_text,
+                    )
                     st.rerun()
-            st.markdown('<div class="qe-more">View More Examples →</div>', unsafe_allow_html=True)
+
+        with out_c:
+            tgt_head = (
+                f'{ETH_FLAG_SVG} Amharic Translation'
+                if st.session_state.src_lang == "en" else
+                f'{UK_FLAG_SVG} English Translation'
+            )
+            st.markdown(f'<div class="box-label">{tgt_head}</div>', unsafe_allow_html=True)
+            out_cls = "out-box has-text" if st.session_state.output_text else "out-box"
+            st.markdown(
+                f'<div class="{out_cls}">{html.escape(st.session_state.output_text or "Translation will appear here...")}</div>',
+                unsafe_allow_html=True,
+            )
+
+        a1, a2, a3, a4 = st.columns([1.3, 1.4, 0.75, 0.85])
+        with a1:
+            st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+        with a2:
+            go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
+        with a3:
+            if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
+                st.session_state.input_text = ""
+                st.session_state.output_text = ""
+                st.session_state.confidence = None
+                st.rerun()
+        with a4:
+            st.download_button(
+                "⬇ Download",
+                data=(st.session_state.output_text or "").encode("utf-8"),
+                file_name="nexus_nmt_translation.txt",
+                mime="text/plain",
+                use_container_width=True,
+                key="btn_download_ws",
+            )
+
+        if go and user_in.strip():
+            run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
+            st.rerun()
 
     st.markdown("""
     <div class="footer-wrap">
