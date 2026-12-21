@@ -407,71 +407,128 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .kpi-val {{ font-size: 0.78rem; font-weight: 900; color: #0F172A; line-height: 1.06; }}
 .kpi-sub {{ font-size: 0.48rem; color: #0284C7; font-weight: 700; }}
 
-/* KEYED CONTAINERS */
+/* WORKSPACE CARD */
 div.st-key-ws_card {{
     background: #FFFFFF !important;
     border-radius: 14px !important;
-    padding: 8px 10px !important;
+    padding: 12px 16px !important;
     border: 1.5px solid #CFE1F5 !important;
     box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
     margin-bottom: 6px !important;
 }}
 
-.box-label {{ font-size: 0.68rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }}
+.box-label {{
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}}
 div[data-testid="stTextArea"] label {{ display: none !important; }}
 div[data-testid="stTextArea"] textarea {{
-    background: #F8FAFC !important; border: 1.5px solid #CBD5E1 !important;
-    border-radius: 9px !important; color: #0F172A !important;
-    font-size: 0.78rem !important; padding: 6px 8px !important;
-    min-height: 58px !important;
+    background: #F8FAFC !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    color: #0F172A !important;
+    font-size: 0.82rem !important;
+    padding: 8px 10px !important;
+    min-height: 104px !important;
+    height: 104px !important;
 }}
 .out-box {{
-    min-height: 58px; padding: 7px 9px; border-radius: 9px;
-    background: #F1F5F9; border: 1.5px solid #CBD5E1;
-    color: #64748B; font-size: 0.78rem;
+    min-height: 104px;
+    height: 104px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #F1F5F9;
+    border: 1.5px solid #CBD5E1;
+    color: #64748B;
+    font-size: 0.82rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
 }}
 .out-box.has-text {{
     background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%);
-    border-color: #93C5FD; color: #0F172A; font-weight: 700;
+    border-color: #93C5FD;
+    color: #0F172A;
+    font-weight: 700;
 }}
-.char-count {{ font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }}
+.char-count {{
+    font-size: 0.56rem;
+    color: #94A3B8;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 2px;
+}}
 
-/* CIRCULAR SWAP BUTTON */
+/* CENTERED CIRCULAR SWAP BUTTON */
 div.st-key-swap_center_btn {{
-    position: relative !important; width: 46px !important; height: 46px !important;
-    margin: 0 auto !important; overflow: visible !important;
+    position: relative !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
 }}
 div.st-key-swap_center_btn::before {{
-    content: "⇄" !important; position: absolute !important; inset: 0 !important;
-    display: flex !important; align-items: center !important; justify-content: center !important;
+    content: "⇄" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     border-radius: 50% !important;
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
-    color: #FFFFFF !important; font-size: 1.3rem !important; font-weight: 900 !important;
+    color: #FFFFFF !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
     border: 2px solid #FFFFFF !important;
     box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
-    z-index: 1 !important; pointer-events: none !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
 }}
 div.st-key-swap_center_btn button {{
-    position: relative !important; z-index: 2 !important;
-    width: 46px !important; height: 46px !important; min-height: 46px !important;
-    opacity: 0 !important; cursor: pointer !important; margin: 0 !important; padding: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }}
 
+/* CENTERED BUTTONS */
 .stButton > button[kind="primary"] {{
-    height: 30px !important; border-radius: 15px !important; border: none !important;
-    font-weight: 800 !important; font-size: 0.72rem !important; color: #FFFFFF !important;
+    height: 34px !important;
+    border-radius: 17px !important;
+    border: none !important;
+    font-weight: 800 !important;
+    font-size: 0.76rem !important;
+    color: #FFFFFF !important;
     background: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%) !important;
     box-shadow: 0 5px 12px rgba(37, 99, 235, 0.32) !important;
 }}
 .stButton > button:not([kind="primary"]) {{
-    height: 30px !important; border-radius: 9px !important;
-    border: 1px solid #CBD5E1 !important; background: #FFFFFF !important;
-    color: #1E293B !important; font-weight: 700 !important; font-size: 0.70rem !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
 }}
 div.stDownloadButton > button {{
-    height: 30px !important; border-radius: 9px !important;
-    border: 1px solid #CBD5E1 !important; background: #FFFFFF !important;
-    color: #1E293B !important; font-weight: 700 !important; font-size: 0.70rem !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
     width: 100% !important;
 }}
 
@@ -933,19 +990,21 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    # FULL-WIDTH TRANSLATION WORKSPACE (Quick Examples REMOVED)
+    # FULL-WIDTH CENTERED WORKSPACE (EQUAL BOXES)
     with st.container(key="ws_card"):
-        d1, d2, _ = st.columns([1.1, 1.15, 1.75])
-        with d1:
+        # Centered direction buttons
+        _, dc1, dc2, _ = st.columns([1.2, 1.15, 1.15, 1.2])
+        with dc1:
             if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
                 st.session_state.src_lang = "en"
                 st.rerun()
-        with d2:
+        with dc2:
             if st.button("⇄ Amharic → English", type="primary" if st.session_state.src_lang == "am" else "secondary", use_container_width=True, key="dir_am_en"):
                 st.session_state.src_lang = "am"
                 st.rerun()
 
-        in_c, swap_c, out_c = st.columns([1.08, 0.34, 1.08], vertical_alignment="center")
+        # Equal width input / swap / output columns
+        in_c, swap_c, out_c = st.columns([1, 0.30, 1], vertical_alignment="center")
 
         with in_c:
             src_head = (
@@ -987,18 +1046,19 @@ else:
                 unsafe_allow_html=True,
             )
 
-        a1, a2, a3, a4 = st.columns([1.3, 1.4, 0.75, 0.85])
-        with a1:
-            st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:5px;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
-        with a2:
+        # Centered action bar
+        _, c_try, c_go, c_clr, c_dl, _ = st.columns([0.35, 1.35, 1.5, 0.8, 0.9, 0.35])
+        with c_try:
+            st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:8px;text-align:center;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+        with c_go:
             go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
-        with a3:
+        with c_clr:
             if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
                 st.session_state.input_text = ""
                 st.session_state.output_text = ""
                 st.session_state.confidence = None
                 st.rerun()
-        with a4:
+        with c_dl:
             st.download_button(
                 "⬇ Download",
                 data=(st.session_state.output_text or "").encode("utf-8"),
