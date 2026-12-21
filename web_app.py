@@ -246,7 +246,7 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 0 
 .block-container {{
     max-width: 100% !important;
     padding-top: 0.3rem !important;
-    padding-bottom: 0.1rem !important;
+    padding-bottom: 0.25rem !important;
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
 }}
@@ -550,19 +550,23 @@ div.stDownloadButton > button {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* FOOTER WAVE */
+/* FOOTER WAVE — NO TEXT, LIFTED UP ABOVE BOTTOM "Manage app" BAR */
 .footer-wrap {{
-    margin-top: 6px; margin-left: -0.75rem; margin-right: -0.75rem;
-    border: none !important; border-radius: 0 !important;
-    background: transparent !important; position: relative;
+    margin-top: 6px;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    margin-bottom: 34px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    position: relative;
 }}
-.footer-bar {{
-    min-height: 68px; padding: 8px 26px 18px 26px;
-    background: url('{FOOTER_BG_URL}') bottom/100% 100% no-repeat !important;
-    color: #E0F2FE; display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.72rem; font-weight: 700; box-sizing: border-box;
+.footer-wave {{
+    height: 86px;
+    padding: 0;
+    margin: 0;
+    background: url('{FOOTER_BG_URL}') center/100% 100% no-repeat !important;
 }}
-.footer-bar span {{ color: #FDE047; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -885,7 +889,7 @@ elif "About" in nav:
     """)
 
 else:
-    # ==== DASHBOARD / TRANSLATE / EXAMPLES (KPI ROW REMOVED) ====
+    # ==== DASHBOARD / TRANSLATE / EXAMPLES ====
     st.markdown("""
     <div class="top-strip">
         <div class="status-pill">✔ Model Status: Ready</div>
@@ -915,7 +919,6 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    # FULL-WIDTH CENTERED WORKSPACE (EQUAL BOXES, NO KPI ROW ABOVE IT)
     with st.container(key="ws_card"):
         _, dc1, dc2, _ = st.columns([1.2, 1.15, 1.15, 1.2])
         with dc1:
@@ -994,11 +997,9 @@ else:
             run_translation(user_in, to_amharic=(st.session_state.src_lang == "en"))
             st.rerun()
 
+    # PURE WAVE + ADDIS SKYLINE FOOTER (NO TEXT), LIFTED ABOVE "Manage app"
     st.markdown("""
     <div class="footer-wrap">
-        <div class="footer-bar">
-            <div>● Nexus NMT v1.0 &nbsp;|&nbsp; <span>Epoch 5 • Step 543,278</span> &nbsp;|&nbsp; Made with ❤️ for a Multilingual Ethiopia</div>
-            <div></div>
-        </div>
+        <div class="footer-wave"></div>
     </div>
     """, unsafe_allow_html=True)
