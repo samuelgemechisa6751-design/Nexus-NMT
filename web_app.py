@@ -357,13 +357,13 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 
 /* HERO */
 .hero-banner {{
-    border-radius: 16px; padding: 12px 20px; margin-bottom: 6px;
+    border-radius: 16px; padding: 12px 20px; margin-bottom: 8px;
     background: url('{HERO_BG_URL}') center/cover no-repeat;
     background-color: #4AA3F0;
     border: 1.5px solid #7DD3FC;
     box-shadow: 0 8px 22px rgba(12, 42, 90, 0.14);
     display: flex; justify-content: space-between; align-items: center;
-    min-height: 112px; position: relative;
+    min-height: 118px; position: relative;
 }}
 .hero-left h1 {{ margin: 0; font-size: 2.15rem; font-weight: 900; color: #0A1838; letter-spacing: -0.035em; }}
 .hero-left h1 span {{
@@ -385,36 +385,14 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.35);
 }}
 
-/* 6 KPI CARDS */
-.kpi-grid {{ display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }}
-.kpi-card {{
-    background: #FFFFFF; border-radius: 10px; padding: 6px 7px;
-    border: 1px solid #CFE1F5; box-shadow: 0 4px 10px rgba(15, 42, 70, 0.05);
-    display: flex; align-items: center; gap: 5px; min-width: 0;
-}}
-.kpi-ic {{
-    width: 27px; height: 27px; border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; flex-shrink: 0; border: 1px solid transparent;
-}}
-.kpi-ic.c1 {{ background: #DBEAFE; border-color: #93C5FD; }}
-.kpi-ic.c2 {{ background: #EDE9FE; border-color: #C4B5FD; }}
-.kpi-ic.c3 {{ background: #D1FAE5; border-color: #6EE7B7; }}
-.kpi-ic.c4 {{ background: #FEF3C7; border-color: #FCD34D; }}
-.kpi-ic.c5 {{ background: #FCE7F3; border-color: #F9A8D4; }}
-.kpi-ic.c6 {{ background: #E0F2FE; border-color: #7DD3FC; }}
-.kpi-lbl {{ font-size: 0.46rem; color: #64748B; font-weight: 800; }}
-.kpi-val {{ font-size: 0.78rem; font-weight: 900; color: #0F172A; line-height: 1.06; }}
-.kpi-sub {{ font-size: 0.48rem; color: #0284C7; font-weight: 700; }}
-
 /* WORKSPACE CARD */
 div.st-key-ws_card {{
     background: #FFFFFF !important;
     border-radius: 14px !important;
-    padding: 12px 16px !important;
+    padding: 14px 18px !important;
     border: 1.5px solid #CFE1F5 !important;
     box-shadow: 0 6px 16px rgba(15, 42, 70, 0.06) !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 8px !important;
 }}
 
 .box-label {{
@@ -434,12 +412,12 @@ div[data-testid="stTextArea"] textarea {{
     color: #0F172A !important;
     font-size: 0.82rem !important;
     padding: 8px 10px !important;
-    min-height: 104px !important;
-    height: 104px !important;
+    min-height: 112px !important;
+    height: 112px !important;
 }}
 .out-box {{
-    min-height: 104px;
-    height: 104px;
+    min-height: 112px;
+    height: 112px;
     padding: 8px 10px;
     border-radius: 10px;
     background: #F1F5F9;
@@ -501,7 +479,7 @@ div.st-key-swap_center_btn button {{
     padding: 0 !important;
 }}
 
-/* CENTERED BUTTONS */
+/* BUTTONS */
 .stButton > button[kind="primary"] {{
     height: 34px !important;
     border-radius: 17px !important;
@@ -907,7 +885,7 @@ elif "About" in nav:
     """)
 
 else:
-    # ==== DASHBOARD / TRANSLATE / EXAMPLES ====
+    # ==== DASHBOARD / TRANSLATE / EXAMPLES (KPI ROW REMOVED) ====
     st.markdown("""
     <div class="top-strip">
         <div class="status-pill">✔ Model Status: Ready</div>
@@ -937,62 +915,8 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="kpi-grid">
-        <div class="kpi-card">
-            <div class="kpi-ic c1">⚙️</div>
-            <div>
-                <div class="kpi-lbl">Parameters</div>
-                <div class="kpi-val">105.6M</div>
-                <div class="kpi-sub">(44M core)</div>
-            </div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-ic c2">🧩</div>
-            <div>
-                <div class="kpi-lbl">Model Dimension</div>
-                <div class="kpi-val">512</div>
-                <div class="kpi-sub">8 Attention Heads</div>
-            </div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-ic c3">🗂️</div>
-            <div>
-                <div class="kpi-lbl">Vocabulary</div>
-                <div class="kpi-val">40,000</div>
-                <div class="kpi-sub">Shared Byte BPE</div>
-            </div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-ic c4">🏆</div>
-            <div>
-                <div class="kpi-lbl">Training</div>
-                <div class="kpi-val">5 / 5</div>
-                <div class="kpi-sub">(Fully Trained)</div>
-            </div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-ic c5">🎯</div>
-            <div>
-                <div class="kpi-lbl">Final Validation Loss</div>
-                <div class="kpi-val">2.96</div>
-                <div class="kpi-sub">Converged</div>
-            </div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-ic c6">⏱️</div>
-            <div>
-                <div class="kpi-lbl">Final Step</div>
-                <div class="kpi-val">543,278</div>
-                <div class="kpi-sub">Pure FP32</div>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # FULL-WIDTH CENTERED WORKSPACE (EQUAL BOXES)
+    # FULL-WIDTH CENTERED WORKSPACE (EQUAL BOXES, NO KPI ROW ABOVE IT)
     with st.container(key="ws_card"):
-        # Centered direction buttons
         _, dc1, dc2, _ = st.columns([1.2, 1.15, 1.15, 1.2])
         with dc1:
             if st.button("🌐 English → Amharic", type="primary" if st.session_state.src_lang == "en" else "secondary", use_container_width=True, key="dir_en_am"):
@@ -1003,7 +927,6 @@ else:
                 st.session_state.src_lang = "am"
                 st.rerun()
 
-        # Equal width input / swap / output columns
         in_c, swap_c, out_c = st.columns([1, 0.30, 1], vertical_alignment="center")
 
         with in_c:
@@ -1046,7 +969,6 @@ else:
                 unsafe_allow_html=True,
             )
 
-        # Centered action bar
         _, c_try, c_go, c_clr, c_dl, _ = st.columns([0.35, 1.35, 1.5, 0.8, 0.9, 0.35])
         with c_try:
             st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:8px;text-align:center;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
