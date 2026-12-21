@@ -18,7 +18,7 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. INLINE SVG FLAGS (RENDER EVERYWHERE)
+# 2. INLINE SVG FLAGS
 # ============================================================
 UK_FLAG_SVG = (
     '<svg width="20" height="20" viewBox="0 0 32 32" style="vertical-align:middle;margin-right:6px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.2);">'
@@ -43,7 +43,7 @@ ETH_FLAG_SVG = (
 )
 
 # ============================================================
-# 3. NEW PHOTOREALISTIC MESKEL SQUARE / ADDIS ABABA HERO SVG
+# 3. HERO & FOOTER SVGs
 # ============================================================
 HERO_SVG = """
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 280' preserveAspectRatio='xMidYMid slice'>
@@ -95,11 +95,7 @@ HERO_SVG = """
       <stop offset='100%' stop-color='#061A3A' stop-opacity='0.48'/>
     </linearGradient>
   </defs>
-
-  <!-- Sky -->
   <rect width='1600' height='280' fill='url(#sky)'/>
-
-  <!-- Fluffy clouds -->
   <g fill='#FFFFFF' opacity='0.94'>
     <ellipse cx='640' cy='34' rx='75' ry='17'/>
     <ellipse cx='685' cy='28' rx='56' ry='14'/>
@@ -110,24 +106,16 @@ HERO_SVG = """
     <ellipse cx='1450' cy='38' rx='92' ry='17'/>
     <ellipse cx='1510' cy='30' rx='64' ry='14'/>
   </g>
-
-  <!-- Entoto mountains -->
   <polygon points='420,190 650,86 900,190' fill='url(#mtnFar)' opacity='0.90'/>
   <polygon points='760,196 1040,64 1340,196' fill='url(#mtnNear)' opacity='0.92'/>
   <polygon points='1100,200 1350,98 1620,200' fill='url(#mtnFar)' opacity='0.78'/>
-
-  <!-- Mid-ground green hill -->
   <path d='M0,192 Q400,168 820,188 T1600,182 L1600,230 L0,230 Z' fill='url(#hillGreen)' opacity='0.85'/>
-
-  <!-- Left & center Addis Ababa buildings -->
   <g>
     <rect x='700' y='146' width='26' height='54' fill='url(#bldg2)'/>
     <rect x='730' y='134' width='32' height='66' fill='url(#bldg1)'/>
     <rect x='766' y='142' width='26' height='58' fill='url(#bldg2)'/>
     <rect x='796' y='126' width='34' height='74' fill='url(#bldg1)'/>
   </g>
-
-  <!-- Right grand government / palace buildings behind monument -->
   <g>
     <rect x='1030' y='122' width='46' height='82' fill='url(#bldg2)'/>
     <rect x='1080' y='104' width='52' height='100' fill='url(#bldg1)'/>
@@ -135,10 +123,8 @@ HERO_SVG = """
     <rect x='1184' y='92' width='48' height='112' fill='url(#bldg1)'/>
     <rect x='1236' y='112' width='42' height='92' fill='url(#bldg2)'/>
     <rect x='1282' y='100' width='44' height='104' fill='url(#bldg1)'/>
-    <!-- Tower crown -->
     <rect x='1300' y='74' width='28' height='32' fill='url(#bldg2)'/>
     <polygon points='1314,56 1304,74 1324,74' fill='#8B6F56'/>
-    <!-- Window rows -->
     <g fill='#5E4B3A' opacity='0.55'>
       <rect x='1040' y='132' width='6' height='8'/><rect x='1054' y='132' width='6' height='8'/>
       <rect x='1040' y='148' width='6' height='8'/><rect x='1054' y='148' width='6' height='8'/>
@@ -149,36 +135,22 @@ HERO_SVG = """
       <rect x='1292' y='110' width='7' height='9'/><rect x='1308' y='110' width='7' height='9'/>
     </g>
   </g>
-
-  <!-- Meskel Square Obelisk Monument -->
   <g>
     <rect x='916' y='62' width='24' height='142' fill='url(#monument)'/>
     <polygon points='928,20 910,64 946,64' fill='#B0BEC5'/>
     <rect x='890' y='198' width='76' height='16' fill='#9AA8B8'/>
     <rect x='902' y='190' width='52' height='8' fill='#D7E1EB'/>
   </g>
-
-  <!-- Lush foreground park & trees -->
   <path d='M0,210 Q420,190 860,212 T1600,204 L1600,280 L0,280 Z' fill='url(#parkGreen)'/>
   <g fill='#205E2B'>
-    <circle cx='680' cy='206' r='20'/>
-    <circle cx='708' cy='212' r='16'/>
-    <circle cx='746' cy='208' r='18'/>
-    <circle cx='850' cy='210' r='22'/>
-    <circle cx='882' cy='216' r='16'/>
-    <circle cx='1000' cy='208' r='18'/>
-    <circle cx='1030' cy='214' r='15'/>
-    <circle cx='1260' cy='210' r='20'/>
+    <circle cx='680' cy='206' r='20'/><circle cx='708' cy='212' r='16'/>
+    <circle cx='746' cy='208' r='18'/><circle cx='850' cy='210' r='22'/>
+    <circle cx='882' cy='216' r='16'/><circle cx='1000' cy='208' r='18'/>
+    <circle cx='1030' cy='214' r='15'/><circle cx='1260' cy='210' r='20'/>
     <circle cx='1292' cy='216' r='15'/>
   </g>
-
-  <!-- Left icy wash for readable Nexus NMT headline -->
   <rect x='0' y='0' width='980' height='280' fill='url(#leftWash)'/>
-
-  <!-- Right soft dark shade for italic tagline -->
   <rect x='1120' y='0' width='480' height='280' fill='url(#rightShade)'/>
-
-  <!-- Right three-color ribbon wave -->
   <path d='M1230,236 Q1390,222 1590,238' stroke='#078930' stroke-width='6' fill='none' stroke-linecap='round'/>
   <path d='M1230,244 Q1390,230 1590,246' stroke='#FCDD09' stroke-width='6' fill='none' stroke-linecap='round'/>
   <path d='M1230,252 Q1390,238 1590,254' stroke='#DA121A' stroke-width='6' fill='none' stroke-linecap='round'/>
@@ -233,28 +205,17 @@ FOOTER_WAVE_SVG = """
     <rect x='1510' y='54' width='20' height='40'/>
   </g>
   <g fill='#67E8F9' opacity='0.85'>
-    <rect x='1004' y='52' width='4' height='4'/>
-    <rect x='1010' y='52' width='4' height='4'/>
-    <rect x='1046' y='46' width='4' height='4'/>
-    <rect x='1052' y='46' width='4' height='4'/>
-    <rect x='1046' y='56' width='4' height='4'/>
-    <rect x='1100' y='56' width='4' height='4'/>
-    <rect x='1108' y='56' width='4' height='4'/>
-    <rect x='1152' y='44' width='4' height='4'/>
-    <rect x='1158' y='44' width='4' height='4'/>
-    <rect x='1152' y='54' width='4' height='4'/>
-    <rect x='1206' y='58' width='4' height='4'/>
-    <rect x='1214' y='58' width='4' height='4'/>
-    <rect x='1256' y='52' width='4' height='4'/>
-    <rect x='1262' y='52' width='4' height='4'/>
-    <rect x='1316' y='62' width='4' height='4'/>
-    <rect x='1324' y='62' width='4' height='4'/>
-    <rect x='1374' y='58' width='4' height='4'/>
-    <rect x='1380' y='58' width='4' height='4'/>
-    <rect x='1446' y='56' width='4' height='4'/>
-    <rect x='1454' y='56' width='4' height='4'/>
-    <rect x='1516' y='60' width='4' height='4'/>
-    <rect x='1524' y='60' width='4' height='4'/>
+    <rect x='1004' y='52' width='4' height='4'/><rect x='1010' y='52' width='4' height='4'/>
+    <rect x='1046' y='46' width='4' height='4'/><rect x='1052' y='46' width='4' height='4'/>
+    <rect x='1046' y='56' width='4' height='4'/><rect x='1100' y='56' width='4' height='4'/>
+    <rect x='1108' y='56' width='4' height='4'/><rect x='1152' y='44' width='4' height='4'/>
+    <rect x='1158' y='44' width='4' height='4'/><rect x='1152' y='54' width='4' height='4'/>
+    <rect x='1206' y='58' width='4' height='4'/><rect x='1214' y='58' width='4' height='4'/>
+    <rect x='1256' y='52' width='4' height='4'/><rect x='1262' y='52' width='4' height='4'/>
+    <rect x='1316' y='62' width='4' height='4'/><rect x='1324' y='62' width='4' height='4'/>
+    <rect x='1374' y='58' width='4' height='4'/><rect x='1380' y='58' width='4' height='4'/>
+    <rect x='1446' y='56' width='4' height='4'/><rect x='1454' y='56' width='4' height='4'/>
+    <rect x='1516' y='60' width='4' height='4'/><rect x='1524' y='60' width='4' height='4'/>
   </g>
   <path d='M1200,100 C1360,72 1500,78 1600,68 L1600,100 Z' fill='#A855F7' opacity='0.40'/>
 </svg>
@@ -264,7 +225,7 @@ HERO_BG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(HERO_SVG)
 FOOTER_BG_URL = "data:image/svg+xml;utf8," + urllib.parse.quote(FOOTER_WAVE_SVG)
 
 # ============================================================
-# 4. FINAL CSS
+# 4. CSS
 # ============================================================
 st.markdown(f"""
 <style>
@@ -290,7 +251,7 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 0 
     padding-right: 0.75rem !important;
 }}
 
-/* ================= ROYAL NAVY SIDEBAR ================= */
+/* SIDEBAR */
 section[data-testid="stSidebar"] {{
     background:
         radial-gradient(220px 280px at 50% 100%, rgba(37, 99, 235, 0.55), transparent 72%),
@@ -323,7 +284,7 @@ section[data-testid="stSidebar"] > div:first-child {{
 .side-brand-name span {{ color: #38BDF8; }}
 .side-brand-sub {{ font-size: 0.55rem; color: #93C5FD; font-weight: 600; line-height: 1.16; margin-top: 2px; }}
 
-/* KEEP SIDEBAR TEXT VISIBLE, HIDE ONLY RADIO CIRCLE DOT */
+/* HIDE RADIO CIRCLES ONLY */
 section[data-testid="stSidebar"] input[type="radio"] {{ display: none !important; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none !important; }}
 section[data-testid="stSidebar"] div[data-baseweb="radio"] > div:first-child {{ display: none !important; }}
@@ -356,7 +317,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
     visibility: visible !important;
 }}
 
-/* Sidebar epoch + waving curved Ethiopian flag */
+/* SIDEBAR EPOCH + FLAG */
 .side-epoch-box {{
     margin-top: 5px; padding: 5px 7px; border-radius: 9px;
     background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(180,83,9,0.18));
@@ -371,7 +332,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .side-am {{ color: #FDE047; font-size: 0.62rem; font-weight: 800; margin-top: 3px; }}
 .side-pride {{ color: #CBD5E1; font-size: 0.54rem; font-weight: 600; line-height: 1.14; margin-top: 1px; }}
 
-/* ================= TOP STRIP ================= */
+/* TOP STRIP */
 .top-strip {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }}
 .status-pill {{
     display: inline-flex; align-items: center; gap: 6px;
@@ -394,70 +355,38 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .user-chip .nm {{ font-size: 0.66rem; font-weight: 800; line-height: 1.08; }}
 .user-chip .rl {{ font-size: 0.52rem; color: #93C5FD; }}
 
-/* ================= NEW PHOTOREALISTIC HERO BANNER ================= */
+/* HERO */
 .hero-banner {{
-    border-radius: 16px;
-    padding: 12px 20px;
-    margin-bottom: 6px;
-    background:
-        url('{HERO_BG_URL}') center/cover no-repeat;
+    border-radius: 16px; padding: 12px 20px; margin-bottom: 6px;
+    background: url('{HERO_BG_URL}') center/cover no-repeat;
     background-color: #4AA3F0;
     border: 1.5px solid #7DD3FC;
     box-shadow: 0 8px 22px rgba(12, 42, 90, 0.14);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 112px;
-    position: relative;
+    display: flex; justify-content: space-between; align-items: center;
+    min-height: 112px; position: relative;
 }}
-.hero-left h1 {{
-    margin: 0;
-    font-size: 2.15rem;
-    font-weight: 900;
-    color: #0A1838;
-    letter-spacing: -0.035em;
-}}
+.hero-left h1 {{ margin: 0; font-size: 2.15rem; font-weight: 900; color: #0A1838; letter-spacing: -0.035em; }}
 .hero-left h1 span {{
     background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }}
-.hero-left .sub1 {{
-    margin: 3px 0 1px 0;
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: #0F172A;
-}}
-.hero-left .sub2 {{
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: #1E293B;
-}}
+.hero-left .sub1 {{ margin: 3px 0 1px 0; font-size: 0.82rem; font-weight: 800; color: #0F172A; }}
+.hero-left .sub2 {{ font-size: 0.68rem; font-weight: 600; color: #1E293B; }}
 .hero-right {{
-    text-align: right;
-    color: #FFFFFF;
-    font-style: italic;
-    font-weight: 800;
-    font-size: 0.76rem;
-    line-height: 1.18;
+    text-align: right; color: #FFFFFF; font-style: italic;
+    font-weight: 800; font-size: 0.76rem; line-height: 1.18;
     text-shadow: 0 2px 10px rgba(6, 26, 58, 0.85);
     padding-top: 38px;
 }}
 .hero-wave {{
-    width: 92px;
-    height: 8px;
-    margin-top: 6px;
-    margin-left: auto;
+    width: 92px; height: 8px; margin-top: 6px; margin-left: auto;
     border-radius: 999px;
     background: linear-gradient(90deg, #078930 0% 33%, #FCDD09 33% 66%, #DA121A 66% 100%);
     box-shadow: 0 3px 0 0 rgba(7, 137, 48, 0.35);
 }}
 
-/* ================= 6 KPI CARDS ================= */
-.kpi-grid {{
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px; margin-bottom: 6px;
-}}
+/* 6 KPI CARDS */
+.kpi-grid {{ display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }}
 .kpi-card {{
     background: #FFFFFF; border-radius: 10px; padding: 6px 7px;
     border: 1px solid #CFE1F5; box-shadow: 0 4px 10px rgba(15, 42, 70, 0.05);
@@ -466,8 +395,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .kpi-ic {{
     width: 27px; height: 27px; border-radius: 7px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; flex-shrink: 0;
-    border: 1px solid transparent;
+    font-size: 0.85rem; flex-shrink: 0; border: 1px solid transparent;
 }}
 .kpi-ic.c1 {{ background: #DBEAFE; border-color: #93C5FD; }}
 .kpi-ic.c2 {{ background: #EDE9FE; border-color: #C4B5FD; }}
@@ -479,7 +407,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
 .kpi-val {{ font-size: 0.78rem; font-weight: 900; color: #0F172A; line-height: 1.06; }}
 .kpi-sub {{ font-size: 0.48rem; color: #0284C7; font-weight: 700; }}
 
-/* ================= KEYED CONTAINERS ================= */
+/* KEYED CONTAINERS */
 div.st-key-ws_card {{
     background: #FFFFFF !important;
     border-radius: 14px !important;
@@ -516,44 +444,27 @@ div[data-testid="stTextArea"] textarea {{
 }}
 .char-count {{ font-size: 0.54rem; color: #94A3B8; font-weight: 700; text-align: right; margin-top: 1px; }}
 
-/* ================= CIRCULAR GRADIENT SWAP BUTTON ================= */
+/* CIRCULAR SWAP BUTTON */
 div.st-key-swap_center_btn {{
-    position: relative !important;
-    width: 46px !important;
-    height: 46px !important;
-    margin: 0 auto !important;
-    overflow: visible !important;
+    position: relative !important; width: 46px !important; height: 46px !important;
+    margin: 0 auto !important; overflow: visible !important;
 }}
 div.st-key-swap_center_btn::before {{
-    content: "⇄" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    content: "⇄" !important; position: absolute !important; inset: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
     border-radius: 50% !important;
     background: linear-gradient(135deg, #0284C7 0%, #6366F1 55%, #9333EA 100%) !important;
-    color: #FFFFFF !important;
-    font-size: 1.3rem !important;
-    font-weight: 900 !important;
+    color: #FFFFFF !important; font-size: 1.3rem !important; font-weight: 900 !important;
     border: 2px solid #FFFFFF !important;
     box-shadow: 0 6px 16px rgba(99, 102, 241, 0.55) !important;
-    z-index: 1 !important;
-    pointer-events: none !important;
+    z-index: 1 !important; pointer-events: none !important;
 }}
 div.st-key-swap_center_btn button {{
-    position: relative !important;
-    z-index: 2 !important;
-    width: 46px !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    opacity: 0 !important;
-    cursor: pointer !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    position: relative !important; z-index: 2 !important;
+    width: 46px !important; height: 46px !important; min-height: 46px !important;
+    opacity: 0 !important; cursor: pointer !important; margin: 0 !important; padding: 0 !important;
 }}
 
-/* Primary, Secondary & Download buttons */
 .stButton > button[kind="primary"] {{
     height: 30px !important; border-radius: 15px !important; border: none !important;
     font-weight: 800 !important; font-size: 0.72rem !important; color: #FFFFFF !important;
@@ -572,41 +483,27 @@ div.stDownloadButton > button {{
     width: 100% !important;
 }}
 
-/* Quick Examples: strictly left-aligned 2 lines + arrow right */
+/* QUICK EXAMPLES */
 div.st-key-qe_card div[data-testid="stButton"] button {{
-    background: #F8FBFF !important;
-    border: 1px solid #DBEAFE !important;
-    border-radius: 8px !important;
-    text-align: left !important;
-    justify-content: flex-start !important;
-    align-items: flex-start !important;
-    padding: 4px 8px !important;
-    height: auto !important;
-    min-height: 36px !important;
-    margin-bottom: 3px !important;
-    color: #0F172A !important;
-    font-size: 0.62rem !important;
-    font-weight: 800 !important;
-    line-height: 1.22 !important;
-    white-space: pre-line !important;
+    background: #F8FBFF !important; border: 1px solid #DBEAFE !important;
+    border-radius: 8px !important; text-align: left !important;
+    justify-content: flex-start !important; align-items: flex-start !important;
+    padding: 4px 8px !important; height: auto !important; min-height: 36px !important;
+    margin-bottom: 3px !important; color: #0F172A !important;
+    font-size: 0.62rem !important; font-weight: 800 !important;
+    line-height: 1.22 !important; white-space: pre-line !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button > div,
 div.st-key-qe_card div[data-testid="stButton"] button > div > div,
 div.st-key-qe_card div[data-testid="stButton"] button [data-testid="stMarkdownContainer"] {{
-    text-align: left !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
+    text-align: left !important; justify-content: flex-start !important; width: 100% !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button p {{
-    text-align: left !important;
-    font-size: 0.62rem !important;
-    line-height: 1.22 !important;
-    margin: 0 !important;
-    white-space: pre-line !important;
+    text-align: left !important; font-size: 0.62rem !important;
+    line-height: 1.22 !important; margin: 0 !important; white-space: pre-line !important;
 }}
 div.st-key-qe_card div[data-testid="stButton"] button:hover {{
-    background: #EFF6FF !important;
-    border-color: #93C5FD !important;
+    background: #EFF6FF !important; border-color: #93C5FD !important;
 }}
 .qe-more {{
     text-align: center; font-size: 0.58rem; font-weight: 800; color: #2563EB;
@@ -614,7 +511,7 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
     margin-top: 2px;
 }}
 
-/* Bottom cards */
+/* BOTTOM 3 CARDS (MOVED TO MODEL INFO) */
 .bottom-card {{
     background: #FFFFFF; border-radius: 12px; overflow: hidden;
     border: 1.5px solid #CFE1F5; box-shadow: 0 5px 14px rgba(15, 42, 70, 0.06);
@@ -636,9 +533,7 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
     position: relative;
 }}
 .bleu-ring.purple {{ background: conic-gradient(#7C3AED 0% 62%, #E2E8F0 62% 100%); }}
-.bleu-ring::before {{
-    content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #FFFFFF;
-}}
+.bleu-ring::before {{ content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #FFFFFF; }}
 .bleu-ring span {{ position: relative; z-index: 1; text-align: center; line-height: 1.0; }}
 .bleu-ring .val {{ font-size: 0.82rem; font-weight: 900; color: #0F172A; }}
 .bleu-ring .lbl {{ font-size: 0.38rem; font-weight: 800; color: #64748B; }}
@@ -656,27 +551,17 @@ div.st-key-qe_card div[data-testid="stButton"] button:hover {{
 .det-k {{ color: #475569; font-weight: 700; }}
 .det-v {{ color: #0F172A; font-weight: 900; }}
 
-/* ================= FULL-BLEED CURVED WAVE FOOTER ================= */
+/* FOOTER WAVE */
 .footer-wrap {{
-    margin-top: 6px;
-    margin-left: -0.75rem;
-    margin-right: -0.75rem;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    position: relative;
+    margin-top: 6px; margin-left: -0.75rem; margin-right: -0.75rem;
+    border: none !important; border-radius: 0 !important;
+    background: transparent !important; position: relative;
 }}
 .footer-bar {{
-    min-height: 68px;
-    padding: 8px 26px 18px 26px;
+    min-height: 68px; padding: 8px 26px 18px 26px;
     background: url('{FOOTER_BG_URL}') bottom/100% 100% no-repeat !important;
-    color: #E0F2FE;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    box-sizing: border-box;
+    color: #E0F2FE; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; font-weight: 700; box-sizing: border-box;
 }}
 .footer-bar span {{ color: #FDE047; }}
 </style>
@@ -857,7 +742,152 @@ with st.sidebar:
 # ============================================================
 # 9. MAIN VIEWS
 # ============================================================
-if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
+if "Model Info" in nav or "Analytics" in nav:
+    # ==== MOVED LOWER ANALYTICS BLOCK UNDER MODEL INFO / ANALYTICS ====
+    st.markdown("## 🧠 Nexus-NMT — Model Information & Performance")
+
+    c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
+
+    with c1:
+        svg_chart = (
+            '<svg viewBox="0 0 340 124" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">'
+            '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
+            '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
+            '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
+            '<line x1="205" y1="10" x2="225" y2="10" stroke="#9333EA" stroke-width="3"/>'
+            '<circle cx="215" cy="10" r="3.5" fill="#9333EA"/>'
+            '<text x="231" y="13" font-size="9" fill="#475569" font-weight="700">Val Loss</text>'
+            '<line x1="30" y1="26" x2="325" y2="26" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="50" x2="325" y2="50" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="74" x2="325" y2="74" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="98" x2="325" y2="98" stroke="#E2E8F0"/>'
+            '<line x1="30" y1="112" x2="325" y2="112" stroke="#CBD5E1"/>'
+            '<text x="22" y="30" font-size="8" fill="#64748B" text-anchor="end">4</text>'
+            '<text x="22" y="54" font-size="8" fill="#64748B" text-anchor="end">3</text>'
+            '<text x="22" y="78" font-size="8" fill="#64748B" text-anchor="end">2</text>'
+            '<text x="22" y="102" font-size="8" fill="#64748B" text-anchor="end">1</text>'
+            '<text x="22" y="116" font-size="8" fill="#64748B" text-anchor="end">0</text>'
+            '<polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="50,34 118,50 186,59 254,62 322,65"/>'
+            '<circle cx="50" cy="34" r="3.5" fill="#0284C7"/>'
+            '<circle cx="118" cy="50" r="3.5" fill="#0284C7"/>'
+            '<circle cx="186" cy="59" r="3.5" fill="#0284C7"/>'
+            '<circle cx="254" cy="62" r="3.5" fill="#0284C7"/>'
+            '<circle cx="322" cy="65" r="3.5" fill="#0284C7"/>'
+            '<polyline fill="none" stroke="#9333EA" stroke-width="2.5" points="50,42 118,46 186,48 254,49 322,50"/>'
+            '<circle cx="50" cy="42" r="3.5" fill="#9333EA"/>'
+            '<circle cx="118" cy="46" r="3.5" fill="#9333EA"/>'
+            '<circle cx="186" cy="48" r="3.5" fill="#9333EA"/>'
+            '<circle cx="254" cy="49" r="3.5" fill="#9333EA"/>'
+            '<circle cx="322" cy="50" r="3.5" fill="#9333EA"/>'
+            '<text x="50" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
+            '<text x="118" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
+            '<text x="186" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
+            '<text x="254" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
+            '<text x="322" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
+            '</svg>'
+        )
+        chart_html = (
+            '<div class="bottom-card">'
+            '<div class="bc-head"><span>📊 Training Progress</span><span class="link">View Details →</span></div>'
+            f'<div class="bc-body">{svg_chart}</div>'
+            '</div>'
+        )
+        st.markdown(chart_html, unsafe_allow_html=True)
+
+    with c2:
+        st.markdown("""
+        <div class="bottom-card">
+            <div class="bc-head"><span>🏆 Model Performance</span></div>
+            <div class="bc-body">
+                <div class="bleu-row">
+                    <div class="bleu-ring">
+                        <span>
+                            <div class="val">19.43</div>
+                            <div class="lbl">BLEU</div>
+                            <div class="lbl">(AM → EN)</div>
+                        </span>
+                    </div>
+                    <div class="bleu-ring purple">
+                        <span>
+                            <div class="val">10.29</div>
+                            <div class="lbl">BLEU</div>
+                            <div class="lbl">(EN → AM)</div>
+                        </span>
+                    </div>
+                </div>
+                <div class="excellent-pill">✔ Matches NLLB on AM→EN<br>with 13.6× fewer parameters</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c3:
+        st.markdown("""
+        <div class="bottom-card">
+            <div class="bc-head"><span>⚙️ Model Details</span></div>
+            <div class="bc-body">
+                <div class="det-row"><span class="det-k">Architecture</span><span class="det-v">Transformer (6L + 6L)</span></div>
+                <div class="det-row"><span class="det-k">Model Size</span><span class="det-v">44M core / 105.6M total</span></div>
+                <div class="det-row"><span class="det-k">Tokenizer</span><span class="det-v">40K BPE</span></div>
+                <div class="det-row"><span class="det-k">Precision</span><span class="det-v">FP32</span></div>
+                <div class="det-row"><span class="det-k">LR Schedule</span><span class="det-v">4K warmup + cosine decay</span></div>
+                <div class="det-row"><span class="det-k">Optimizer</span><span class="det-v">AdamW (β₁=0.9, β₂=0.98)</span></div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("""
+    ### Verified Training Summary
+    - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder layers)
+    - **Model Dimension**: 512 (8 Attention Heads, 64 d_k per head)
+    - **Vocabulary**: 40,000 Shared Byte-BPE tokens
+    - **Model Size**: ~44M Transformer core / 105.6M total trainable
+    - **Epochs Completed**: 5 / 5 (Fully Trained)
+    - **Final Step**: 543,278
+    - **Precision**: Pure FP32
+    - **Final Validation Loss**: ≈ 2.96 (`3.27 → 3.10 → 3.02 → 2.99 → 2.96`)
+    - **Final Training Loss**: ≈ 3.58
+    - **Optimizer**: AdamW (β₁=0.9, β₂=0.98, ε=1e-9, weight_decay=0.01)
+    - **LR Schedule**: 4,000-step linear warmup + cosine decay (peak 1e-4 → min 1e-5)
+    - **Batch Size**: 32 × 2 gradient accumulation (effective 64)
+    - **Max Sequence Length**: 128 tokens
+    - **Gradient Clipping**: 1.0
+    - **Hardware**: Google Colab T4 GPU (15 GB VRAM)
+    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines)
+    - **BLEU**: 19.43 (AM→EN), 10.29 (EN→AM) on 10,000 test sentences
+    """)
+
+elif "History" in nav:
+    st.markdown("## 🕘 Translation History")
+    if not st.session_state.history:
+        st.info("No translations yet. Go to Dashboard and translate a sentence to see it here.")
+    else:
+        for item in st.session_state.history[:20]:
+            st.markdown(f"**Source ({item.get('lang','en').upper()})**: {item['src']}  \n**Translation**: {item['tgt']}")
+
+elif "Settings" in nav:
+    st.markdown("## ⚙️ Settings")
+    st.markdown("""
+    - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am`
+    - **Inference Device**: CPU (Streamlit Cloud)
+    - **Decoding Strategy**: Greedy argmax with special-token masking
+    - **Max Decoding Length**: 128 tokens
+    - **UI Theme**: Nexus Light Blue / Dark Navy Sidebar
+    """)
+
+elif "About" in nav:
+    st.markdown("## ℹ️ About Nexus-NMT")
+    st.markdown("""
+    **Nexus-NMT** is a custom Transformer Neural Machine Translation system trained from scratch for **English ⇄ Amharic**.
+
+    - Built with PyTorch (`NexusNMT` in `model.py`)
+    - Shared 40K Byte-BPE tokenizer with `<2am>` and `<2en>` direction tags
+    - Trained on 2,897,258 cleaned parallel sentences on Google Colab T4 (FP32)
+    - Deployed on Streamlit Cloud with Hugging Face Hub weights (`samuel-nexus/nexus-nmt-en-am`)
+    - **Owner**: Samuel Gemechisa
+    """)
+
+else:
+    # ==== DASHBOARD / TRANSLATE / EXAMPLES (CLEANER, NO BOTTOM ANALYTICS) ====
     st.markdown("""
     <div class="top-strip">
         <div class="status-pill">✔ Model Status: Ready</div>
@@ -881,7 +911,7 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         <div class="hero-right">
             One Model.<br>
             Two Languages.<br>
-            A Connected Ethiopia.
+            A Connected World.
             <div class="hero-wave"></div>
         </div>
     </div>
@@ -1037,99 +1067,6 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
                     st.rerun()
             st.markdown('<div class="qe-more">View More Examples →</div>', unsafe_allow_html=True)
 
-    # ========================================================
-    # BOTTOM 3 CARDS
-    # ========================================================
-    c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
-
-    with c1:
-        svg_chart = (
-            '<svg viewBox="0 0 340 124" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">'
-            '<line x1="110" y1="10" x2="130" y2="10" stroke="#0284C7" stroke-width="3"/>'
-            '<circle cx="120" cy="10" r="3.5" fill="#0284C7"/>'
-            '<text x="136" y="13" font-size="9" fill="#475569" font-weight="700">Train Loss</text>'
-            '<line x1="205" y1="10" x2="225" y2="10" stroke="#9333EA" stroke-width="3"/>'
-            '<circle cx="215" cy="10" r="3.5" fill="#9333EA"/>'
-            '<text x="231" y="13" font-size="9" fill="#475569" font-weight="700">Val Loss</text>'
-            '<line x1="30" y1="26" x2="325" y2="26" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="50" x2="325" y2="50" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="74" x2="325" y2="74" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="98" x2="325" y2="98" stroke="#E2E8F0"/>'
-            '<line x1="30" y1="112" x2="325" y2="112" stroke="#CBD5E1"/>'
-            '<text x="22" y="30" font-size="8" fill="#64748B" text-anchor="end">4</text>'
-            '<text x="22" y="54" font-size="8" fill="#64748B" text-anchor="end">3</text>'
-            '<text x="22" y="78" font-size="8" fill="#64748B" text-anchor="end">2</text>'
-            '<text x="22" y="102" font-size="8" fill="#64748B" text-anchor="end">1</text>'
-            '<text x="22" y="116" font-size="8" fill="#64748B" text-anchor="end">0</text>'
-            '<polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="50,34 118,50 186,59 254,62 322,65"/>'
-            '<circle cx="50" cy="34" r="3.5" fill="#0284C7"/>'
-            '<circle cx="118" cy="50" r="3.5" fill="#0284C7"/>'
-            '<circle cx="186" cy="59" r="3.5" fill="#0284C7"/>'
-            '<circle cx="254" cy="62" r="3.5" fill="#0284C7"/>'
-            '<circle cx="322" cy="65" r="3.5" fill="#0284C7"/>'
-            '<polyline fill="none" stroke="#9333EA" stroke-width="2.5" points="50,42 118,46 186,48 254,49 322,50"/>'
-            '<circle cx="50" cy="42" r="3.5" fill="#9333EA"/>'
-            '<circle cx="118" cy="46" r="3.5" fill="#9333EA"/>'
-            '<circle cx="186" cy="48" r="3.5" fill="#9333EA"/>'
-            '<circle cx="254" cy="49" r="3.5" fill="#9333EA"/>'
-            '<circle cx="322" cy="50" r="3.5" fill="#9333EA"/>'
-            '<text x="50" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 1</text>'
-            '<text x="118" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 2</text>'
-            '<text x="186" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 3</text>'
-            '<text x="254" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 4</text>'
-            '<text x="322" y="121" font-size="7.5" fill="#475569" text-anchor="middle" font-weight="700">Epoch 5</text>'
-            '</svg>'
-        )
-        chart_html = (
-            '<div class="bottom-card">'
-            '<div class="bc-head"><span>📊 Training Progress</span><span class="link">View Details →</span></div>'
-            f'<div class="bc-body">{svg_chart}</div>'
-            '</div>'
-        )
-        st.markdown(chart_html, unsafe_allow_html=True)
-
-    with c2:
-        st.markdown("""
-        <div class="bottom-card">
-            <div class="bc-head"><span>🏆 Model Performance</span></div>
-            <div class="bc-body">
-                <div class="bleu-row">
-                    <div class="bleu-ring">
-                        <span>
-                            <div class="val">19.43</div>
-                            <div class="lbl">BLEU</div>
-                            <div class="lbl">(AM → EN)</div>
-                        </span>
-                    </div>
-                    <div class="bleu-ring purple">
-                        <span>
-                            <div class="val">10.29</div>
-                            <div class="lbl">BLEU</div>
-                            <div class="lbl">(EN → AM)</div>
-                        </span>
-                    </div>
-                </div>
-                <div class="excellent-pill">✔ Matches NLLB on AM→EN<br>with 13.6× fewer parameters</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with c3:
-        st.markdown("""
-        <div class="bottom-card">
-            <div class="bc-head"><span>⚙️ Model Details</span></div>
-            <div class="bc-body">
-                <div class="det-row"><span class="det-k">Architecture</span><span class="det-v">Transformer (6L + 6L)</span></div>
-                <div class="det-row"><span class="det-k">Model Size</span><span class="det-v">44M core / 105.6M total</span></div>
-                <div class="det-row"><span class="det-k">Tokenizer</span><span class="det-v">40K BPE</span></div>
-                <div class="det-row"><span class="det-k">Precision</span><span class="det-v">FP32</span></div>
-                <div class="det-row"><span class="det-k">LR Schedule</span><span class="det-v">4K warmup + cosine decay</span></div>
-                <div class="det-row"><span class="det-k">Optimizer</span><span class="det-v">AdamW (β₁=0.9, β₂=0.98)</span></div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    # FULL-BLEED CURVED WAVE + SKYLINE FOOTER
     st.markdown("""
     <div class="footer-wrap">
         <div class="footer-bar">
@@ -1138,55 +1075,3 @@ if "Dashboard" in nav or "Translate" in nav or "Examples" in nav:
         </div>
     </div>
     """, unsafe_allow_html=True)
-
-elif "Analytics" in nav or "Model Info" in nav:
-    st.markdown("## 🧠 Nexus-NMT — Model & Training Details")
-    st.markdown("""
-    - **Architecture**: Transformer Seq2Seq (6 Encoder + 6 Decoder layers)
-    - **Model Dimension**: 512 (8 Attention Heads, 64 d_k per head)
-    - **Vocabulary**: 40,000 Shared Byte-BPE tokens
-    - **Model Size**: ~44M Transformer core / 105.6M total trainable
-    - **Epochs Completed**: 5 / 5 (Fully Trained)
-    - **Final Step**: 543,278
-    - **Precision**: Pure FP32
-    - **Final Validation Loss**: ≈ 2.96 (`3.27 → 3.10 → 3.02 → 2.99 → 2.96`)
-    - **Final Training Loss**: ≈ 3.58
-    - **Optimizer**: AdamW (β₁=0.9, β₂=0.98, ε=1e-9, weight_decay=0.01)
-    - **LR Schedule**: 4,000-step linear warmup + cosine decay (peak 1e-4 → min 1e-5)
-    - **Batch Size**: 32 × 2 gradient accumulation (effective 64)
-    - **Max Sequence Length**: 128 tokens
-    - **Gradient Clipping**: 1.0
-    - **Hardware**: Google Colab T4 GPU (15 GB VRAM)
-    - **Training Data**: 2,897,258 cleaned EN–AM pairs (filtered from 16.67M raw OPUS lines)
-    - **BLEU**: 19.43 (AM→EN), 10.29 (EN→AM) on 10,000 test sentences
-    """)
-
-elif "History" in nav:
-    st.markdown("## 🕘 Translation History")
-    if not st.session_state.history:
-        st.info("No translations yet. Go to Dashboard and translate a sentence to see it here.")
-    else:
-        for item in st.session_state.history[:20]:
-            st.markdown(f"**Source ({item.get('lang','en').upper()})**: {item['src']}  \n**Translation**: {item['tgt']}")
-
-elif "Settings" in nav:
-    st.markdown("## ⚙️ Settings")
-    st.markdown("""
-    - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am`
-    - **Inference Device**: CPU (Streamlit Cloud)
-    - **Decoding Strategy**: Greedy argmax with special-token masking
-    - **Max Decoding Length**: 128 tokens
-    - **UI Theme**: Nexus Light Blue / Dark Navy Sidebar
-    """)
-
-elif "About" in nav:
-    st.markdown("## ℹ️ About Nexus-NMT")
-    st.markdown("""
-    **Nexus-NMT** is a custom Transformer Neural Machine Translation system trained from scratch for **English ⇄ Amharic**.
-
-    - Built with PyTorch (`NexusNMT` in `model.py`)
-    - Shared 40K Byte-BPE tokenizer with `<2am>` and `<2en>` direction tags
-    - Trained on 2,897,258 cleaned parallel sentences on Google Colab T4 (FP32)
-    - Deployed on Streamlit Cloud with Hugging Face Hub weights (`samuel-nexus/nexus-nmt-en-am`)
-    - **Owner**: Samuel Gemechisa
-    """)
