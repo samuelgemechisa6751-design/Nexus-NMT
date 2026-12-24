@@ -693,21 +693,21 @@ with st.sidebar:
     nav = st.radio(
         "Nav",
         [
-            "🏠  Dashboard",
+            " Dashboard",
             "⇄  Translate",
-            "📊  Analytics",
+            "  Analytics",
             "🧠  Model Info",
-            "💡  Examples",
-            "🕘  History",
-            "⚙️  Settings",
-            "ℹ️  About",
+            "  Examples",
+            " History",
+            " Settings",
+            "  About",
         ],
         label_visibility="collapsed",
     )
 
     st.markdown("""
     <div class="side-epoch-box">
-        <div class="t">🏆 Epoch 5 Completed ✔</div>
+        <div class="t"> Epoch 5 Completed ✔</div>
         <div class="s">Step: 543,278<br>Fully Trained</div>
     </div>
     <div class="side-flag-box">
@@ -790,7 +790,7 @@ if "Model Info" in nav or "Analytics" in nav:
         )
         chart_html = (
             '<div class="bottom-card">'
-            '<div class="bc-head"><span>📊 Training Progress</span><span class="link">View Details →</span></div>'
+            '<div class="bc-head"><span> Training Progress</span><span class="link">View Details →</span></div>'
             f'<div class="bc-body">{svg_chart}</div>'
             '</div>'
         )
@@ -799,7 +799,7 @@ if "Model Info" in nav or "Analytics" in nav:
     with c2:
         st.markdown("""
         <div class="bottom-card">
-            <div class="bc-head"><span>🏆 Model Performance</span></div>
+            <div class="bc-head"><span> Model Performance</span></div>
             <div class="bc-body">
                 <div class="bleu-row">
                     <div class="bleu-ring">
@@ -859,7 +859,7 @@ if "Model Info" in nav or "Analytics" in nav:
     """)
 
 elif "History" in nav:
-    st.markdown("## 🕘 Translation History")
+    st.markdown("##  Translation History")
     if not st.session_state.history:
         st.info("No translations yet. Go to Dashboard and translate a sentence to see it here.")
     else:
@@ -867,7 +867,7 @@ elif "History" in nav:
             st.markdown(f"**Source ({item.get('lang','en').upper()})**: {item['src']}  \n**Translation**: {item['tgt']}")
 
 elif "Settings" in nav:
-    st.markdown("## ⚙️ Settings")
+    st.markdown("##  Settings")
     st.markdown("""
     - **Active Model Repository**: `samuel-nexus/nexus-nmt-en-am`
     - **Inference Device**: CPU (Streamlit Cloud)
@@ -877,7 +877,7 @@ elif "Settings" in nav:
     """)
 
 elif "About" in nav:
-    st.markdown("## ℹ️ About Nexus-NMT")
+    st.markdown("##  About Nexus-NMT")
     st.markdown("""
     **Nexus-NMT** is a custom Transformer Neural Machine Translation system trained from scratch for **English ⇄ Amharic**.
 
@@ -974,9 +974,9 @@ else:
 
         _, c_try, c_go, c_clr, c_dl, _ = st.columns([0.35, 1.35, 1.5, 0.8, 0.9, 0.35])
         with c_try:
-            st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:8px;text-align:center;">💡 Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
+            st.markdown('<div style="font-size:0.62rem;color:#2563EB;font-weight:700;padding-top:8px;text-align:center;"> Try: <b>Hello, how are you?</b></div>', unsafe_allow_html=True)
         with c_go:
-            go = st.button("🚀 Translate", type="primary", use_container_width=True, key="btn_translate_go")
+            go = st.button(" Translate", type="primary", use_container_width=True, key="btn_translate_go")
         with c_clr:
             if st.button("🗑 Clear", use_container_width=True, key="btn_clear_ws"):
                 st.session_state.input_text = ""
