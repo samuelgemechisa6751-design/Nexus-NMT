@@ -696,7 +696,7 @@ with st.sidebar:
             " Dashboard",
             "⇄  Translate",
             "  Analytics",
-            "🧠  Model Info",
+            "  Model Info",
             "  Examples",
             " History",
             " Settings",
@@ -746,7 +746,7 @@ with st.sidebar:
 # 9. MAIN VIEWS
 # ============================================================
 if "Model Info" in nav or "Analytics" in nav:
-    st.markdown("## 🧠 Nexus-NMT — Model Information & Performance")
+    st.markdown("##  Nexus-NMT — Model Information & Performance")
 
     c1, c2, c3 = st.columns([1.15, 1.0, 1.15], gap="small")
 
@@ -825,7 +825,7 @@ if "Model Info" in nav or "Analytics" in nav:
     with c3:
         st.markdown("""
         <div class="bottom-card">
-            <div class="bc-head"><span>⚙️ Model Details</span></div>
+            <div class="bc-head"><span> Model Details</span></div>
             <div class="bc-body">
                 <div class="det-row"><span class="det-k">Architecture</span><span class="det-v">Transformer (6L + 6L)</span></div>
                 <div class="det-row"><span class="det-k">Model Size</span><span class="det-v">44M core / 105.6M total</span></div>
