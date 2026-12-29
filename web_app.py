@@ -32,54 +32,105 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
     max-width: 1700px;
 }
 
-/* SIDEBAR */
+/* ============================================================
+   SIDEBAR (LEFT PART MATCHING SCREENSHOT)
+   ============================================================ */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #031b3d 0%, #042a5c 48%, #021938 100%) !important;
     min-width: 235px !important;
     max-width: 235px !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
-    padding: 0.7rem 0.6rem !important;
+    padding: 1.0rem 0.65rem 0.8rem 0.65rem !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+/* Stacked brand */
 .side-brand {
-    display: flex; align-items: center; gap: 10px;
-    padding: 4px 2px 10px 2px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 2px 14px 2px;
+    margin-bottom: 10px;
 }
 .side-logo {
-    width: 40px; height: 40px; border-radius: 11px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     background: linear-gradient(135deg, #22d3ee, #2563eb);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 900; color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(34, 211, 238, 0.35);
 }
-.side-brand-text h3 { margin: 0; font-size: 16px; font-weight: 900; color: #fff !important; }
-.side-brand-text span { font-size: 10px; color: #93c5fd !important; }
+.side-brand-text {
+    text-align: center;
+}
+.side-brand-text h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff !important;
+    letter-spacing: 0.3px;
+}
+.side-brand-text span {
+    font-size: 10.5px;
+    color: #93c5fd !important;
+    font-weight: 600;
+}
 
+/* Nav buttons */
 section[data-testid="stSidebar"] .stButton > button {
-    width: 100%; text-align: left !important; justify-content: flex-start !important;
-    background: transparent !important; border: none !important;
-    color: #cbd5e1 !important; font-size: 12px !important; font-weight: 600 !important;
-    padding: 7px 10px !important; border-radius: 9px !important;
-    margin-bottom: 1px !important; box-shadow: none !important;
+    width: 100%;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    background: transparent !important;
+    border: none !important;
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    margin-bottom: 2px !important;
+    box-shadow: none !important;
 }
 section[data-testid="stSidebar"] .stButton > button:hover {
-    background: rgba(255,255,255,0.08) !important; color: #fff !important;
-}
-section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: linear-gradient(90deg, #2563eb, #1d4ed8) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     color: #fff !important;
 }
-
-.sidebar-footer-card {
-    margin-top: 14px; padding: 10px 6px; border-radius: 10px;
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    text-align: center; color: #bae6fd !important;
-    font-size: 10px; font-weight: 700; line-height: 1.35;
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #3b82f6, #2563eb) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
 }
 
-/* TOP BAR */
+/* Flag + tagline at bottom */
+.sidebar-footer-card {
+    margin-top: auto;
+    padding: 12px 6px 10px 6px;
+    text-align: center;
+    color: #bae6fd !important;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.sidebar-flag {
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
 .top-bar {
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 6px;
@@ -104,7 +155,9 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .owner-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
 .owner-role { font-size: 9px; color: #64748b !important; }
 
-/* HERO BANNER */
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
 .nexus-banner {
     position: relative; overflow: hidden;
     border-radius: 16px; padding: 16px 22px;
@@ -133,7 +186,9 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     opacity: 0.95;
 }
 
-/* 6 KPI CARDS — ONE ROW */
+/* ============================================================
+   6 KPI CARDS — ONE ROW
+   ============================================================ */
 .kpi-row {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -155,7 +210,9 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .kpi-val { font-size: 15px; font-weight: 900; color: #0f172a; line-height: 1.1; }
 .kpi-lbl { font-size: 9.5px; font-weight: 600; color: #64748b; white-space: nowrap; }
 
-/* PANELS */
+/* ============================================================
+   PANELS
+   ============================================================ */
 .panel-card {
     background: #ffffff; border-radius: 14px;
     padding: 11px 13px; border: 1px solid #dbeafe;
@@ -361,15 +418,19 @@ with st.sidebar:
     ]
 
     for label, key in nav_items:
-        if st.button(label, key=f"nav_{key}", use_container_width=True,
-                     type="primary" if st.session_state.page == key else "secondary"):
+        if st.button(
+            label,
+            key=f"nav_{key}",
+            use_container_width=True,
+            type="primary" if st.session_state.page == key else "secondary",
+        ):
             st.session_state.page = key
             st.rerun()
 
     st.markdown("""
     <div class="sidebar-footer-card">
-        <div style="font-size:24px;line-height:1;">🛡️</div>
-        <div style="margin-top:5px;">Bridging Languages<br>Empowering Ethiopia</div>
+        <div class="sidebar-flag">🇪🇹</div>
+        <div>Bridging Languages<br>Empowering Ethiopia</div>
     </div>
     """, unsafe_allow_html=True)
 
