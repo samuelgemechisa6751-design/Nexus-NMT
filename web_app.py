@@ -5,7 +5,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
-st.set_page_config(page_title="Nexus-NMT | AI Translation Platform", page_icon="🌐",
+st.set_page_config(page_title="Nexus-NMT | AI Translation Platform", 
                    layout="wide", initial_sidebar_state="expanded")
 
 ROOT = Path(__file__).resolve().parent
@@ -246,7 +246,7 @@ def overview_info():
 def studio():
     en = state.direction == "en-am"
     with st.container(key="studio"):
-        title("⇄ Translation Studio", "⚡ Quick Translate")
+        title("Translation Studio")
         a, b, c = st.columns([6, 1, 6])
         a.button("English → Amharic", type="primary" if en else "secondary",
                  use_container_width=True, on_click=set_direction, args=("en-am",))
@@ -268,16 +268,16 @@ def studio():
 
 
 def kpi_cards():
-    kpis = [("🧊", "105.6M", "Total Parameters"), ("📚", "5 / 5", "Training Epochs"),
-            ("🏆", "19.43", "BLEU (AM → EN)"), ("🏆", "10.29", "BLEU (EN → AM)"),
-            ("⚡", "2.96", "Final Val. Loss"), ("⏱️", "1 week+", "Training Time")]
+    kpis = [("105.6M", "Total Parameters"), ("5 / 5", "Training Epochs"),
+            ("19.43", "BLEU (AM → EN)"), ("10.29", "BLEU (EN → AM)"),
+            ("2.96", "Final Val. Loss"), ("1 week+", "Training Time")]
     md('<div class="kpis">' + "".join(
-        f'<div class="kpi">{i}<div><b>{v}</b><small>{l}</small></div></div>' for i, v, l in kpis) + "</div>")
+        f'<div class="kpi"><div><b>{v}</b><small>{l}</small></div></div>' for v, l in kpis) + "</div>")
 
 
 def performance():
     with st.container(key="perf"):
-        title("📊 Model Performance", "View Details →")
+        title("Model Performance", "View Details →")
         metric = st.radio("Metric", ["BLEU", "chrF", "chrF++"], horizontal=True,
                           label_visibility="collapsed")
         ours, nllb = {"BLEU": ([10.29, 19.43], [13.65, 19.52]),
@@ -291,7 +291,7 @@ def performance():
 
 def training():
     with st.container(key="train"):
-        title("🎓 Training Progress", "View Full Logs →")
+        title("Training Progress", "View Full Logs →")
         epochs = [f"Epoch {i}" for i in range(1, 6)]
         fig = go.Figure(go.Scatter(x=epochs, y=[3.27, 3.10, 3.02, 2.99, 2.96], name="Validation Loss",
                                    mode="lines+markers", line=dict(color="#10b981", width=2)))
@@ -300,13 +300,13 @@ def training():
 
 def architecture():
     with st.container(key="arch"):
-        title("🧠 Transformer Architecture", "Learn More →")
+        title("Transformer Architecture", "Learn More →")
         md('<div class="arch"><div>Encoder<br>(6 Layers)</div>→<div class="core">Nexus-NMT<br>Transformer<br>(44M Core)</div>←<div class="dec">Decoder<br>(6 Layers)</div></div><div class="badge">✓ From Scratch &nbsp; ✓ 40K BPE &nbsp; ✓ 2.9M Training Pairs</div>')
 
 
 def history():
     with st.container(key="hist"):
-        title("🕘 Recent Translation History", "View All →")
+        title("Recent Translation History", "View All →")
         md("".join(
             f'<div class="row"><b class="{"" if d == "en-am" else "am"}">{"EN → AM" if d == "en-am" else "AM → EN"}</b><span>{html.escape(t)}</span></div>'
             for d, t in state.history))
@@ -333,7 +333,7 @@ def comparison():
 
 def settings():
     with st.container(key="hist"):
-        title("⚙ Settings")
+        title("Settings")
         if RESOURCES:
             st.success("The model is loaded and running on CPU.")
         else:
