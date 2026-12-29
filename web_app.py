@@ -1,321 +1,17 @@
-import json
+import base64
+import html
 from pathlib import Path
 
-import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-# ============================================================
-# PAGE CONFIG
-# ============================================================
-
-st.set_page_config(
-    page_title="Nexus-NMT | AI Translation Platform",
-    page_icon="🌐",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-# ============================================================
-# GLOBAL CSS
-# ============================================================
-
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-#MainMenu, footer, header { visibility: hidden; }
-
-.stApp { background: #eef5fc; }
-.block-container {
-    padding: 0.5rem 1.1rem 0.8rem 1.1rem !important;
-    max-width: 1700px;
-}
-
-/* ============================================================
-   SIDEBAR (LEFT PART MATCHING SCREENSHOT)
-   ============================================================ */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #031b3d 0%, #042a5c 48%, #021938 100%) !important;
-    min-width: 235px !important;
-    max-width: 235px !important;
-}
-section[data-testid="stSidebar"] > div:first-child {
-    padding: 1.0rem 0.65rem 0.8rem 0.65rem !important;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Stacked brand */
-.side-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 2px 14px 2px;
-    margin-bottom: 10px;
-}
-.side-logo {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #22d3ee, #2563eb);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    font-weight: 900;
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(34, 211, 238, 0.35);
-}
-.side-brand-text {
-    text-align: center;
-}
-.side-brand-text h3 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 900;
-    color: #fff !important;
-    letter-spacing: 0.3px;
-}
-.side-brand-text span {
-    font-size: 10.5px;
-    color: #93c5fd !important;
-    font-weight: 600;
-}
-
-/* Nav buttons */
-section[data-testid="stSidebar"] .stButton > button {
-    width: 100%;
-    text-align: left !important;
-    justify-content: flex-start !important;
-    background: transparent !important;
-    border: none !important;
-    color: #cbd5e1 !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    padding: 8px 12px !important;
-    border-radius: 10px !important;
-    margin-bottom: 2px !important;
-    box-shadow: none !important;
-}
-section[data-testid="stSidebar"] .stButton > button:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #fff !important;
-}
-section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: linear-gradient(90deg, #3b82f6, #2563eb) !important;
-    color: #fff !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
-}
-
-/* Flag + tagline at bottom */
-.sidebar-footer-card {
-    margin-top: auto;
-    padding: 12px 6px 10px 6px;
-    text-align: center;
-    color: #bae6fd !important;
-    font-size: 10.5px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-.sidebar-flag {
-    font-size: 36px;
-    line-height: 1;
-    margin-bottom: 8px;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
-}
-
-/* ============================================================
-   TOP BAR
-   ============================================================ */
-.top-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 6px;
-}
-.status-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 999px;
-    background: #dcfce7; color: #166534 !important;
-    font-weight: 800; font-size: 11px; border: 1px solid #86efac;
-}
-.owner-box {
-    display: flex; align-items: center; gap: 7px;
-    background: #f8fafc; color: #0f172a !important;
-    padding: 3px 10px 3px 5px; border-radius: 999px;
-    border: 1px solid #cbd5e1;
-}
-.owner-avatar {
-    width: 24px; height: 24px; border-radius: 50%;
-    background: #2563eb; display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800; color: #fff;
-}
-.owner-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
-.owner-role { font-size: 9px; color: #64748b !important; }
-
-/* ============================================================
-   HERO BANNER
-   ============================================================ */
-.nexus-banner {
-    position: relative; overflow: hidden;
-    border-radius: 16px; padding: 16px 22px;
-    background: linear-gradient(108deg, #e0f2fe 0%, #bfdbfe 32%, #38bdf8 68%, #0284c7 100%);
-    border: 1px solid #93c5fd;
-    box-shadow: 0 5px 16px rgba(37, 99, 235, 0.12);
-    margin-bottom: 10px;
-    min-height: 118px;
-}
-.nexus-banner h1 {
-    font-size: 26px; font-weight: 900; color: #1d4ed8;
-    margin: 0 0 3px 0;
-}
-.banner-sub1 { font-size: 13.5px; font-weight: 800; color: #0f172a; }
-.banner-sub2 { font-size: 11.5px; font-weight: 600; color: #1e3a8a; margin-top: 1px; }
-.banner-tagline {
-    position: absolute; right: 240px; top: 48%;
-    transform: translateY(-50%); text-align: right;
-    font-size: 12px; font-weight: 800; font-style: italic;
-    color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.25);
-    line-height: 1.3;
-}
-.banner-graphic {
-    position: absolute; right: 16px; top: 0; bottom: 0;
-    width: 210px; display: flex; align-items: center; justify-content: flex-end;
-    opacity: 0.95;
-}
-
-/* ============================================================
-   6 KPI CARDS — ONE ROW
-   ============================================================ */
-.kpi-row {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 10px;
-}
-.kpi-card {
-    background: #ffffff; border-radius: 12px;
-    padding: 9px 8px; border: 1px solid #dbeafe;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    display: flex; align-items: center; gap: 8px;
-    min-height: 58px;
-}
-.kpi-icon {
-    width: 32px; height: 32px; border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px; flex-shrink: 0;
-}
-.kpi-val { font-size: 15px; font-weight: 900; color: #0f172a; line-height: 1.1; }
-.kpi-lbl { font-size: 9.5px; font-weight: 600; color: #64748b; white-space: nowrap; }
-
-/* ============================================================
-   PANELS
-   ============================================================ */
-.panel-card {
-    background: #ffffff; border-radius: 14px;
-    padding: 11px 13px; border: 1px solid #dbeafe;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.045);
-    margin-bottom: 8px;
-}
-.panel-title {
-    font-size: 13.5px; font-weight: 800; color: #0f172a;
-    margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between;
-}
-.panel-link { font-size: 11px; font-weight: 600; color: #2563eb; }
-.box-label { font-weight: 800; font-size: 11.5px; color: #0f172a; margin-bottom: 3px; }
-
-.output-box {
-    min-height: 96px; border-radius: 11px;
-    border: 1.5px solid #cbd5e1; padding: 10px;
-    font-size: 12.5px; background: #f1f5f9; color: #0f172a;
-    white-space: pre-wrap;
-}
-.stTextArea textarea {
-    border-radius: 11px !important;
-    border: 1.5px solid #cbd5e1 !important;
-    background: #f8fafc !important;
-    font-size: 12.5px !important;
-    padding: 9px !important;
-    min-height: 96px !important;
-}
-div.stButton > button {
-    border-radius: 10px; font-weight: 700; font-size: 12px;
-    padding: 7px 11px; border: 1px solid #cbd5e1;
-    background: #f8fafc; color: #0f172a;
-}
-div.stButton > button[kind="primary"] {
-    background: linear-gradient(90deg, #0284c7, #2563eb) !important;
-    color: #fff !important; border: none !important;
-}
-
-/* METRIC PILL TABS */
-div[data-testid="stRadio"] > div {
-    flex-direction: row !important; gap: 6px !important;
-}
-div[data-testid="stRadio"] label {
-    background: #f1f5f9; border: 1px solid #cbd5e1;
-    border-radius: 8px; padding: 2px 9px !important;
-    font-size: 11px !important; font-weight: 700 !important;
-}
-div[data-testid="stRadio"] label[data-checked="true"] {
-    background: #dbeafe !important; border-color: #60a5fa !important;
-    color: #1d4ed8 !important;
-}
-div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
-    display: none !important;
-}
-
-/* ARCH */
-.arch-box {
-    display: flex; align-items: center; justify-content: space-around;
-    gap: 6px; padding: 10px 5px; background: #f8fafc;
-    border-radius: 11px; border: 1px solid #e2e8f0; text-align: center;
-}
-.arch-node {
-    padding: 8px 10px; border-radius: 9px; font-size: 11px; font-weight: 800;
-    background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
-}
-.arch-core {
-    padding: 10px 12px; border-radius: 9px; font-size: 11px; font-weight: 800;
-    background: #1e293b; color: #fff;
-}
-.arch-badge {
-    margin-top: 8px; padding: 6px 9px; border-radius: 9px;
-    background: #ecfdf5; color: #047857; font-size: 10px; font-weight: 800;
-    text-align: center; border: 1px solid #a7f3d0;
-}
-
-/* HISTORY */
-.hist-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 0; border-bottom: 1px solid #f1f5f9;
-    font-size: 11.5px; color: #0f172a;
-}
-.hist-row:last-child { border-bottom: none; }
-.hist-badge-en {
-    background: #dbeafe; color: #1d4ed8;
-    padding: 2px 6px; border-radius: 6px;
-    font-size: 9.5px; font-weight: 800;
-}
-.hist-badge-am {
-    background: #dcfce7; color: #166534;
-    padding: 2px 6px; border-radius: 6px;
-    font-size: 9.5px; font-weight: 800;
-}
-.hist-time { color: #64748b; font-size: 10px; white-space: nowrap; }
-</style>
-""", unsafe_allow_html=True)
-
-# ============================================================
-# OPTIONAL REAL MODEL LOADING
-# ============================================================
+st.set_page_config(page_title="Nexus-NMT | AI Translation Platform", page_icon="🌐",
+                   layout="wide", initial_sidebar_state="expanded")
 
 ROOT = Path(__file__).resolve().parent
-TOKENIZER_PATH = ROOT / "data" / "tokenizer.json"
-MODELS_DIR = ROOT / "models"
 
+
+# ---------- model ----------
 @st.cache_resource
 def load_nmt_resources():
     try:
@@ -323,392 +19,236 @@ def load_nmt_resources():
         from tokenizers import Tokenizer
         from model import NexusNMT
 
-        if not TOKENIZER_PATH.exists():
+        tok_path = ROOT / "data" / "tokenizer.json"
+        ckpts = sorted([*(ROOT / "models").glob("*.pt"), *(ROOT / "models").glob("*.pth")])
+        if not tok_path.exists() or not ckpts:
             return None
-
-        tokenizer = Tokenizer.from_file(str(TOKENIZER_PATH))
-        ckpts = sorted(list(MODELS_DIR.glob("*.pt")) + list(MODELS_DIR.glob("*.pth")))
-        if not ckpts:
-            return None
-
-        vocab_size = tokenizer.get_vocab_size()
+        tok = Tokenizer.from_file(str(tok_path))
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-        model = NexusNMT(
-            src_vocab_size=vocab_size,
-            tgt_vocab_size=vocab_size,
-            d_model=512,
-            num_heads=8,
-            num_layers=6,
-            d_ff=2048,
-            dropout=0.1,
-            pad_id=0,
-        ).to(device)
-
+        model = NexusNMT(src_vocab_size=tok.get_vocab_size(), tgt_vocab_size=tok.get_vocab_size(),
+                         d_model=512, num_heads=8, num_layers=6, d_ff=2048,
+                         dropout=0.1, pad_id=0).to(device)
         ckpt = torch.load(str(ckpts[0]), map_location=device)
-        state = ckpt.get("model_state_dict", ckpt.get("state_dict", ckpt))
-        model.load_state_dict(state)
+        model.load_state_dict(ckpt.get("model_state_dict", ckpt.get("state_dict", ckpt)))
         model.eval()
-        return model, tokenizer, device
+        return model, tok, device
     except Exception:
         return None
 
+
 RESOURCES = load_nmt_resources()
 
+
 def translate_text(text, direction):
-    if not text.strip():
+    text = text.strip()
+    if not text:
         return "Please enter text to translate."
+    if RESOURCES is None:
+        return f"[{'EN → AM' if direction == 'en-am' else 'AM → EN'} preview] {text}"
+    import torch
+    model, tok, device = RESOURCES
+    try:
+        src = torch.tensor([tok.encode(text).ids], device=device)
+        bos, eos = tok.token_to_id("<s>") or 1, tok.token_to_id("</s>") or 2
+        tgt = [bos]
+        with torch.no_grad():
+            for _ in range(64):
+                logits = model(src, torch.tensor([tgt], device=device))
+                nxt = int(logits[0, -1].argmax())
+                if nxt == eos:
+                    break
+                tgt.append(nxt)
+        return tok.decode(tgt[1:], skip_special_tokens=True) or "No translation produced."
+    except Exception as e:
+        return f"Inference error: {e}"
 
-    if RESOURCES is not None:
-        import torch
-        model, tokenizer, device = RESOURCES
-        try:
-            src_ids = tokenizer.encode(text.strip()).ids
-            if not src_ids:
-                return "Unable to tokenize input."
 
-            bos_id = tokenizer.token_to_id("<s>") or 1
-            eos_id = tokenizer.token_to_id("</s>") or 2
-            tgt = [bos_id]
+def img(svg, style):
+    data = base64.b64encode(svg.encode()).decode()
+    return f'<img src="data:image/svg+xml;base64,{data}" style="{style}">'
 
-            with torch.no_grad():
-                src_t = torch.tensor([src_ids], dtype=torch.long, device=device)
-                for _ in range(64):
-                    tgt_t = torch.tensor([tgt], dtype=torch.long, device=device)
-                    logits = model(src_t, tgt_t)
-                    nxt = int(torch.argmax(logits[:, -1, :], dim=-1).item())
-                    if nxt == eos_id:
-                        break
-                    tgt.append(nxt)
 
-            return tokenizer.decode(tgt[1:], skip_special_tokens=True) or text.strip()
-        except Exception as e:
-            return f"Inference error: {e}"
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<path d="M10 54V10L54 54V10" stroke="url(#g)"/></svg>"""
 
-    prefix = "EN → AM" if direction == "en-am" else "AM → EN"
-    return f"[{prefix} preview] {text.strip()}"
+MAP = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+<defs><clipPath id="c"><path d="M38 6L62 10 74 8 82 22 92 34 116 42 94 66 76 72 64 84 46 80 30 84 20 66 4 52 16 40 24 18Z"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="120" height="34" fill="#16a34a"/><rect y="34" width="120" height="24" fill="#facc15"/><rect y="58" width="120" height="32" fill="#dc2626"/></g>
+<circle cx="58" cy="46" r="15" fill="#1d4ed8"/><path d="M58 34L65 55 47 42H69L51 55Z" fill="none" stroke="#facc15" stroke-width="1.8"/></svg>"""
 
-# ============================================================
-# SIDEBAR
-# ============================================================
+BANNER = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 130">
+<g fill="none" stroke="#fff" stroke-width="1.6">
+<path d="M45 30C30 22 45 6 62 16C70 0 98 4 100 18C120 8 142 26 130 42C152 48 148 76 128 78C128 96 102 102 92 90C78 104 52 96 54 82C30 88 14 66 30 54C16 44 26 28 45 30Z"/>
+<path d="M92 90V122M76 46H52V30M76 62H42M92 40V16M100 58H136M96 74H116V92M70 74V108H50"/></g>
+<g fill="#fff"><circle cx="52" cy="30" r="3"/><circle cx="42" cy="62" r="3"/><circle cx="92" cy="16" r="3"/><circle cx="136" cy="58" r="3"/><circle cx="116" cy="92" r="3"/><circle cx="50" cy="108" r="3"/></g>
+<rect x="66" y="40" width="40" height="34" rx="6" fill="#fff" opacity=".85"/><text x="86" y="63" font-family="Arial" font-size="17" font-weight="bold" text-anchor="middle" fill="#0284c7">AI</text>
+<path d="M300 130Q380 70 480 100V130Z" fill="#0f766e" opacity=".35"/>
+<g fill="#075985" opacity=".85">
+<path d="M340 122V90H404V122H394V98H386V122H376V98H368V122H358V98H350V122ZM336 90H408V84H336ZM346 84Q372 46 398 84ZM370 60H374V48H370Z"/>
+<path d="M430 122L434 22 440 8 446 22 450 122Z"/><path d="M458 122L468 70 478 122ZM318 122L328 86 338 122Z"/><rect x="300" y="120" width="180" height="6"/></g></svg>"""
 
+st.markdown("""<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+html,body,.stApp,.stApp p,.stApp button,.stApp textarea{font-family:'Inter',sans-serif}
+#MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none}
+header[data-testid="stHeader"]{background:transparent}
+.stApp{background:#eef5fd;color:#0f172a}
+.block-container{padding:.8rem 1.1rem!important;max-width:1500px}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#05285c,#063474 55%,#021c45);min-width:230px!important;max-width:230px!important}
+.brand{text-align:center;color:#fff;margin:-1.5rem 0 14px}
+.brand b{display:block;font-size:22px}.brand span{font-size:11px;color:#bfdbfe}
+section[data-testid="stSidebar"] button{justify-content:flex-start;background:transparent;border:0;color:#e2e8f0;border-radius:10px}
+section[data-testid="stSidebar"] button>div{justify-content:flex-start}
+section[data-testid="stSidebar"] button:hover{background:#ffffff18;color:#fff}
+section[data-testid="stSidebar"] button[kind="primary"]{background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff}
+.foot{text-align:center;color:#e0f2fe;font-size:12px;font-style:italic;font-weight:600;margin-top:28px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:800}
+.owner{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:800;line-height:1.2}
+.owner i{width:34px;height:34px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-style:normal}
+.owner small{display:block;color:#64748b;font-weight:500}
+.hero{position:relative;overflow:hidden;height:136px;border-radius:14px;padding:18px 26px;background:linear-gradient(100deg,#e0f7fa,#a5e3f5 35%,#22b8cf 65%,#10b981)}
+.hero h1{margin:0;padding:0;font-size:36px;font-weight:900;color:#0b4fc4}
+.hero b{display:block;font-size:16px;color:#0b1f4d}.hero em{font-size:12.5px;font-weight:600;color:#0b1f4d}
+.tag{position:absolute;right:200px;top:42px;color:#fff;font-size:13px;font-weight:800;font-style:italic;line-height:1.45;text-shadow:0 1px 4px #0006}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.kpi{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #cfe0fa;border-radius:11px;padding:10px;font-size:24px}
+.kpi b{display:block;font-size:15px;line-height:1.2}.kpi small{display:block;font-size:9.5px;color:#475569}
+.st-key-studio,.st-key-perf,.st-key-train,.st-key-arch,.st-key-hist{background:#fff;border:1px solid #d6e4fb;border-radius:13px;padding:12px 14px;box-shadow:0 3px 10px #0f172a0a}
+.st-key-studio,.st-key-perf{min-height:372px}.st-key-train,.st-key-arch,.st-key-hist{min-height:238px}
+.title{font-size:14.5px;font-weight:800;display:flex;justify-content:space-between}
+.title span{font-size:11px;color:#2563eb}
+.lbl{font-size:12px;font-weight:800}.dot{color:#2563eb}.dot.g{color:#10b981}
+.stApp textarea{font-size:13px;background:#fff!important;color:#0f172a!important}
+.out{height:128px;overflow:auto;border:1px solid #99e6c8;background:#ecfdf5;border-radius:9px;padding:11px;font-size:13px;white-space:pre-wrap}
+.st-key-go button{background:linear-gradient(90deg,#0284f7,#22d37e);border:0;color:#fff;font-weight:800}
+.arch{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:11px;font-weight:800;margin:22px 0}
+.arch div{padding:14px 9px;border-radius:9px;background:#dbeafe;border:1px solid #93c5fd}
+.arch .core{background:#0b2a6b;color:#fff;border:0;padding:20px 12px}.arch .dec{background:#ede9fe;border-color:#c4b5fd}
+.badge{background:#d1fae5;color:#047857;border-radius:9px;padding:9px;font-size:10px;font-weight:800;text-align:center}
+.row{display:flex;gap:8px;align-items:center;font-size:11.5px;padding:8px 0;border-bottom:1px solid #eef2f7}
+.row b{font-size:9.5px;border-radius:6px;padding:3px 7px;background:#dbeafe;color:#1d4ed8;white-space:nowrap}
+.row b.am{background:#dcfce7;color:#166534}
+.row span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row small{color:#64748b}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.tag{display:none}}
+</style>""", unsafe_allow_html=True)
+
+
+def md(content):
+    st.markdown(content, unsafe_allow_html=True)
+
+
+def title(text, link=""):
+    md(f'<div class="title">{text}<span>{link}</span></div>')
+
+
+state = st.session_state
+state.setdefault("page", "Overview")
+state.setdefault("direction", "en-am")
+state.setdefault("translation", "Translation will appear here...")
+state.setdefault("history", [("en-am", "Hello, how are you?"), ("am-en", "ሰላም እንዴት ነህ?"),
+                             ("en-am", "This is a test sentence."), ("am-en", "ኢትዮጵያ ውብ አገር ናት")])
+
+
+def set_direction(value):
+    state.direction = value
+    state.translation = "Translation will appear here..."
+
+
+def swap():
+    set_direction("am-en" if state.direction == "en-am" else "en-am")
+
+
+def run_translation():
+    text = state.get("studio_input", "").strip()
+    state.translation = translate_text(text, state.direction)
+    if text:
+        state.history = [(state.direction, text), *state.history][:4]
+
+
+# ---------- sidebar ----------
 with st.sidebar:
-    st.markdown("""
-    <div class="side-brand">
-        <div class="side-logo">N</div>
-        <div class="side-brand-text">
-            <h3>Nexus-NMT</h3>
-            <span>AI Translation Platform</span>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    md(f'<div class="brand">{img(LOGO, "width:56px")}<b>Nexus-NMT</b><span>AI Translation Platform</span></div>')
+    for name, icon in [("Overview", "home"), ("Translation Studio", "swap_horiz"),
+                       ("Model Analytics", "bar_chart"), ("Training Progress", "school"),
+                       ("Architecture", "memory"), ("Model Comparison", "balance"),
+                       ("History", "history"), ("Settings", "settings")]:
+        st.button(name, key=f"nav_{name}", icon=f":material/{icon}:", use_container_width=True,
+                  type="primary" if state.page == name else "secondary",
+                  on_click=state.update, kwargs={"page": name})
+    md(f'<div class="foot">{img(MAP, "width:105px")}<br>Bridging Languages<br>Empowering Ethiopia</div>')
 
-    if "page" not in st.session_state:
-        st.session_state.page = "Overview"
+# ---------- header, banner, KPIs ----------
+status = "Ready" if RESOURCES else "UI Preview"
+md(f'<div class="top"><div class="pill">✓ Model Status: {status}</div><div class="owner"><i>SG</i><div>Samuel Gemechisa<small>Project Owner</small></div></div></div>')
+md(f'<div class="hero"><h1>Nexus-NMT</h1><b>English ⇄ Amharic Neural Machine Translation</b><em>A custom Transformer, trained from scratch</em><div class="tag">One Model.<br>Two Languages.<br>A Connected World.</div>{img(BANNER, "position:absolute;right:0;bottom:0;height:130px")}</div>')
+kpis = [("🧊", "105.6M", "Total Parameters"), ("📚", "5 / 5", "Training Epochs"),
+        ("🏆", "19.43", "BLEU (AM → EN)"), ("🏆", "10.29", "BLEU (EN → AM)"),
+        ("⚡", "2.96", "Final Val. Loss"), ("⏱️", "8h+", "Training Time")]
+md('<div class="kpis">' + "".join(
+    f'<div class="kpi">{i}<div><b>{v}</b><small>{l}</small></div></div>' for i, v, l in kpis) + "</div>")
 
-    nav_items = [
-        ("🏠  Overview", "Overview"),
-        ("⇄  Translation Studio", "Translation Studio"),
-        ("📊  Model Analytics", "Model Analytics"),
-        ("📈  Training Progress", "Training Progress"),
-        ("🧠  Architecture", "Architecture"),
-        ("⚖  Model Comparison", "Model Comparison"),
-        ("🕘  History", "History"),
-        ("⚙  Settings", "Settings"),
-    ]
 
-    for label, key in nav_items:
-        if st.button(
-            label,
-            key=f"nav_{key}",
-            use_container_width=True,
-            type="primary" if st.session_state.page == key else "secondary",
-        ):
-            st.session_state.page = key
-            st.rerun()
+def chart(fig, height, **yaxis):
+    fig.update_layout(height=height, margin=dict(l=0, r=0, t=5, b=0),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      font=dict(size=10, color="#334155"),
+                      legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.15),
+                      yaxis=dict(gridcolor="#e2e8f0", **yaxis))
+    st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
 
-    st.markdown("""
-    <div class="sidebar-footer-card">
-        <div class="sidebar-flag">🇪🇹</div>
-        <div>Bridging Languages<br>Empowering Ethiopia</div>
-    </div>
-    """, unsafe_allow_html=True)
 
-# ============================================================
-# TOP BAR
-# ============================================================
+# ---------- studio + performance ----------
+en = state.direction == "en-am"
+left, right = st.columns([2, 1], gap="small")
+with left, st.container(key="studio"):
+    title("⇄ Translation Studio", "⚡ Quick Translate")
+    a, b, c = st.columns([6, 1, 6])
+    a.button("🇬🇧 English → Amharic", type="primary" if en else "secondary",
+             use_container_width=True, on_click=set_direction, args=("en-am",))
+    b.button("⇄", use_container_width=True, on_click=swap)
+    c.button("🇪🇹 Amharic → English", type="secondary" if en else "primary",
+             use_container_width=True, on_click=set_direction, args=("am-en",))
+    a, b = st.columns(2)
+    with a:
+        md(f'<div class="lbl"><span class="dot">●</span> {"English" if en else "Amharic"} Text</div>')
+        st.text_area("Input", key="studio_input", height=128, max_chars=1000,
+                     placeholder=f"Type your {'English' if en else 'Amharic'} sentence here...",
+                     label_visibility="collapsed")
+    with b:
+        md(f'<div class="lbl"><span class="dot g">●</span> {"Amharic" if en else "English"} Translation</div>')
+        md(f'<div class="out">{html.escape(state.translation)}</div>')
+    with st.container(key="go"):
+        st.button("Translate", icon=":material/send:", use_container_width=True,
+                  on_click=run_translation)
 
-status_label = "Model Status: Ready" if RESOURCES is not None else "Model Status: UI Preview"
-st.markdown(f"""
-<div class="top-bar">
-    <div class="status-pill">✓ {status_label}</div>
-    <div class="owner-box">
-        <div class="owner-avatar">SG</div>
-        <div>
-            <div class="owner-name">Samuel Gemechisa</div>
-            <div class="owner-role">Project Owner</div>
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+with right, st.container(key="perf"):
+    title("📊 Model Performance", "View Details →")
+    metric = st.radio("Metric", ["BLEU", "chrF", "chrF++"], horizontal=True,
+                      label_visibility="collapsed")
+    ours, nllb = {"BLEU": ([10.29, 19.43], [13.65, 19.52]),
+                  "chrF": ([28.15, 42.08], [36.41, 42.52]),
+                  "chrF++": ([27.35, 41.29], [34.23, 41.70])}[metric]
+    fig = go.Figure([go.Bar(name=n, x=["EN → AM", "AM → EN"], y=y, text=y,
+                            textposition="outside", marker_color=col)
+                     for n, y, col in [("Nexus-NMT", ours, "#1283f0"), ("NLLB-600M", nllb, "#9b6cf3")]])
+    chart(fig, 265, range=[0, max(ours + nllb) * 1.2])
 
-# ============================================================
-# HERO BANNER
-# ============================================================
-
-st.markdown("""
-<div class="nexus-banner">
-    <h1>Nexus-NMT</h1>
-    <div class="banner-sub1">English ⇄ Amharic Neural Machine Translation</div>
-    <div class="banner-sub2">A custom Transformer, trained from scratch</div>
-    <div class="banner-tagline">
-        One Model.<br>
-        Two Languages.<br>
-        A Connected World.
-    </div>
-    <div class="banner-graphic">
-        <svg viewBox="0 0 220 120" width="220" height="120" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.9">
-                <path d="M55 32 C35 32 26 48 32 64 C20 72 24 94 44 96 C50 106 72 106 78 96 C98 98 104 80 94 68 C104 56 96 38 80 36 C74 26 60 26 55 32 Z"/>
-                <path d="M55 40 C48 48 50 58 58 62"/>
-                <path d="M68 42 C76 48 74 58 66 64"/>
-                <path d="M50 72 C58 78 68 78 76 72"/>
-                <path d="M60 52 L60 84"/>
-                <circle cx="42" cy="56" r="3"/>
-                <circle cx="84" cy="54" r="3"/>
-                <circle cx="50" cy="84" r="3"/>
-                <circle cx="76" cy="84" r="3"/>
-                <path d="M42 56 L60 52 M84 54 L60 52 M50 84 L60 62 M76 84 L60 62"/>
-            </g>
-            <g fill="#0e4a6e" opacity="0.75">
-                <path d="M120 112 L120 90 L132 74 L144 90 L144 112 Z"/>
-                <rect x="150" y="86" width="18" height="26"/>
-                <path d="M176 112 L176 58 L182 44 L188 58 L188 112 Z"/>
-                <rect x="196" y="76" width="14" height="36"/>
-                <rect x="112" y="100" width="108" height="12"/>
-            </g>
-        </svg>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-# ============================================================
-# 6 KPI CARDS
-# ============================================================
-
-st.markdown("""
-<div class="kpi-row">
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#e0f2fe;">🧊</div>
-        <div><div class="kpi-val">105.6M</div><div class="kpi-lbl">Total Parameters</div></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#dcfce7;">📚</div>
-        <div><div class="kpi-val">5 / 5</div><div class="kpi-lbl">Training Epochs</div></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#dbeafe;">🏆</div>
-        <div><div class="kpi-val">19.43</div><div class="kpi-lbl">BLEU (AM → EN)</div></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#f3e8ff;">🏆</div>
-        <div><div class="kpi-val">10.29</div><div class="kpi-lbl">BLEU (EN → AM)</div></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#dcfce7;">⚡</div>
-        <div><div class="kpi-val">2.96</div><div class="kpi-lbl">Final Val. Loss</div></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-icon" style="background:#ede9fe;">⏱️</div>
-        <div><div class="kpi-val">8h+</div><div class="kpi-lbl">Training Time</div></div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-# ============================================================
-# TRANSLATION STUDIO + MODEL PERFORMANCE
-# ============================================================
-
-col_studio, col_perf = st.columns([1.35, 1])
-
-with col_studio:
-    st.markdown('<div class="panel-card">', unsafe_allow_html=True)
-    st.markdown('<div class="panel-title">⇄ Translation Studio <span class="panel-link">⚡ Quick Translate</span></div>', unsafe_allow_html=True)
-
-    if "direction" not in st.session_state:
-        st.session_state.direction = "en-am"
-    if "translation" not in st.session_state:
-        st.session_state.translation = "Translation will appear here..."
-
-    d1, d2 = st.columns([1, 1])
-    with d1:
-        if st.button("🇬🇧  English → Amharic", use_container_width=True,
-                     type="primary" if st.session_state.direction == "en-am" else "secondary",
-                     key="dir_en_am"):
-            st.session_state.direction = "en-am"
-            st.rerun()
-    with d2:
-        if st.button("🇪🇹  Amharic → English", use_container_width=True,
-                     type="primary" if st.session_state.direction == "am-en" else "secondary",
-                     key="dir_am_en"):
-            st.session_state.direction = "am-en"
-            st.rerun()
-
-    in_col, mid_col, out_col = st.columns([5, 0.75, 5])
-    with in_col:
-        in_label = "● English Text" if st.session_state.direction == "en-am" else "● Amharic Text"
-        st.markdown(f'<div class="box-label">{in_label}</div>', unsafe_allow_html=True)
-        input_text = st.text_area(
-            "",
-            placeholder="Type your English sentence here..."
-            if st.session_state.direction == "en-am"
-            else "Type your Amharic sentence here...",
-            max_chars=1000,
-            height=96,
-            key="studio_input",
-            label_visibility="collapsed",
-        )
-    with mid_col:
-        st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
-        if st.button("⇄", use_container_width=True, key="swap_btn"):
-            st.session_state.direction = (
-                "am-en" if st.session_state.direction == "en-am" else "en-am"
-            )
-            st.rerun()
-    with out_col:
-        out_label = (
-            "● Amharic Translation"
-            if st.session_state.direction == "en-am"
-            else "● English Translation"
-        )
-        st.markdown(f'<div class="box-label">{out_label}</div>', unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="output-box">{st.session_state.translation}</div>',
-            unsafe_allow_html=True,
-        )
-
-    b1, b2 = st.columns([5, 1])
-    with b1:
-        translate_clicked = st.button("✈  Translate", use_container_width=True, type="primary", key="translate_btn")
-    with b2:
-        clear_clicked = st.button("Clear", use_container_width=True, key="clear_btn")
-
-    if clear_clicked:
-        st.session_state.translation = "Translation will appear here..."
-        st.rerun()
-    if translate_clicked:
-        st.session_state.translation = translate_text(input_text, st.session_state.direction)
-        st.rerun()
-    st.markdown("</div>", unsafe_allow_html=True)
-
-with col_perf:
-    st.markdown('<div class="panel-card">', unsafe_allow_html=True)
-    st.markdown('<div class="panel-title">📊 Model Performance <span class="panel-link">View Details →</span></div>', unsafe_allow_html=True)
-
-    metric_tab = st.radio(
-        "",
-        ["BLEU", "chrF", "chrF++"],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="metric_tab",
-    )
-
-    if metric_tab == "BLEU":
-        nx, nl = [10.29, 19.43], [13.65, 19.52]
-    elif metric_tab == "chrF":
-        nx, nl = [28.15, 42.08], [36.41, 42.52]
-    else:
-        nx, nl = [27.35, 41.29], [34.23, 41.70]
-
-    fig = go.Figure()
-    fig.add_trace(go.Bar(
-        name="Nexus-NMT",
-        x=["EN → AM", "AM → EN"],
-        y=nx,
-        marker_color="#2563eb",
-        text=nx,
-        textposition="outside",
-    ))
-    fig.add_trace(go.Bar(
-        name="NLLB-600M",
-        x=["EN → AM", "AM → EN"],
-        y=nl,
-        marker_color="#8b5cf6",
-        text=nl,
-        textposition="outside",
-    ))
-    fig.update_layout(
-        barmode="group",
-        height=195,
-        margin=dict(l=5, r=5, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(size=10, color="#334155"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
-        yaxis=dict(gridcolor="#e2e8f0", range=[0, max(nx + nl) * 1.18]),
-    )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
-    st.markdown("</div>", unsafe_allow_html=True)
-
-# ============================================================
-# TRAINING PROGRESS + ARCHITECTURE + HISTORY
-# ============================================================
-
-col_train, col_arch, col_hist = st.columns([1.05, 1.15, 1.05])
-
-with col_train:
-    st.markdown('<div class="panel-card">', unsafe_allow_html=True)
-    st.markdown('<div class="panel-title">📈 Training Progress <span class="panel-link">View Full Logs →</span></div>', unsafe_allow_html=True)
-
-    fig2 = go.Figure()
-    fig2.add_trace(go.Scatter(
-        x=["Epoch 1", "Epoch 2", "Epoch 3", "Epoch 4", "Epoch 5"],
-        y=[4.6, 3.6, 3.3, 3.15, 3.05],
-        mode="lines+markers",
-        name="Training Loss",
-        line=dict(color="#2563eb", width=2.5),
-    ))
-    fig2.add_trace(go.Scatter(
-        x=["Epoch 1", "Epoch 2", "Epoch 3", "Epoch 4", "Epoch 5"],
-        y=[3.55, 3.25, 3.0, 2.96, 2.96],
-        mode="lines+markers",
-        name="Validation Loss",
-        line=dict(color="#10b981", width=2.5),
-    ))
-    fig2.update_layout(
-        height=155,
-        margin=dict(l=5, r=5, t=8, b=8),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(size=9.5, color="#334155"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
-        yaxis=dict(gridcolor="#e2e8f0", range=[2.4, 5.0]),
-    )
-    st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False})
-    st.markdown("</div>", unsafe_allow_html=True)
-
-with col_arch:
-    st.markdown('<div class="panel-card">', unsafe_allow_html=True)
-    st.markdown('<div class="panel-title">🧠 Transformer Architecture <span class="panel-link">Learn More →</span></div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="arch-box">
-        <div class="arch-node">Encoder<br>(6 Layers)</div>
-        <div class="arch-core">Nexus-NMT<br>Transformer<br>(44M Core)</div>
-        <div class="arch-node">Decoder<br>(6 Layers)</div>
-    </div>
-    <div class="arch-badge">✓ From Scratch · ✓ 40K BPE · ✓ 2.9M Training Pairs</div>
-    """, unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
-
-with col_hist:
-    st.markdown('<div class="panel-card">', unsafe_allow_html=True)
-    st.markdown('<div class="panel-title">🕘 Recent Translation History <span class="panel-link">View All →</span></div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div>
-        <div class="hist-row"><span><span class="hist-badge-en">EN → AM</span> &nbsp; Hello, how are you?</span><span class="hist-time">2m ago</span></div>
-        <div class="hist-row"><span><span class="hist-badge-am">AM → EN</span> &nbsp; ሰላም ነህ? እንዴት ነህ?</span><span class="hist-time">3m ago</span></div>
-        <div class="hist-row"><span><span class="hist-badge-en">EN → AM</span> &nbsp; This is a test sentence.</span><span class="hist-time">5m ago</span></div>
-        <div class="hist-row"><span><span class="hist-badge-am">AM → EN</span> &nbsp; ኢትዮጵያ ውብ አገር ናት</span><span class="hist-time">7m ago</span></div>
-    </div>
-    """, unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
+# ---------- training, architecture, history ----------
+c1, c2, c3 = st.columns(3, gap="small")
+with c1, st.container(key="train"):
+    title("🎓 Training Progress", "View Full Logs →")
+    epochs = [f"Epoch {i}" for i in range(1, 6)]
+    fig = go.Figure([go.Scatter(x=epochs, y=y, name=n, mode="lines+markers", line=dict(color=col, width=2))
+                     for n, y, col in [("Training Loss", [4.6, 3.6, 3.3, 3.15, 3.05], "#1283f0"),
+                                       ("Validation Loss", [3.55, 3.25, 3.0, 2.96, 2.96], "#10b981")]])
+    chart(fig, 180, range=[2.5, 5.0])
+with c2, st.container(key="arch"):
+    title("🧠 Transformer Architecture", "Learn More →")
+    md('<div class="arch"><div>Encoder<br>(6 Layers)</div>→<div class="core">Nexus-NMT<br>Transformer<br>(44M Core)</div>←<div class="dec">Decoder<br>(6 Layers)</div></div><div class="badge">✓ From Scratch &nbsp; ✓ 40K BPE &nbsp; ✓ 2.9M Training Pairs</div>')
+with c3, st.container(key="hist"):
+    title("🕘 Recent Translation History", "View All →")
+    md("".join(
+        f'<div class="row"><b class="{"" if d == "en-am" else "am"}">{"EN → AM" if d == "en-am" else "AM → EN"}</b><span>{html.escape(t)}</span></div>'
+        for d, t in state.history))
