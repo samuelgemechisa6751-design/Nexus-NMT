@@ -1,7 +1,6 @@
 import streamlit as st
-import streamlit.components.v1 as components
+import base64
 
-# Set page config
 st.set_page_config(
     page_title="Nexus NMT | English ⇄ Amharic",
     page_icon="🧠",
@@ -9,10 +8,9 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Hide default Streamlit padding and style
+# Custom CSS to match your original design and unify the top header
 st.markdown("""
 <style>
-    /* Hide Streamlit default header/footer */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
@@ -24,24 +22,19 @@ st.markdown("""
     .block-container {
         padding-top: 1rem !important;
         padding-bottom: 1rem !important;
-        max-width: 1400px;
+        max-width: 1450px;
     }
 
-    /* Sidebar styling */
+    /* Sidebar */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%) !important;
-        color: white !important;
+        color: #ffffff !important;
         border-right: 1px solid rgba(255,255,255,0.08);
     }
 
-    section[data-testid="stSidebar"] * {
-        color: #e2e8f0;
-    }
-
-    /* Brand Header inside Sidebar */
     .brand-box {
         text-align: center;
-        padding: 10px 0 20px 0;
+        padding: 10px 0 18px 0;
     }
     .brand-circle {
         width: 76px;
@@ -71,7 +64,6 @@ st.markdown("""
         line-height: 1.4;
     }
 
-    /* Sidebar Nav */
     .nav-item {
         display: flex;
         align-items: center;
@@ -82,7 +74,6 @@ st.markdown("""
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 6px;
-        text-decoration: none;
     }
     .nav-item.active {
         background: linear-gradient(90deg, #2563eb, #7c3aed);
@@ -100,7 +91,6 @@ st.markdown("""
         background: #ffffff;
     }
 
-    /* Epoch Card */
     .epoch-card {
         margin-top: 20px;
         padding: 14px;
@@ -126,7 +116,7 @@ st.markdown("""
         background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
     }
 
-    /* Unified Top Status Bar (matches banner) */
+    /* Unified Top Bar matching the Dashboard Banner */
     .top-bar {
         display: flex;
         align-items: center;
@@ -183,25 +173,23 @@ st.markdown("""
         color: #94a3b8 !important;
     }
 
-    /* Main Banner */
+    /* Original Banner Illustration + Unified Styling */
     .nexus-banner {
         position: relative;
         overflow: hidden;
         border-radius: 18px;
-        padding: 26px 30px;
-        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
+        padding: 24px 30px;
+        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 45%, #93c5fd 46%, #bbf7d0 62%, #22c55e 100%);
         border: 1px solid #93c5fd;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
-        min-height: 165px;
+        min-height: 175px;
         margin-bottom: 18px;
     }
     .nexus-banner h1 {
         font-size: 34px;
         font-weight: 900;
-        background: linear-gradient(90deg, #1d4ed8, #7c3aed);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin: 0 0 8px 0;
+        color: #1d4ed8;
+        margin: 0 0 10px 0;
     }
     .banner-sub1 {
         font-size: 16px;
@@ -216,8 +204,8 @@ st.markdown("""
     }
     .banner-tagline {
         position: absolute;
-        right: 26px;
-        top: 50%;
+        right: 28px;
+        top: 48%;
         transform: translateY(-50%);
         text-align: right;
         font-size: 13px;
@@ -229,7 +217,7 @@ st.markdown("""
     }
     .banner-flag {
         position: absolute;
-        right: 20px;
+        right: 22px;
         bottom: 14px;
         width: 130px;
         height: 12px;
@@ -238,7 +226,7 @@ st.markdown("""
         box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
-    /* Direction Buttons */
+    /* Streamlit Buttons */
     div.stButton > button {
         border-radius: 14px;
         font-weight: 700;
@@ -255,12 +243,14 @@ st.markdown("""
         border: none !important;
         box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35) !important;
     }
-    div.stButton > button:hover {
-        transform: translateY(-1px);
-        border-color: #2563eb;
-    }
 
-    /* Text Area */
+    /* Labels & Text Area */
+    .box-label {
+        font-weight: 800;
+        font-size: 14px;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
     .stTextArea textarea {
         border-radius: 14px !important;
         border: 1.5px solid #cbd5e1 !important;
@@ -269,13 +259,6 @@ st.markdown("""
         padding: 14px !important;
         color: #0f172a !important;
     }
-    .stTextArea textarea:focus {
-        border-color: #2563eb !important;
-        background: #ffffff !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
-    }
-
-    /* Output Box */
     .output-box {
         min-height: 140px;
         border-radius: 14px;
@@ -323,7 +306,7 @@ with st.sidebar:
 
 # ================= MAIN AREA =================
 
-# 1. Unified Top Status Bar (aligned with banner design)
+# 1. Unified Top Status Bar
 st.markdown("""
 <div class="top-bar">
     <div class="status-pill">✓ Model Status: Ready</div>
@@ -337,7 +320,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# 2. Main Banner (Unified with header design)
+# 2. Main Banner (Kept original text & flag, removed only "Try: Hello, how are you?" below)
 st.markdown("""
 <div class="nexus-banner">
     <h1>Nexus NMT</h1>
@@ -372,7 +355,7 @@ col_in, col_swap, col_out = st.columns([5, 1, 5])
 with col_in:
     in_label = "🇬🇧 English Text" if st.session_state.direction == "en-am" else "🇪🇹 Amharic Text"
     placeholder = "Type your English sentence here..." if st.session_state.direction == "en-am" else "Type your Amharic sentence here..."
-    st.markdown(f"**{in_label}**")
+    st.markdown(f'<div class="box-label">{in_label}</div>', unsafe_allow_html=True)
     input_text = st.text_area("", placeholder=placeholder, max_chars=200, height=140, key="input_text", label_visibility="collapsed")
     st.caption(f"{len(input_text)}/200")
 
@@ -384,14 +367,14 @@ with col_swap:
 
 with col_out:
     out_label = "🇪🇹 Amharic Translation" if st.session_state.direction == "en-am" else "🇬🇧 English Translation"
-    st.markdown(f"**{out_label}**")
+    st.markdown(f'<div class="box-label">{out_label}</div>', unsafe_allow_html=True)
     if "translation" not in st.session_state:
         st.session_state.translation = "Translation will appear here..."
     st.markdown(f'<div class="output-box">{st.session_state.translation}</div>', unsafe_allow_html=True)
 
-# 5. Action Row (No "Try: Hello, how are you?" text)
-st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
-col_a, col_b, col_c, col_d = st.columns([2, 2, 1.5, 1.5])
+# 5. Action Row (Removed "Try: Hello, how are you?" completely)
+st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+col_a, col_b, col_c, col_d = st.columns([1.5, 2.5, 1.5, 1.5])
 
 with col_b:
     translate_clicked = st.button("Translate", use_container_width=True, type="primary")
@@ -408,7 +391,6 @@ if clear_clicked:
 
 if translate_clicked:
     if input_text.strip():
-        # Replace this placeholder with your actual model inference call if available
         if st.session_state.direction == "en-am":
             st.session_state.translation = f"[Amharic Translation]: {input_text.strip()}"
         else:
