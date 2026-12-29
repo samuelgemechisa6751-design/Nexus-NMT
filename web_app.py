@@ -129,6 +129,9 @@ section[data-testid="stSidebar"] button[kind="primary"]{background:linear-gradie
 .arch{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:11px;font-weight:800;margin:22px 0}
 .arch div{padding:14px 9px;border-radius:9px;background:#dbeafe;border:1px solid #93c5fd}
 .arch .core{background:#0b2a6b;color:#fff;border:0;padding:20px 12px}.arch .dec{background:#ede9fe;border-color:#c4b5fd}
+.card{background:#fff;border:1px solid #d6e4fb;border-radius:13px;padding:6px 18px 14px;margin-bottom:12px;font-size:13px;line-height:1.6;overflow-x:auto}
+.card h3{font-size:15px;color:#0b4fc4;margin:0}.card table{width:100%;border-collapse:collapse}
+.card td,.card th{padding:6px 8px;border:0;border-bottom:1px solid #e2e8f0;text-align:left;color:#0f172a}
 .badge{background:#d1fae5;color:#047857;border-radius:9px;padding:9px;font-size:10px;font-weight:800;text-align:center}
 .row{display:flex;gap:8px;align-items:center;font-size:11.5px;padding:8px 0;border-bottom:1px solid #eef2f7}
 .row b{font-size:9.5px;border-radius:6px;padding:3px 7px;background:#dbeafe;color:#1d4ed8;white-space:nowrap}
@@ -148,7 +151,7 @@ def md(content):
 
 
 def title(text, link=""):
-    md(f'<div class="title">{text}<span>{link}</span></div>')
+    md(f'<div class="title">{text}</div>')
 
 
 state = st.session_state
@@ -191,13 +194,6 @@ with st.sidebar:
 status = "Ready" if RESOURCES else "UI Preview"
 md(f'<div class="top"><div class="pill">✓ Model Status: {status}</div><div class="owner"><i>SG</i><div>Samuel Gemechisa<small>Project Owner</small></div></div></div>')
 md(f'<div class="hero"><h1>Nexus-NMT</h1><b>English ⇄ Amharic Neural Machine Translation</b><em>A custom Transformer, trained from scratch</em><div class="tag">One Model.<br>Two Languages.<br>A Connected World.</div>{img(BANNER, "position:absolute;right:0;bottom:0;height:130px")}</div>')
-kpis = [("🧊", "105.6M", "Total Parameters"), ("📚", "5 / 5", "Training Epochs"),
-        ("🏆", "19.43", "BLEU (AM → EN)"), ("🏆", "10.29", "BLEU (EN → AM)"),
-        ("⚡", "2.96", "Final Val. Loss"), ("⏱️", "8h+", "Training Time")]
-md('<div class="kpis">' + "".join(
-    f'<div class="kpi">{i}<div><b>{v}</b><small>{l}</small></div></div>' for i, v, l in kpis) + "</div>")
-
-
 def chart(fig, height, **yaxis):
     fig.update_layout(height=height, margin=dict(l=32, r=5, t=5, b=28),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -208,56 +204,133 @@ def chart(fig, height, **yaxis):
     st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
 
 
-# ---------- studio + performance ----------
-en = state.direction == "en-am"
-left, right = st.columns([2, 1], gap="small")
-with left, st.container(key="studio"):
-    title("⇄ Translation Studio", "⚡ Quick Translate")
-    a, b, c = st.columns([6, 1, 6])
-    a.button("English → Amharic", type="primary" if en else "secondary",
-             use_container_width=True, on_click=set_direction, args=("en-am",))
-    b.button("⇄", use_container_width=True, on_click=swap)
-    c.button("Amharic → English", type="secondary" if en else "primary",
-             use_container_width=True, on_click=set_direction, args=("am-en",))
+def card(heading, body):
+    md(f'<div class="card"><h3>{heading}</h3>{body}</div>')
+
+
+def table(rows):
+    head, *body = rows
+    return ("<table><tr>" + "".join(f"<th>{c}</th>" for c in head) + "</tr>"
+            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in body)
+            + "</table>")
+
+
+def overview_info():
+    card("What is Nexus-NMT?",
+         "<p>A machine translation model for English and Amharic, in both directions. Every Transformer layer "
+         "was written from scratch in PyTorch, with no pretrained weights and no fine-tuning.</p>"
+         "<p><b>Research question:</b> can a small model trained from scratch compete with a large pretrained "
+         "model on a low-resource language pair? On Amharic → English it scores 19.43 BLEU against 19.52 for "
+         "NLLB-200-distilled-600M. On English → Amharic, NLLB is ahead (13.65 against 10.29).</p>")
     a, b = st.columns(2)
     with a:
-        md(f'<div class="lbl"><span class="dot">●</span> {"English" if en else "Amharic"} Text</div>')
-        st.text_area("Input", key="studio_input", height=128, max_chars=1000,
-                     placeholder=f"Type your {'English' if en else 'Amharic'} sentence here...",
-                     label_visibility="collapsed")
+        card("Model", table([("Item", "Value"), ("Transformer core", "~44M parameters"),
+             ("Total trainable", "105.6M parameters"), ("Layers", "6 encoder, 6 decoder"),
+             ("Tokenizer", "Custom 40,000-token BPE"), ("Training pairs", "2,897,258"),
+             ("Epochs", "5 of 5"), ("Final validation loss", "~2.96")]))
     with b:
-        md(f'<div class="lbl"><span class="dot g">●</span> {"Amharic" if en else "English"} Translation</div>')
-        md(f'<div class="out">{html.escape(state.translation)}</div>')
-    with st.container(key="go"):
-        st.button("Translate", icon=":material/send:", use_container_width=True,
-                  on_click=run_translation)
+        card("Project", table([("Item", "Value"), ("Hardware", "Google Colab T4 GPU"),
+             ("Test set", "10,000 held-out sentences, seed 42"), ("Decoding", "Greedy"),
+             ("BLEU tokenizer", "sacreBLEU 13a"), ("License", "Apache 2.0"),
+             ("Weights", '<a href="https://huggingface.co/samuel-nexus/nexus-nmt-en-am">Hugging Face</a>'),
+             ("Code", '<a href="https://github.com/samuelgemechisa6751-design/Nexus-NMT">GitHub</a>')]))
 
-with right, st.container(key="perf"):
-    title("📊 Model Performance", "View Details →")
-    metric = st.radio("Metric", ["BLEU", "chrF", "chrF++"], horizontal=True,
-                      label_visibility="collapsed")
-    ours, nllb = {"BLEU": ([10.29, 19.43], [13.65, 19.52]),
-                  "chrF": ([28.15, 42.08], [36.41, 42.52]),
-                  "chrF++": ([27.35, 41.29], [34.23, 41.70])}[metric]
-    fig = go.Figure([go.Bar(name=n, x=["EN → AM", "AM → EN"], y=y, text=y,
-                            textposition="outside", marker_color=col)
-                     for n, y, col in [("Nexus-NMT", ours, "#1283f0"), ("NLLB-600M", nllb, "#9b6cf3")]])
-    chart(fig, 265, range=[0, max(ours + nllb) * 1.2])
 
-# ---------- training, architecture, history ----------
-c1, c2, c3 = st.columns(3, gap="small")
-with c1, st.container(key="train"):
-    title("🎓 Training Progress", "View Full Logs →")
-    epochs = [f"Epoch {i}" for i in range(1, 6)]
-    fig = go.Figure([go.Scatter(x=epochs, y=y, name=n, mode="lines+markers", line=dict(color=col, width=2))
-                     for n, y, col in [("Training Loss", [4.6, 3.6, 3.3, 3.15, 3.05], "#1283f0"),
-                                       ("Validation Loss", [3.55, 3.25, 3.0, 2.96, 2.96], "#10b981")]])
-    chart(fig, 180, range=[2.5, 5.0])
-with c2, st.container(key="arch"):
-    title("🧠 Transformer Architecture", "Learn More →")
-    md('<div class="arch"><div>Encoder<br>(6 Layers)</div>→<div class="core">Nexus-NMT<br>Transformer<br>(44M Core)</div>←<div class="dec">Decoder<br>(6 Layers)</div></div><div class="badge">✓ From Scratch &nbsp; ✓ 40K BPE &nbsp; ✓ 2.9M Training Pairs</div>')
-with c3, st.container(key="hist"):
-    title("🕘 Recent Translation History", "View All →")
-    md("".join(
-        f'<div class="row"><b class="{"" if d == "en-am" else "am"}">{"EN → AM" if d == "en-am" else "AM → EN"}</b><span>{html.escape(t)}</span></div>'
-        for d, t in state.history))
+def studio():
+    en = state.direction == "en-am"
+    with st.container(key="studio"):
+        title("⇄ Translation Studio", "⚡ Quick Translate")
+        a, b, c = st.columns([6, 1, 6])
+        a.button("English → Amharic", type="primary" if en else "secondary",
+                 use_container_width=True, on_click=set_direction, args=("en-am",))
+        b.button("⇄", use_container_width=True, on_click=swap)
+        c.button("Amharic → English", type="secondary" if en else "primary",
+                 use_container_width=True, on_click=set_direction, args=("am-en",))
+        a, b = st.columns(2)
+        with a:
+            md(f'<div class="lbl"><span class="dot">●</span> {"English" if en else "Amharic"} Text</div>')
+            st.text_area("Input", key="studio_input", height=128, max_chars=1000,
+                         placeholder=f"Type your {'English' if en else 'Amharic'} sentence here...",
+                         label_visibility="collapsed")
+        with b:
+            md(f'<div class="lbl"><span class="dot g">●</span> {"Amharic" if en else "English"} Translation</div>')
+            md(f'<div class="out">{html.escape(state.translation)}</div>')
+        with st.container(key="go"):
+            st.button("Translate", icon=":material/send:", use_container_width=True,
+                      on_click=run_translation)
+
+
+def kpi_cards():
+    kpis = [("🧊", "105.6M", "Total Parameters"), ("📚", "5 / 5", "Training Epochs"),
+            ("🏆", "19.43", "BLEU (AM → EN)"), ("🏆", "10.29", "BLEU (EN → AM)"),
+            ("⚡", "2.96", "Final Val. Loss"), ("⏱️", "1 week+", "Training Time")]
+    md('<div class="kpis">' + "".join(
+        f'<div class="kpi">{i}<div><b>{v}</b><small>{l}</small></div></div>' for i, v, l in kpis) + "</div>")
+
+
+def performance():
+    with st.container(key="perf"):
+        title("📊 Model Performance", "View Details →")
+        metric = st.radio("Metric", ["BLEU", "chrF", "chrF++"], horizontal=True,
+                          label_visibility="collapsed")
+        ours, nllb = {"BLEU": ([10.29, 19.43], [13.65, 19.52]),
+                      "chrF": ([28.15, 42.08], [36.41, 42.52]),
+                      "chrF++": ([27.35, 41.29], [34.23, 41.70])}[metric]
+        fig = go.Figure([go.Bar(name=n, x=["EN → AM", "AM → EN"], y=y, text=y,
+                                textposition="outside", marker_color=col)
+                         for n, y, col in [("Nexus-NMT", ours, "#1283f0"), ("NLLB-600M", nllb, "#9b6cf3")]])
+        chart(fig, 265, range=[0, max(ours + nllb) * 1.2])
+
+
+def training():
+    with st.container(key="train"):
+        title("🎓 Training Progress", "View Full Logs →")
+        epochs = [f"Epoch {i}" for i in range(1, 6)]
+        fig = go.Figure(go.Scatter(x=epochs, y=[3.27, 3.10, 3.02, 2.99, 2.96], name="Validation Loss",
+                                   mode="lines+markers", line=dict(color="#10b981", width=2)))
+        chart(fig, 180, range=[2.8, 3.4])
+
+
+def architecture():
+    with st.container(key="arch"):
+        title("🧠 Transformer Architecture", "Learn More →")
+        md('<div class="arch"><div>Encoder<br>(6 Layers)</div>→<div class="core">Nexus-NMT<br>Transformer<br>(44M Core)</div>←<div class="dec">Decoder<br>(6 Layers)</div></div><div class="badge">✓ From Scratch &nbsp; ✓ 40K BPE &nbsp; ✓ 2.9M Training Pairs</div>')
+
+
+def history():
+    with st.container(key="hist"):
+        title("🕘 Recent Translation History", "View All →")
+        md("".join(
+            f'<div class="row"><b class="{"" if d == "en-am" else "am"}">{"EN → AM" if d == "en-am" else "AM → EN"}</b><span>{html.escape(t)}</span></div>'
+            for d, t in state.history))
+
+
+def training_details():
+    card("Training details", table([("Setting", "Value"), ("Final step", "543,278"), ("Final training loss", "~3.58"),
+         ("Precision", "FP32"), ("Optimizer", "AdamW (β₁ 0.9, β₂ 0.98, ε 1e-9, weight decay 0.01)"),
+         ("Learning rate", "4,000-step warmup, cosine decay from 1e-4 to 1e-5"),
+         ("Batch size", "32 × 2 accumulation (64 effective)"), ("Max length", "128 tokens"), ("Gradient clipping", "1.0"),
+         ("Duration", "Over 1 week wall-clock, 6+ disconnects, resumed from checkpoints"),
+         ("Data", "2,897,258 pairs filtered from 16.67M raw OPUS lines"),
+         ("Stopping point", "Epoch 6 did not improve validation loss or BLEU")]))
+
+
+def comparison():
+    card("Official results", table([("Model", "Direction", "BLEU", "chrF", "chrF++", "BP"),
+         ("Nexus-NMT", "EN → AM", "10.29", "28.15", "27.35", "0.983"),
+         ("Nexus-NMT", "AM → EN", "19.43", "42.08", "41.29", "1.000"),
+         ("NLLB-600M", "EN → AM", "13.65", "36.41", "34.23", "0.927"),
+         ("NLLB-600M", "AM → EN", "19.52", "42.52", "41.70", "1.000")]))
+    performance()
+
+
+def settings():
+    card("Settings", "<p>There are no settings to change yet.</p>")
+
+
+PAGES = {"Overview": [studio, overview_info], "Translation Studio": [studio],
+         "Model Analytics": [kpi_cards, performance], "Training Progress": [training, training_details],
+         "Architecture": [architecture], "Model Comparison": [comparison],
+         "History": [history], "Settings": [settings]}
+for section in PAGES[state.page]:
+    section()
