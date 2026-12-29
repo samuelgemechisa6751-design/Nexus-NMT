@@ -91,11 +91,14 @@ BANNER = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 130">
 st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 html,body,.stApp,.stApp p,.stApp button,.stApp textarea{font-family:'Inter',sans-serif}
-#MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none}
+#MainMenu,footer,[data-testid="stToolbarActions"],[data-testid="stDecoration"]{display:none}
+[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"]{display:flex!important;visibility:visible!important;background:#063474;color:#fff;border-radius:8px}
+[data-testid="stExpandSidebarButton"] *,[data-testid="stSidebarCollapsedControl"] *{color:#fff!important}
 header[data-testid="stHeader"]{background:transparent}
 .stApp{background:#eef5fd;color:#0f172a}
 .block-container{padding:.8rem 1.1rem!important;max-width:1500px}
-section[data-testid="stSidebar"]{background:linear-gradient(180deg,#05285c,#063474 55%,#021c45);min-width:230px!important;max-width:230px!important}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#05285c,#063474 55%,#021c45);}
+section[data-testid="stSidebar"][aria-expanded="true"]{min-width:230px!important;max-width:230px!important}
 .brand{text-align:center;color:#fff;margin:-1.5rem 0 14px}
 .brand b{display:block;font-size:22px}.brand span{font-size:11px;color:#bfdbfe}
 section[data-testid="stSidebar"] button{justify-content:flex-start;background:transparent;border:0;color:#e2e8f0;border-radius:10px}
@@ -132,6 +135,11 @@ section[data-testid="stSidebar"] button[kind="primary"]{background:linear-gradie
 .row b.am{background:#dcfce7;color:#166534}
 .row span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row small{color:#64748b}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.tag{display:none}}
+.stApp [data-testid="stMain"] button[kind="secondary"]{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}
+.stApp [data-testid="stMain"] button[kind="primary"]{background:#2563eb;color:#fff;border:0}
+.stApp .st-key-go button{background:linear-gradient(90deg,#0284f7,#22d37e)!important;color:#fff!important;border:0!important}
+.stApp [data-testid="stRadio"] label p{color:#0f172a!important}
+.stApp textarea::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b}
 </style>""", unsafe_allow_html=True)
 
 
@@ -191,11 +199,12 @@ md('<div class="kpis">' + "".join(
 
 
 def chart(fig, height, **yaxis):
-    fig.update_layout(height=height, margin=dict(l=0, r=0, t=5, b=0),
+    fig.update_layout(height=height, margin=dict(l=32, r=5, t=5, b=28),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       font=dict(size=10, color="#334155"),
                       legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.15),
-                      yaxis=dict(gridcolor="#e2e8f0", **yaxis))
+                      xaxis=dict(tickfont=dict(color="#334155")),
+                      yaxis=dict(gridcolor="#e2e8f0", tickfont=dict(color="#334155"), **yaxis))
     st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
 
 
@@ -205,10 +214,10 @@ left, right = st.columns([2, 1], gap="small")
 with left, st.container(key="studio"):
     title("⇄ Translation Studio", "⚡ Quick Translate")
     a, b, c = st.columns([6, 1, 6])
-    a.button("🇬🇧 English → Amharic", type="primary" if en else "secondary",
+    a.button("English → Amharic", type="primary" if en else "secondary",
              use_container_width=True, on_click=set_direction, args=("en-am",))
     b.button("⇄", use_container_width=True, on_click=swap)
-    c.button("🇪🇹 Amharic → English", type="secondary" if en else "primary",
+    c.button("Amharic → English", type="secondary" if en else "primary",
              use_container_width=True, on_click=set_direction, args=("am-en",))
     a, b = st.columns(2)
     with a:
