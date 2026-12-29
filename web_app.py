@@ -114,50 +114,17 @@ st.markdown("""
         background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
     }
 
-    /* ---------------- UNIFIED TOP HEADER ---------------- */
+    /* ---------------- TOP STATUS BAR ---------------- */
     .top-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 22px;
-        border-radius: 18px;
+        padding: 10px 18px;
+        border-radius: 14px;
         background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
         border: 1px solid #bae6fd;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.10);
-        margin-bottom: 16px;
-    }
-    .header-left {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-    .header-brain {
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
-        font-size: 24px;
-    }
-    .header-title-group h2 {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 900;
-        color: #1d4ed8;
-        line-height: 1.1;
-    }
-    .header-title-group span {
-        font-size: 12px;
-        font-weight: 600;
-        color: #334155;
-    }
-    .header-right {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+        margin-bottom: 14px;
     }
     .status-pill {
         display: inline-flex;
@@ -189,7 +156,9 @@ st.markdown("""
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 15px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffffff;
     }
     .owner-name {
         font-size: 12px;
@@ -207,21 +176,23 @@ st.markdown("""
         position: relative;
         overflow: hidden;
         border-radius: 18px;
-        padding: 24px 30px;
+        padding: 26px 30px;
         background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
         border: 1px solid #93c5fd;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
-        min-height: 175px;
+        min-height: 170px;
         margin-bottom: 18px;
     }
     .nexus-banner h1 {
         font-size: 34px;
         font-weight: 900;
-        color: #1d4ed8;
+        background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
         margin: 0 0 10px 0;
     }
     .banner-sub1 {
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 800;
         color: #0f172a;
     }
@@ -233,8 +204,8 @@ st.markdown("""
     }
     .banner-tagline {
         position: absolute;
-        right: 28px;
-        top: 48%;
+        right: 26px;
+        top: 50%;
         transform: translateY(-50%);
         text-align: right;
         font-size: 13px;
@@ -246,7 +217,7 @@ st.markdown("""
     }
     .banner-flag {
         position: absolute;
-        right: 22px;
+        right: 20px;
         bottom: 14px;
         width: 130px;
         height: 12px;
@@ -299,7 +270,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ================= SIDEBAR (RESTORED WITH BRAIN) =================
+# ================= SIDEBAR =================
 with st.sidebar:
     st.markdown("""
     <div class="brand-box">
@@ -333,24 +304,15 @@ with st.sidebar:
 
 # ================= MAIN AREA =================
 
-# 1. Unified Top Header (with Brain Symbol matching sidebar)
+# 1. Top Status Bar
 st.markdown("""
 <div class="top-bar">
-    <div class="header-left">
-        <div class="header-brain">🧠</div>
-        <div class="header-title-group">
-            <h2>Nexus NMT</h2>
-            <span>English ⇄ Amharic Neural Machine Translation</span>
-        </div>
-    </div>
-    <div class="header-right">
-        <div class="status-pill">✓ Model Status: Ready</div>
-        <div class="owner-box">
-            <div class="owner-avatar">🧠</div>
-            <div>
-                <div class="owner-name">Samuel Gemechisa</div>
-                <div class="owner-role">Project Owner</div>
-            </div>
+    <div class="status-pill">✓ Model Status: Ready</div>
+    <div class="owner-box">
+        <div class="owner-avatar">SG</div>
+        <div>
+            <div class="owner-name">Samuel Gemechisa</div>
+            <div class="owner-role">Project Owner</div>
         </div>
     </div>
 </div>
