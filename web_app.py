@@ -1,5 +1,4 @@
 import streamlit as st
-import base64
 
 st.set_page_config(
     page_title="Nexus NMT | English ⇄ Amharic",
@@ -8,7 +7,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS to match your original design and unify the top header
 st.markdown("""
 <style>
     #MainMenu {visibility: hidden;}
@@ -25,7 +23,7 @@ st.markdown("""
         max-width: 1450px;
     }
 
-    /* Sidebar */
+    /* ---------------- SIDEBAR ---------------- */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%) !important;
         color: #ffffff !important;
@@ -37,16 +35,16 @@ st.markdown("""
         padding: 10px 0 18px 0;
     }
     .brand-circle {
-        width: 76px;
-        height: 76px;
+        width: 78px;
+        height: 78px;
         margin: 0 auto 12px;
         border-radius: 50%;
         background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 22px rgba(59, 130, 246, 0.55);
-        font-size: 36px;
+        box-shadow: 0 0 24px rgba(59, 130, 246, 0.6);
+        font-size: 38px;
     }
     .brand-title {
         font-size: 22px;
@@ -116,17 +114,50 @@ st.markdown("""
         background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
     }
 
-    /* Unified Top Bar matching the Dashboard Banner */
+    /* ---------------- UNIFIED TOP HEADER ---------------- */
     .top-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 10px 18px;
-        border-radius: 14px;
+        padding: 12px 22px;
+        border-radius: 18px;
         background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
         border: 1px solid #bae6fd;
-        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
-        margin-bottom: 14px;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.10);
+        margin-bottom: 16px;
+    }
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .header-brain {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+        font-size: 24px;
+    }
+    .header-title-group h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 900;
+        color: #1d4ed8;
+        line-height: 1.1;
+    }
+    .header-title-group span {
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+    }
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
     .status-pill {
         display: inline-flex;
@@ -158,9 +189,7 @@ st.markdown("""
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 12px;
-        font-weight: 800;
-        color: #ffffff;
+        font-size: 15px;
     }
     .owner-name {
         font-size: 12px;
@@ -173,13 +202,13 @@ st.markdown("""
         color: #94a3b8 !important;
     }
 
-    /* Original Banner Illustration + Unified Styling */
+    /* ---------------- MAIN BANNER ---------------- */
     .nexus-banner {
         position: relative;
         overflow: hidden;
         border-radius: 18px;
         padding: 24px 30px;
-        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 45%, #93c5fd 46%, #bbf7d0 62%, #22c55e 100%);
+        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
         border: 1px solid #93c5fd;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
         min-height: 175px;
@@ -226,7 +255,7 @@ st.markdown("""
         box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
-    /* Streamlit Buttons */
+    /* ---------------- BUTTONS & INPUTS ---------------- */
     div.stButton > button {
         border-radius: 14px;
         font-weight: 700;
@@ -243,8 +272,6 @@ st.markdown("""
         border: none !important;
         box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35) !important;
     }
-
-    /* Labels & Text Area */
     .box-label {
         font-weight: 800;
         font-size: 14px;
@@ -272,7 +299,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ================= SIDEBAR =================
+# ================= SIDEBAR (RESTORED WITH BRAIN) =================
 with st.sidebar:
     st.markdown("""
     <div class="brand-box">
@@ -306,21 +333,30 @@ with st.sidebar:
 
 # ================= MAIN AREA =================
 
-# 1. Unified Top Status Bar
+# 1. Unified Top Header (with Brain Symbol matching sidebar)
 st.markdown("""
 <div class="top-bar">
-    <div class="status-pill">✓ Model Status: Ready</div>
-    <div class="owner-box">
-        <div class="owner-avatar">SG</div>
-        <div>
-            <div class="owner-name">Samuel Gemechisa</div>
-            <div class="owner-role">Project Owner</div>
+    <div class="header-left">
+        <div class="header-brain">🧠</div>
+        <div class="header-title-group">
+            <h2>Nexus NMT</h2>
+            <span>English ⇄ Amharic Neural Machine Translation</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="status-pill">✓ Model Status: Ready</div>
+        <div class="owner-box">
+            <div class="owner-avatar">🧠</div>
+            <div>
+                <div class="owner-name">Samuel Gemechisa</div>
+                <div class="owner-role">Project Owner</div>
+            </div>
         </div>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
-# 2. Main Banner (Kept original text & flag, removed only "Try: Hello, how are you?" below)
+# 2. Main Banner
 st.markdown("""
 <div class="nexus-banner">
     <h1>Nexus NMT</h1>
@@ -372,7 +408,7 @@ with col_out:
         st.session_state.translation = "Translation will appear here..."
     st.markdown(f'<div class="output-box">{st.session_state.translation}</div>', unsafe_allow_html=True)
 
-# 5. Action Row (Removed "Try: Hello, how are you?" completely)
+# 5. Action Row (No "Try: Hello, how are you?")
 st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 col_a, col_b, col_c, col_d = st.columns([1.5, 2.5, 1.5, 1.5])
 
