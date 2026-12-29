@@ -23,14 +23,23 @@ st.markdown("""
         max-width: 1450px;
     }
 
-    /* ---------------- LEFT SIDEBAR ---------------- */
+    /* ---------------- FORCE SIDEBAR VISIBLE & STYLED ---------------- */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%) !important;
         color: #ffffff !important;
-        border-right: 1px solid rgba(255,255,255,0.08);
-        min-width: 250px !important;
+        border-right: 1px solid rgba(255,255,255,0.12);
+        min-width: 270px !important;
+        max-width: 270px !important;
+        display: block !important;
+        visibility: visible !important;
+        padding-top: 1rem !important;
     }
 
+    section[data-testid="stSidebar"] > div {
+        padding: 0.5rem 0.8rem !important;
+    }
+
+    /* Brand / Brain Symbol */
     .brand-box {
         text-align: center;
         padding: 12px 0 18px 0;
@@ -63,6 +72,7 @@ st.markdown("""
         line-height: 1.45;
     }
 
+    /* Sidebar Navigation */
     .nav-item {
         display: flex;
         align-items: center;
@@ -90,6 +100,7 @@ st.markdown("""
         background: #ffffff;
     }
 
+    /* Epoch Info Card */
     .epoch-card {
         margin-top: 22px;
         padding: 14px;
@@ -173,15 +184,15 @@ st.markdown("""
         color: #94a3b8 !important;
     }
 
-    /* ---------------- MAIN SCENERY BANNER ---------------- */
+    /* ---------------- MAIN BANNER ---------------- */
     .nexus-banner {
         position: relative;
         overflow: hidden;
         border-radius: 18px;
         padding: 26px 30px;
         background:
-            radial-gradient(circle at 62% 38%, #ffffff 0%, #ffffff 3%, transparent 4%),
-            linear-gradient(180deg, #bae6fd 0%, #dbeafe 40%, #86efac 41%, #22c55e 100%);
+            radial-gradient(circle at 62% 32%, #ffffff 0%, #ffffff 4%, transparent 5%),
+            linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
         border: 1px solid #93c5fd;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
         min-height: 175px;
@@ -274,7 +285,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ================= LEFT SIDEBAR (ALL INFO RESTORED) =================
+# ================= LEFT SIDEBAR (FULL INFO) =================
 with st.sidebar:
     st.markdown("""
     <div class="brand-box">
@@ -294,9 +305,11 @@ with st.sidebar:
         ("Settings", False),
         ("About", False),
     ]
+    nav_html = ""
     for label, active in nav_items:
         cls = "nav-item active" if active else "nav-item"
-        st.markdown(f'<div class="{cls}"><span class="dot"></span>{label}</div>', unsafe_allow_html=True)
+        nav_html += f'<div class="{cls}"><span class="dot"></span>{label}</div>'
+    st.markdown(nav_html, unsafe_allow_html=True)
 
     st.markdown("""
     <div class="epoch-card">
