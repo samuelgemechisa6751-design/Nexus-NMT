@@ -23,28 +23,29 @@ st.markdown("""
         max-width: 1450px;
     }
 
-    /* ---------------- SIDEBAR ---------------- */
+    /* ---------------- LEFT SIDEBAR ---------------- */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%) !important;
         color: #ffffff !important;
         border-right: 1px solid rgba(255,255,255,0.08);
+        min-width: 250px !important;
     }
 
     .brand-box {
         text-align: center;
-        padding: 10px 0 18px 0;
+        padding: 12px 0 18px 0;
     }
     .brand-circle {
-        width: 78px;
-        height: 78px;
+        width: 82px;
+        height: 82px;
         margin: 0 auto 12px;
         border-radius: 50%;
         background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 24px rgba(59, 130, 246, 0.6);
-        font-size: 38px;
+        box-shadow: 0 0 26px rgba(59, 130, 246, 0.65);
+        font-size: 40px;
     }
     .brand-title {
         font-size: 22px;
@@ -59,19 +60,19 @@ st.markdown("""
         font-size: 11px;
         color: #cbd5e1 !important;
         margin-top: 6px;
-        line-height: 1.4;
+        line-height: 1.45;
     }
 
     .nav-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 10px 14px;
+        gap: 12px;
+        padding: 11px 15px;
         border-radius: 12px;
         color: #cbd5e1 !important;
         font-size: 14px;
         font-weight: 600;
-        margin-bottom: 6px;
+        margin-bottom: 7px;
     }
     .nav-item.active {
         background: linear-gradient(90deg, #2563eb, #7c3aed);
@@ -82,7 +83,7 @@ st.markdown("""
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: #334155;
+        background: #475569;
         display: inline-block;
     }
     .nav-item.active .dot {
@@ -90,11 +91,11 @@ st.markdown("""
     }
 
     .epoch-card {
-        margin-top: 20px;
+        margin-top: 22px;
         padding: 14px;
         border-radius: 14px;
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid rgba(250, 204, 21, 0.35);
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(250, 204, 21, 0.4);
         text-align: center;
     }
     .epoch-status {
@@ -106,10 +107,11 @@ st.markdown("""
         color: #e2e8f0 !important;
         font-size: 12px;
         margin-top: 4px;
+        line-height: 1.35;
     }
     .flag-bar {
-        margin-top: 14px;
-        height: 10px;
+        margin-top: 16px;
+        height: 11px;
         border-radius: 6px;
         background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
     }
@@ -124,7 +126,7 @@ st.markdown("""
         background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
         border: 1px solid #bae6fd;
         box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
-        margin-bottom: 14px;
+        margin-bottom: 16px;
     }
     .status-pill {
         display: inline-flex;
@@ -171,16 +173,18 @@ st.markdown("""
         color: #94a3b8 !important;
     }
 
-    /* ---------------- MAIN BANNER ---------------- */
+    /* ---------------- MAIN SCENERY BANNER ---------------- */
     .nexus-banner {
         position: relative;
         overflow: hidden;
         border-radius: 18px;
         padding: 26px 30px;
-        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
+        background:
+            radial-gradient(circle at 62% 38%, #ffffff 0%, #ffffff 3%, transparent 4%),
+            linear-gradient(180deg, #bae6fd 0%, #dbeafe 40%, #86efac 41%, #22c55e 100%);
         border: 1px solid #93c5fd;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
-        min-height: 170px;
+        min-height: 175px;
         margin-bottom: 18px;
     }
     .nexus-banner h1 {
@@ -205,7 +209,7 @@ st.markdown("""
     .banner-tagline {
         position: absolute;
         right: 26px;
-        top: 50%;
+        top: 46%;
         transform: translateY(-50%);
         text-align: right;
         font-size: 13px;
@@ -270,7 +274,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ================= SIDEBAR =================
+# ================= LEFT SIDEBAR (ALL INFO RESTORED) =================
 with st.sidebar:
     st.markdown("""
     <div class="brand-box">
