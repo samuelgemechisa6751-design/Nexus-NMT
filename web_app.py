@@ -1,573 +1,426 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Nexus NMT — English ⇄ Amharic Translation</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+import streamlit as st
+import streamlit.components.v1 as components
+
+# Set page config
+st.set_page_config(
+    page_title="Nexus NMT | English ⇄ Amharic",
+    page_icon="🧠",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Hide default Streamlit padding and style
+st.markdown("""
+<style>
+    /* Hide Streamlit default header/footer */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+
+    .stApp {
+        background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 60%, #e6f2ff 100%);
     }
 
-    body {
-      display: flex;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 60%, #e6f2ff 100%);
-      color: #0f172a;
+    .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+        max-width: 1400px;
     }
 
-    /* ---------------- SIDEBAR ---------------- */
-    .sidebar {
-      width: 240px;
-      background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%);
-      color: #fff;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid rgba(255,255,255,0.08);
+    /* Sidebar styling */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #071936 0%, #0a254d 60%, #06152c 100%) !important;
+        color: white !important;
+        border-right: 1px solid rgba(255,255,255,0.08);
     }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 24px;
+    section[data-testid="stSidebar"] * {
+        color: #e2e8f0;
     }
 
+    /* Brand Header inside Sidebar */
+    .brand-box {
+        text-align: center;
+        padding: 10px 0 20px 0;
+    }
     .brand-circle {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 22px rgba(59, 130, 246, 0.55);
-      font-size: 34px;
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 12px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e1b4b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 22px rgba(59, 130, 246, 0.55);
+        font-size: 36px;
+    }
+    .brand-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ffffff !important;
+        margin: 0;
+    }
+    .brand-title span {
+        color: #38bdf8 !important;
+    }
+    .brand-sub {
+        font-size: 11px;
+        color: #cbd5e1 !important;
+        margin-top: 6px;
+        line-height: 1.4;
     }
 
-    .brand h2 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+    /* Sidebar Nav */
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #cbd5e1 !important;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-decoration: none;
+    }
+    .nav-item.active {
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #334155;
+        display: inline-block;
+    }
+    .nav-item.active .dot {
+        background: #ffffff;
     }
 
-    .brand h2 span {
-      color: #38bdf8;
-    }
-
-    .brand p {
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #cbd5e1;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .nav a.active,
-    .nav a:hover {
-      background: linear-gradient(90deg, #2563eb, #7c3aed);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-    }
-
-    .nav-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #334155;
-      display: inline-block;
-    }
-
-    .nav a.active .nav-dot {
-      background: #fff;
-    }
-
+    /* Epoch Card */
     .epoch-card {
-      margin-top: 24px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      text-align: center;
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        text-align: center;
+    }
+    .epoch-status {
+        color: #facc15 !important;
+        font-weight: 800;
+        font-size: 13px;
+    }
+    .epoch-step {
+        color: #e2e8f0 !important;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+    .flag-bar {
+        margin-top: 14px;
+        height: 10px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
     }
 
-    .epoch-card .status {
-      color: #facc15;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .epoch-card .step {
-      color: #e2e8f0;
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    .ethiopia-flag {
-      margin-top: 16px;
-      height: 10px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
-    }
-
-    /* ---------------- MAIN AREA ---------------- */
-    .main {
-      flex: 1;
-      padding: 20px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      overflow-y: auto;
-    }
-
-    /* Unified Top Bar (Matches Banner Design) */
+    /* Unified Top Status Bar (matches banner) */
     .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 18px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
-      border: 1px solid #bae6fd;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 18px;
+        border-radius: 14px;
+        background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
+        border: 1px solid #bae6fd;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+        margin-bottom: 14px;
     }
-
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #dcfce7, #bbf7d0);
-      color: #166534;
-      font-weight: 800;
-      font-size: 13px;
-      border: 1px solid #86efac;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #dcfce7, #bbf7d0);
+        color: #166534 !important;
+        font-weight: 800;
+        font-size: 13px;
+        border: 1px solid #86efac;
     }
-
     .owner-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #0f172a;
-      color: #fff;
-      padding: 6px 14px 6px 8px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #0f172a;
+        color: #ffffff !important;
+        padding: 6px 14px 6px 8px;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
     }
-
     .owner-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .owner-name {
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #ffffff !important;
+    }
+    .owner-role {
+        font-size: 10px;
+        color: #94a3b8 !important;
     }
 
-    .owner-text strong {
-      display: block;
-      font-size: 12px;
-      line-height: 1.1;
+    /* Main Banner */
+    .nexus-banner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        padding: 26px 30px;
+        background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
+        border: 1px solid #93c5fd;
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+        min-height: 165px;
+        margin-bottom: 18px;
     }
-
-    .owner-text span {
-      font-size: 10px;
-      color: #94a3b8;
+    .nexus-banner h1 {
+        font-size: 34px;
+        font-weight: 900;
+        background: linear-gradient(90deg, #1d4ed8, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0 0 8px 0;
     }
-
-    /* ---------------- BANNER ---------------- */
-    .banner {
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      padding: 26px 30px;
-      background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 42%, #86efac 43%, #22c55e 100%);
-      border: 1px solid #93c5fd;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .banner-sub1 {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0f172a;
     }
-
-    .banner h1 {
-      font-size: 34px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #1d4ed8, #7c3aed);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+    .banner-sub2 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e293b;
+        margin-top: 4px;
     }
-
-    .banner .sub1 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .banner .sub2 {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1e293b;
-      margin-top: 4px;
-    }
-
     .banner-tagline {
-      position: absolute;
-      right: 26px;
-      top: 50%;
-      transform: translateY(-50%);
-      text-align: right;
-      font-size: 13px;
-      font-weight: 800;
-      font-style: italic;
-      color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.35);
-      line-height: 1.35;
+        position: absolute;
+        right: 26px;
+        top: 50%;
+        transform: translateY(-50%);
+        text-align: right;
+        font-size: 13px;
+        font-weight: 800;
+        font-style: italic;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        line-height: 1.35;
     }
-
     .banner-flag {
-      position: absolute;
-      right: 20px;
-      bottom: 14px;
-      width: 130px;
-      height: 12px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        position: absolute;
+        right: 20px;
+        bottom: 14px;
+        width: 130px;
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #078930 33%, #fcdd09 33% 66%, #da121a 66%);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
-    /* ---------------- TRANSLATION PANEL ---------------- */
-    .panel {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 22px 26px;
-      border: 1px solid #dbeafe;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    /* Direction Buttons */
+    div.stButton > button {
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 12px 20px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        transition: all 0.2s;
+    }
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(90deg, #0284c7, #6366f1) !important;
+        color: #ffffff !important;
+        border: none !important;
+        box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35) !important;
+    }
+    div.stButton > button:hover {
+        transform: translateY(-1px);
+        border-color: #2563eb;
     }
 
-    .direction-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 22px;
+    /* Text Area */
+    .stTextArea textarea {
+        border-radius: 14px !important;
+        border: 1.5px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        font-size: 15px !important;
+        padding: 14px !important;
+        color: #0f172a !important;
+    }
+    .stTextArea textarea:focus {
+        border-color: #2563eb !important;
+        background: #ffffff !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
     }
 
-    .dir-btn {
-      padding: 12px 28px;
-      border-radius: 14px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .dir-btn.active {
-      background: linear-gradient(90deg, #0284c7, #6366f1);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
-    }
-
-    .translate-grid {
-      display: grid;
-      grid-template-columns: 1fr 64px 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .box-label {
-      font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    textarea {
-      width: 100%;
-      height: 140px;
-      border-radius: 14px;
-      border: 1.5px solid #cbd5e1;
-      padding: 14px;
-      font-size: 15px;
-      resize: vertical;
-      outline: none;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    textarea:focus {
-      border-color: #2563eb;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
+    /* Output Box */
     .output-box {
-      width: 100%;
-      height: 140px;
-      border-radius: 14px;
-      border: 1.5px solid #cbd5e1;
-      padding: 14px;
-      font-size: 15px;
-      background: #f1f5f9;
-      color: #0f172a;
-      overflow-y: auto;
-      white-space: pre-wrap;
+        min-height: 140px;
+        border-radius: 14px;
+        border: 1.5px solid #cbd5e1;
+        padding: 14px;
+        font-size: 15px;
+        background: #f1f5f9;
+        color: #0f172a;
+        white-space: pre-wrap;
     }
+</style>
+""", unsafe_allow_html=True)
 
-    .counter {
-      text-align: right;
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-
-    .swap-btn {
-      width: 52px;
-      height: 52px;
-      margin: 24px auto 0;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
-    }
-
-    .action-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .btn-translate {
-      flex: 1;
-      max-width: 260px;
-      padding: 14px 22px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #0284c7, #6366f1);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
-    }
-
-    .btn-secondary {
-      padding: 14px 22px;
-      border-radius: 14px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-weight: 700;
-      color: #0f172a;
-      cursor: pointer;
-    }
-
-    @media (max-width: 900px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; }
-      .translate-grid { grid-template-columns: 1fr; }
-      .swap-btn { margin: 0 auto; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">
+# ================= SIDEBAR =================
+with st.sidebar:
+    st.markdown("""
+    <div class="brand-box">
         <div class="brand-circle">🧠</div>
-        <h2>Nexus <span>NMT</span></h2>
-        <p>Bridging Languages,<br>Connecting People</p>
-      </div>
-
-      <nav class="nav">
-        <a href="#" class="active"><span class="nav-dot"></span> Dashboard</a>
-        <a href="#"><span class="nav-dot"></span> ⇄ Translate</a>
-        <a href="#"><span class="nav-dot"></span> Analytics</a>
-        <a href="#"><span class="nav-dot"></span> Model Info</a>
-        <a href="#"><span class="nav-dot"></span> Examples</a>
-        <a href="#"><span class="nav-dot"></span> History</a>
-        <a href="#"><span class="nav-dot"></span> Settings</a>
-        <a href="#"><span class="nav-dot"></span> About</a>
-      </nav>
+        <div class="brand-title">Nexus <span>NMT</span></div>
+        <div class="brand-sub">Bridging Languages,<br>Connecting People</div>
     </div>
+    """, unsafe_allow_html=True)
 
-    <div>
-      <div class="epoch-card">
-        <div class="status">Epoch 5 Completed ✓</div>
-        <div class="step">Step: 543,278<br>Fully Trained</div>
-      </div>
-      <div class="ethiopia-flag"></div>
+    nav_items = [
+        ("Dashboard", True),
+        ("⇄ Translate", False),
+        ("Analytics", False),
+        ("Model Info", False),
+        ("Examples", False),
+        ("History", False),
+        ("Settings", False),
+        ("About", False),
+    ]
+    for label, active in nav_items:
+        cls = "nav-item active" if active else "nav-item"
+        st.markdown(f'<div class="{cls}"><span class="dot"></span>{label}</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="epoch-card">
+        <div class="epoch-status">Epoch 5 Completed ✓</div>
+        <div class="epoch-step">Step: 543,278<br>Fully Trained</div>
     </div>
-  </aside>
+    <div class="flag-bar"></div>
+    """, unsafe_allow_html=True)
 
-  <!-- MAIN -->
-  <main class="main">
+# ================= MAIN AREA =================
 
-    <!-- UNIFIED TOP BAR -->
-    <div class="top-bar">
-      <div class="status-pill">✓ Model Status: Ready</div>
-      <div class="owner-box">
+# 1. Unified Top Status Bar (aligned with banner design)
+st.markdown("""
+<div class="top-bar">
+    <div class="status-pill">✓ Model Status: Ready</div>
+    <div class="owner-box">
         <div class="owner-avatar">SG</div>
-        <div class="owner-text">
-          <strong>Samuel Gemechisa</strong>
-          <span>Project Owner</span>
+        <div>
+            <div class="owner-name">Samuel Gemechisa</div>
+            <div class="owner-role">Project Owner</div>
         </div>
-      </div>
     </div>
+</div>
+""", unsafe_allow_html=True)
 
-    <!-- BANNER -->
-    <section class="banner">
-      <h1>Nexus NMT</h1>
-      <div class="sub1">English ⇄ Amharic Neural Machine Translation</div>
-      <div class="sub2">A custom Transformer, trained from scratch</div>
-
-      <div class="banner-tagline">
+# 2. Main Banner (Unified with header design)
+st.markdown("""
+<div class="nexus-banner">
+    <h1>Nexus NMT</h1>
+    <div class="banner-sub1">English ⇄ Amharic Neural Machine Translation</div>
+    <div class="banner-sub2">A custom Transformer, trained from scratch</div>
+    <div class="banner-tagline">
         One Model.<br>
         Two Languages.<br>
         A Connected World.
-      </div>
-      <div class="banner-flag"></div>
-    </section>
+    </div>
+    <div class="banner-flag"></div>
+</div>
+""", unsafe_allow_html=True)
 
-    <!-- TRANSLATION PANEL -->
-    <section class="panel">
-      <div class="direction-row">
-        <button class="dir-btn active" id="btn-en-am" onclick="setDirection('en-am')">
-          🌐 English → Amharic
-        </button>
-        <button class="dir-btn" id="btn-am-en" onclick="setDirection('am-en')">
-          ⇄ Amharic → English
-        </button>
-      </div>
+# 3. Direction Toggle
+if "direction" not in st.session_state:
+    st.session_state.direction = "en-am"
 
-      <div class="translate-grid">
-        <div>
-          <div class="box-label" id="input-label">🇬🇧 English Text</div>
-          <textarea id="input-text" maxlength="200" placeholder="Type your English sentence here..." oninput="updateCounter()"></textarea>
-          <div class="counter" id="counter">0/200</div>
-        </div>
+col_dir1, col_dir2 = st.columns(2)
+with col_dir1:
+    if st.button("🌐 English → Amharic", use_container_width=True,
+                 type="primary" if st.session_state.direction == "en-am" else "secondary"):
+        st.session_state.direction = "en-am"
+with col_dir2:
+    if st.button("⇄ Amharic → English", use_container_width=True,
+                 type="primary" if st.session_state.direction == "am-en" else "secondary"):
+        st.session_state.direction = "am-en"
 
-        <div>
-          <button class="swap-btn" onclick="swapLanguages()" title="Swap">⇄</button>
-        </div>
+# 4. Translation Grid
+col_in, col_swap, col_out = st.columns([5, 1, 5])
 
-        <div>
-          <div class="box-label" id="output-label">🇪🇹 Amharic Translation</div>
-          <div class="output-box" id="output-text">Translation will appear here...</div>
-        </div>
-      </div>
+with col_in:
+    in_label = "🇬🇧 English Text" if st.session_state.direction == "en-am" else "🇪🇹 Amharic Text"
+    placeholder = "Type your English sentence here..." if st.session_state.direction == "en-am" else "Type your Amharic sentence here..."
+    st.markdown(f"**{in_label}**")
+    input_text = st.text_area("", placeholder=placeholder, max_chars=200, height=140, key="input_text", label_visibility="collapsed")
+    st.caption(f"{len(input_text)}/200")
 
-      <!-- Action Row (No "Try: Hello, how are you?" sentence) -->
-      <div class="action-row">
-        <button class="btn-translate" onclick="translateText()">Translate</button>
-        <button class="btn-secondary" onclick="clearText()">🗑 Clear</button>
-        <button class="btn-secondary" onclick="downloadOutput()">⬇ Download</button>
-      </div>
-    </section>
+with col_swap:
+    st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+    if st.button("⇄", use_container_width=True):
+        st.session_state.direction = "am-en" if st.session_state.direction == "en-am" else "en-am"
+        st.rerun()
 
-  </main>
+with col_out:
+    out_label = "🇪🇹 Amharic Translation" if st.session_state.direction == "en-am" else "🇬🇧 English Translation"
+    st.markdown(f"**{out_label}**")
+    if "translation" not in st.session_state:
+        st.session_state.translation = "Translation will appear here..."
+    st.markdown(f'<div class="output-box">{st.session_state.translation}</div>', unsafe_allow_html=True)
 
-  <script>
-    let direction = 'en-am';
+# 5. Action Row (No "Try: Hello, how are you?" text)
+st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+col_a, col_b, col_c, col_d = st.columns([2, 2, 1.5, 1.5])
 
-    function setDirection(dir) {
-      direction = dir;
-      document.getElementById('btn-en-am').classList.toggle('active', dir === 'en-am');
-      document.getElementById('btn-am-en').classList.toggle('active', dir === 'am-en');
+with col_b:
+    translate_clicked = st.button("Translate", use_container_width=True, type="primary")
 
-      const inputLabel = document.getElementById('input-label');
-      const outputLabel = document.getElementById('output-label');
-      const inputText = document.getElementById('input-text');
+with col_c:
+    clear_clicked = st.button("🗑 Clear", use_container_width=True)
 
-      if (dir === 'en-am') {
-        inputLabel.textContent = '🇬🇧 English Text';
-        outputLabel.textContent = '🇪🇹 Amharic Translation';
-        inputText.placeholder = 'Type your English sentence here...';
-      } else {
-        inputLabel.textContent = '🇪🇹 Amharic Text';
-        outputLabel.textContent = '🇬🇧 English Translation';
-        inputText.placeholder = 'Type your Amharic sentence here...';
-      }
-    }
+with col_d:
+    download_clicked = st.button("⬇ Download", use_container_width=True)
 
-    function swapLanguages() {
-      setDirection(direction === 'en-am' ? 'am-en' : 'en-am');
-      const out = document.getElementById('output-text').textContent;
-      const inp = document.getElementById('input-text');
-      if (out && out !== 'Translation will appear here...') {
-        inp.value = out;
-        document.getElementById('output-text').textContent = 'Translation will appear here...';
-        updateCounter();
-      }
-    }
+if clear_clicked:
+    st.session_state.translation = "Translation will appear here..."
+    st.rerun()
 
-    function updateCounter() {
-      const len = document.getElementById('input-text').value.length;
-      document.getElementById('counter').textContent = `${len}/200`;
-    }
+if translate_clicked:
+    if input_text.strip():
+        # Replace this placeholder with your actual model inference call if available
+        if st.session_state.direction == "en-am":
+            st.session_state.translation = f"[Amharic Translation]: {input_text.strip()}"
+        else:
+            st.session_state.translation = f"[English Translation]: {input_text.strip()}"
+    else:
+        st.session_state.translation = "Please enter text to translate."
+    st.rerun()
 
-    function translateText() {
-      const text = document.getElementById('input-text').value.trim();
-      if (!text) return;
-      // Placeholder output — replace with your backend / model API call if connected
-      document.getElementById('output-text').textContent = direction === 'en-am'
-        ? `[Amharic translation for]: ${text}`
-        : `[English translation for]: ${text}`;
-    }
-
-    function clearText() {
-      document.getElementById('input-text').value = '';
-      document.getElementById('output-text').textContent = 'Translation will appear here...';
-      updateCounter();
-    }
-
-    function downloadOutput() {
-      const text = document.getElementById('output-text').textContent;
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'nexus-nmt-translation.txt';
-      a.click();
-    }
-  </script>
-</body>
-</html>
+if download_clicked and st.session_state.translation:
+    st.download_button(
+        label="Click to save file",
+        data=st.session_state.translation,
+        file_name="nexus-nmt-translation.txt",
+        mime="text/plain"
+    )
