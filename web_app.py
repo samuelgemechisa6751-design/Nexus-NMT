@@ -12,31 +12,35 @@ ROOT = Path(__file__).resolve().parent
 
 
 # ---------- model ----------
-@st.cache_resource
+REPO = "samuel-nexus/nexus-nmt-en-am"
+REVISION = "61235d3f9a9ac3394922d5d8545ebea02e40cf0b"  # fixed version of weights and model code
+
+
+@st.cache_resource(show_spinner="Loading the model. The first run downloads about 436 MB.")
 def load_nmt_resources():
     try:
+        import importlib.util
         import torch
+        from huggingface_hub import hf_hub_download
         from tokenizers import Tokenizer
-        from model import NexusNMT
 
-        tok_path = ROOT / "data" / "tokenizer.json"
-        ckpts = sorted([*(ROOT / "models").glob("*.pt"), *(ROOT / "models").glob("*.pth")])
-        if not tok_path.exists() or not ckpts:
-            return None
-        tok = Tokenizer.from_file(str(tok_path))
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model = NexusNMT(src_vocab_size=tok.get_vocab_size(), tgt_vocab_size=tok.get_vocab_size(),
-                         d_model=512, num_heads=8, num_layers=6, d_ff=2048,
-                         dropout=0.1, pad_id=0).to(device)
-        ckpt = torch.load(str(ckpts[0]), map_location=device)
+        def get(name):
+            return hf_hub_download(REPO, name, revision=REVISION)
+
+        spec = importlib.util.spec_from_file_location("modeling_nexus", get("modeling_nexus.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        tok = Tokenizer.from_file(get("tokenizer.json"))
+        model = module.NexusNMT()
+        ckpt = torch.load(get("pytorch_model.bin"), map_location="cpu", weights_only=True)
         model.load_state_dict(ckpt.get("model_state_dict", ckpt.get("state_dict", ckpt)))
         model.eval()
-        return model, tok, device
-    except Exception:
-        return None
+        return (model, tok), ""
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
 
 
-RESOURCES = load_nmt_resources()
+RESOURCES, LOAD_ERROR = load_nmt_resources()
 
 
 def translate_text(text, direction):
@@ -44,23 +48,25 @@ def translate_text(text, direction):
     if not text:
         return "Please enter text to translate."
     if RESOURCES is None:
-        return f"[{'EN → AM' if direction == 'en-am' else 'AM → EN'} preview] {text}"
+        return "The model did not load, so no translation was made. Open Settings to see why."
     import torch
-    model, tok, device = RESOURCES
+    model, tok = RESOURCES
     try:
-        src = torch.tensor([tok.encode(text).ids], device=device)
-        bos, eos = tok.token_to_id("<s>") or 1, tok.token_to_id("</s>") or 2
-        tgt = [bos]
-        with torch.no_grad():
-            for _ in range(64):
-                logits = model(src, torch.tensor([tgt], device=device))
-                nxt = int(logits[0, -1].argmax())
+        tag = "<2am>" if direction == "en-am" else "<2en>"
+        ids = tok.encode(f"{tag} {text}").ids  # the tokenizer adds <s> and </s>
+        if len(ids) > 128:
+            return "This text is too long. Please enter a shorter passage."
+        src, tgt = torch.tensor([ids]), [tok.token_to_id("<s>")]
+        eos = tok.token_to_id("</s>")
+        with torch.inference_mode():
+            for _ in range(st.session_state.get("max_len", 64)):
+                nxt = int(model(src, torch.tensor([tgt]))[0, -1].argmax())
                 if nxt == eos:
                     break
                 tgt.append(nxt)
-        return tok.decode(tgt[1:], skip_special_tokens=True) or "No translation produced."
+        return tok.decode(tgt[1:], skip_special_tokens=True).strip() or "No translation produced."
     except Exception as e:
-        return f"Inference error: {e}"
+        return f"Translation failed: {e}"
 
 
 def img(svg, style):
@@ -142,6 +148,7 @@ section[data-testid="stSidebar"] button[kind="primary"]{background:linear-gradie
 .stApp [data-testid="stMain"] button[kind="primary"]{background:#2563eb;color:#fff;border:0}
 .stApp .st-key-go button{background:linear-gradient(90deg,#0284f7,#22d37e)!important;color:#fff!important;border:0!important}
 .stApp [data-testid="stRadio"] label p{color:#0f172a!important}
+.stApp [data-testid="stMain"] [data-testid="stWidgetLabel"] p{color:#0f172a!important}
 .stApp textarea::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b}
 </style>""", unsafe_allow_html=True)
 
@@ -325,7 +332,19 @@ def comparison():
 
 
 def settings():
-    card("Settings", "<p>There are no settings to change yet.</p>")
+    with st.container(key="hist"):
+        title("⚙ Settings")
+        if RESOURCES:
+            st.success("The model is loaded and running on CPU.")
+        else:
+            st.error("The model did not load.")
+            st.code(LOAD_ERROR)
+        st.button("Reload model", on_click=load_nmt_resources.clear)
+        st.slider("Longest translation (tokens)", 16, 128, state.get("max_len", 64), key="len_slider",
+                  on_change=lambda: state.update(max_len=state.len_slider))
+        st.button("Clear translation history", on_click=state.update, kwargs={"history": []})
+    card("About", "<p>Project owner: Samuel Gemechisa<br>Model: Nexus-NMT, epoch 5 (step 543,278)<br>"
+         "License: Apache 2.0</p>")
 
 
 PAGES = {"Overview": [studio, overview_info], "Translation Studio": [studio],
