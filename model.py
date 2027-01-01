@@ -2,9 +2,7 @@ import math
 import torch
 import torch.nn as nn
 
-# ============================================================
 # 1. MULTI-HEAD ATTENTION
-# ============================================================
 
 class MultiHeadAttention(nn.Module):
 
@@ -69,9 +67,7 @@ class MultiHeadAttention(nn.Module):
         return self.Wo(output)
 
 
-# ============================================================
 # 2. POSITIONAL ENCODING
-# ============================================================
 
 class PositionalEncoding(nn.Module):
 
@@ -104,10 +100,7 @@ class PositionalEncoding(nn.Module):
 
         return x + self.pe[:, :x.size(1)]
 
-
-# ============================================================
 # 3. POSITION-WISE FEED-FORWARD NETWORK
-# ============================================================
 
 class PositionwiseFeedForward(nn.Module):
 
@@ -130,10 +123,7 @@ class PositionwiseFeedForward(nn.Module):
 
         return x
 
-
-# ============================================================
 # 4. ENCODER LAYER
-# ============================================================
 
 class EncoderLayer(nn.Module):
 
@@ -179,10 +169,7 @@ class EncoderLayer(nn.Module):
 
         return x
 
-
-# ============================================================
 # 5. DECODER LAYER
-# ============================================================
 
 class DecoderLayer(nn.Module):
 
@@ -250,11 +237,7 @@ class DecoderLayer(nn.Module):
         )
 
         return x
-
-
-# ============================================================
 # 6. NEXUS-NMT TRANSFORMER
-# ============================================================
 
 class NexusNMT(nn.Module):
 
@@ -319,10 +302,7 @@ class NexusNMT(nn.Module):
             d_model,
             tgt_vocab_size
         )
-
-    # --------------------------------------------------------
     # ATTENTION MASKS
-    # --------------------------------------------------------
 
     def generate_mask(self, src, tgt):
 
@@ -352,9 +332,7 @@ class NexusNMT(nn.Module):
 
         return src_mask, tgt_mask
 
-    # --------------------------------------------------------
     # FORWARD PASS
-    # --------------------------------------------------------
 
     def forward(self, src, tgt):
 
